@@ -263,9 +263,7 @@ function signalsFromSurf(wallet: string, chainPayloads: Array<{ chain: string; d
   }
 
   const now = Date.now();
-  const oldest = timestamps.length ? Math.min(...timestamps) : now - mock.wallet_age_days * 86400000;
   const latest = timestamps.length ? Math.max(...timestamps) : now - mock.days_since_last_tx * 86400000;
-  const walletAgeDays = Math.max(1, Math.round((now - oldest) / 86400000));
   const daysSinceLastTx = Math.max(0, Math.round((now - latest) / 86400000));
   const stableRatio = tokenUsd > 0 ? Math.min(1, stableUsd / tokenUsd) : mock.stablecoin_ratio;
   const nonStableRatio = tokenUsd > 0 ? Math.min(1, Math.max(0, 1 - stableRatio)) : mock.volatile_token_ratio;
@@ -276,7 +274,6 @@ function signalsFromSurf(wallet: string, chainPayloads: Array<{ chain: string; d
 
   return {
     tx_count: Math.max(txs.size, mock.tx_count),
-    wallet_age_days: walletAgeDays || mock.wallet_age_days,
     token_count: Math.max(tokens.size, mock.token_count > 0 ? Math.min(mock.token_count, 8) : 0),
     nft_count: nfts.size,
     stablecoin_ratio: Number(stableRatio.toFixed(2)),

@@ -24,7 +24,6 @@ export function getMockObserved(wallet: string): WalletObserved {
 
   return {
     tx_count: pick(seed, 12, 880),
-    wallet_age_days: pick(seed >>> 1, 18, 1600),
     token_count: pick(seed >>> 2, 3, 80),
     nft_count: pick(seed >>> 3, 0, 45),
     stablecoin_ratio: stable,

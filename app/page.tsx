@@ -11,11 +11,11 @@ export default function HomePage() {
           SurfAI-ready Japanese Omikuji for public wallets
         </div>
         <h1 className="mt-7 max-w-4xl text-5xl font-black tracking-tight text-white sm:text-7xl">
-          Read your wallet like onchain palm lines.
+          Draw an AI omikuji from your wallet number.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-          Paste a public wallet address. Mantle Ark Omikuji converts onchain behavior into a Japanese fortune card:
-          blessing rank, onchain birthday, numerology, zodiac, five elements, risk omens, and monthly luck.
+          Paste a public wallet address. Mantle Ark Omikuji draws a paper-style AI fortune:
+          blessing rank, wallet number, short omikuji sections, risk omens, and monthly luck.
         </p>
         <div className="mt-10 w-full max-w-3xl">
           <WalletInput />

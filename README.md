@@ -1,10 +1,10 @@
 # Mantle Ark Omikuji
 
-**AI Onchain Fortune & Wallet Palm Reading**
+**AI Omikuji & Wallet Number Reading**
 
-Mantle Ark Omikuji turns any public wallet into a Japanese omikuji-style AI fortune card.
+Mantle Ark Omikuji turns any public wallet into a Japanese omikuji-style AI fortune paper.
 
-Users only paste a wallet address. When `SURF_API_KEY` is configured, the server-side SurfAI adapter reads public wallet behavior such as token holdings, transfers, DeFi usage, NFT activity, suspicious token exposure, and wallet history. If SurfAI is unavailable, the app uses deterministic mock signals so the demo still works. The app interprets those signals as an onchain omikuji, onchain birthday, numerology, zodiac, five-element balance, wallet palm lines, risk omens, and compatibility fortune.
+Users only paste a wallet address. When `SURF_API_KEY` is configured, the server-side SurfAI adapter reads public wallet behavior such as token holdings, transfers, DeFi usage, NFT activity, suspicious token exposure, and wallet history. If SurfAI is unavailable, the app uses deterministic mock signals so the demo still works. The app interprets those signals as an AI omikuji, wallet number, omikuji type, short paper-style fortune sections, wallet palm lines, risk omens, and compatibility fortune.
 
 This is built for a simple, fun, shareable consumer experience.
 
@@ -49,10 +49,9 @@ Core idea:
 ```txt
 Wallet address
 → SurfAI wallet behavior analysis or deterministic fallback
-→ Onchain birthday
+→ Wallet number from address hex
 → Omikuji fortune
-→ Numerology
-→ Zodiac
+→ Omikuji type
 → Five elements
 → Wallet palm reading
 → Risk omens
@@ -76,7 +75,7 @@ Token holdings        = Desire line
 DeFi usage            = Wisdom line
 NFT activity          = Sensibility line
 Suspicious tokens     = Misfortune line
-Long-term usage       = Longevity line
+Recent usage rhythm   = Activity line
 Large holdings        = Wealth line
 ```
 
@@ -86,7 +85,7 @@ Mantle Ark Omikuji treats wallet transactions as an **onchain palm reading** and
 
 ## Main Features
 
-### 1. AI Onchain Omikuji
+### 1. AI Omikuji
 
 Input one wallet address and receive a Japanese-style fortune card.
 
@@ -99,6 +98,7 @@ The card includes:
 * Next month’s fortune
 * Overall fortune
 * Blessing and caution
+* Paper-style fortune sections
 * Trading luck
 * DeFi luck
 * Growth luck
@@ -124,33 +124,13 @@ Fortune ranks:
 
 ---
 
-### 2. Onchain Birthday
+### 2. Wallet Number
 
-The wallet’s first visible onchain activity is treated as its **onchain birthday**.
+Mantle Ark Omikuji derives a wallet number from the wallet address hex value.
 
-This is not the exact wallet creation date. It is the earliest visible public onchain activity detected or estimated from available wallet data.
+It does not use birthdate, owner identity, or first transaction age. This keeps the reading deterministic, privacy-friendly, and simple to explain.
 
-Example:
-
-```txt
-Onchain Birthday: 2021-08-14
-Wallet Age: 4 years
-```
-
-This date is used for:
-
-* Onchain zodiac
-* Monthly fortune
-* Wallet age
-* Fortune interpretation
-
----
-
-### 3. Onchain Numerology
-
-Mantle Ark Omikuji derives an onchain destiny number from wallet address data and onchain birthday.
-
-Destiny numbers:
+Wallet numbers:
 
 | Number | Type      | Meaning        |
 | -----: | --------- | -------------- |
@@ -167,43 +147,29 @@ Destiny numbers:
 Example:
 
 ```txt
-Destiny Number: 5
+Wallet Number: 5
 Type: Explorer
+Source: wallet_address_hex
 ```
 
 ---
 
-### 4. Onchain Zodiac
+### 3. Omikuji Type
 
-The wallet’s onchain birthday is used to assign a zodiac sign.
+The app combines the wallet number with observed SurfAI behavior to create an omikuji type.
 
-Each zodiac sign is interpreted in crypto-native language.
-
-| Zodiac      | Onchain Archetype     |
-| ----------- | --------------------- |
-| Aries       | Fast Swapper          |
-| Taurus      | HODL Guardian         |
-| Gemini      | Multi-chain Wanderer  |
-| Cancer      | Stablecoin Keeper     |
-| Leo         | Whale Aura            |
-| Virgo       | Risk Checker          |
-| Libra       | Liquidity Balancer    |
-| Scorpio     | Degen Hunter          |
-| Sagittarius | Airdrop Explorer      |
-| Capricorn   | Yield Builder         |
-| Aquarius    | Protocol Experimenter |
-| Pisces      | NFT Dreamer           |
-
-Example:
+This is the main personality-style layer:
 
 ```txt
-Zodiac: Leo
-Onchain Type: Whale Aura
+Wallet Number + public onchain behavior
+→ Omikuji Type
+→ Wallet Spirit
+→ Blessing / Caution / Lucky Action
 ```
 
 ---
 
-### 5. Onchain Five Elements
+### 4. Onchain Five Elements
 
 Mantle Ark Omikuji includes a five-element balance inspired by East Asian fortune systems.
 
@@ -213,7 +179,7 @@ This is not a strict traditional fortune-telling system. It is an onchain interp
 | ------- | -------------------- | -------------------------------- |
 | Wood    | Growth / exploration | token count, chain count         |
 | Fire    | Risk / speculation   | volatile token ratio, risk score |
-| Earth   | Stability / defense  | stablecoin ratio, wallet age     |
+| Earth   | Stability / defense  | stablecoin ratio, recent activity |
 | Metal   | Wealth / assets      | net worth, whale-like score      |
 | Water   | Liquidity / DeFi     | DeFi protocol count, transfers   |
 
@@ -374,7 +340,7 @@ When adventure and protection meet, fortune grows.
 2. User pastes a public wallet address
 3. The app fetches SurfAI wallet signals or uses deterministic fallback signals
 4. Signals are converted into normalized features
-5. Rule-based logic generates omikuji, zodiac, numerology, five elements, and palm lines
+5. Rule-based logic generates omikuji rank, wallet number, omikuji type, five elements, and palm lines
 6. The app displays a shareable fortune card
 7. Optional: users compare two wallets with compatibility omikuji
 8. Optional: diagnosis hash can be prepared for Mantle verification
@@ -406,7 +372,7 @@ These are used or prepared for:
 | --------------------------- | ------------------------------------ |
 | Token holdings              | Wealth line, growth luck             |
 | Transfers                   | Trading luck, activity pattern       |
-| Wallet history              | Onchain birthday, wallet age         |
+| Wallet history              | activity rhythm and behavior context |
 | DeFi positions              | DeFi luck, water element             |
 | NFT holdings                | NFT sense line                       |
 | Unknown or low-value tokens | Misfortune line, suspicious exposure |
@@ -484,7 +450,6 @@ Trimmed response example:
   "wallet": "0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2",
   "observed": {
     "tx_count": 248,
-    "wallet_age_days": 720,
     "token_count": 36,
     "nft_count": 12,
     "defi_protocol_count": 4,
@@ -509,6 +474,20 @@ Trimmed response example:
     "misfortune_luck": 4,
     "lucky_action": "Avoid unknown token and NFT links. Watch Mantle DeFi flows from a distance.",
     "golden_words": "Good fortune follows active wallets, but every signature reshapes the palm lines.",
+    "sections": [
+      {
+        "label": "Wish",
+        "text": "The wish can move forward if you keep the Explorer pattern simple and avoid rushed signatures."
+      },
+      {
+        "label": "Business",
+        "text": "Do not expect easy profit today. Improve the setup first, then let the opportunity return on better terms."
+      },
+      {
+        "label": "Health",
+        "text": "Wallet health is stable enough for Middle Blessing potential. Keep gratitude, patience, and careful signing."
+      }
+    ],
     "ritual_steps": [
       "Before signing, read the domain, contract prompt, and wallet simulation one more time.",
       "Keep a small watchlist of Mantle DeFi and mETH-related flows instead of reacting to every token.",
@@ -519,18 +498,10 @@ Trimmed response example:
       "Personality layer: the wallet behaves like a growing active Explorer..."
     ]
   },
-  "birthday": {
-    "onchain_birthday": "2021-08-14",
-    "wallet_age_years": 4,
-    "source": "first_visible_onchain_activity"
-  },
   "numerology": {
-    "destiny_number": 5,
-    "type": "Explorer"
-  },
-  "zodiac": {
-    "sign": "Leo",
-    "type": "Whale Aura"
+    "wallet_number": 5,
+    "type": "Explorer",
+    "source": "wallet_address_hex"
   },
   "five_elements": {
     "wood": "Strong",
@@ -865,7 +836,6 @@ Planned features:
 * Real Mantle onchain hash recording
 * Better SurfAI field mapping
 * Improved suspicious token detection
-* Better wallet birthday extraction from oldest transaction
 * Monthly fortune history
 * More omikuji text variations
 * More Japanese-style visual design

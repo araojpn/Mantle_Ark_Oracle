@@ -25,15 +25,19 @@ const RESPONSE_CODE = `{
     "blessing": "...",
     "caution": "...",
     "lucky_action": "...",
+    "sections": [
+      { "label": "Wish", "text": "..." },
+      { "label": "Business", "text": "..." },
+      { "label": "Health", "text": "..." }
+    ],
     "ritual_steps": ["..."],
     "deep_reading": ["..."]
   },
-  "birthday": {
-    "onchain_birthday": "2021-08-14",
-    "wallet_age_years": 4
+  "numerology": {
+    "wallet_number": 5,
+    "type": "Explorer",
+    "source": "wallet_address_hex"
   },
-  "numerology": { "destiny_number": 5, "type": "Explorer" },
-  "zodiac": { "sign": "Leo", "type": "Whale Aura" },
   "five_elements": { "wood": "Strong", "fire": "Medium" },
   "palm": { "wealth_line": 42, "adventure_line": 81 },
   "omens": { "suspicious_token_exposure": "High" }
@@ -56,7 +60,7 @@ export default function AgentGuidePage() {
         <h1 className="mt-3 text-4xl font-black text-white sm:text-6xl">Mantle Ark Omikuji Capability</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
           Mantle Ark Omikuji turns a public wallet address into a Japanese omikuji-style AI fortune card.
-          SurfAI wallet signals are interpreted as onchain birthday, numerology, zodiac, five elements, palm lines, risk omens, and monthly luck.
+          SurfAI wallet signals are interpreted as wallet number, omikuji type, paper-style fortune sections, palm lines, risk omens, and monthly luck.
         </p>
 
         <GuideBlock title="Capability: read wallet omikuji" code={READ_WALLET_CODE} />

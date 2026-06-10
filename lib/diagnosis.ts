@@ -1,6 +1,6 @@
 import { SAFETY_DISCLAIMER } from './safety';
 import { buildIdentityScan, buildSecurityCheckup, clamp } from './security';
-import { buildBirthday, buildFiveElements, buildNumerology, buildOmens, buildOmikuji, buildPalm, buildZodiac } from './omikuji';
+import { buildFiveElements, buildNumerology, buildOmens, buildOmikuji, buildPalm } from './omikuji';
 import type { Archetype, IdentityScan, SecurityCheckup, WalletDiagnosis, WalletInferred, WalletObserved } from './types';
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
@@ -26,8 +26,8 @@ function chooseArchetype(o: WalletObserved): Archetype {
     'DeFi Owl': o.defi_protocol_count * 19 + o.stablecoin_ratio * 30 + o.tx_count * 0.08,
     'Meme Ape': o.volatile_token_ratio * 95 + o.token_count * 0.9 - o.stablecoin_ratio * 18,
     'Stable Turtle': o.stablecoin_ratio * 120 + Math.max(0, 120 - o.tx_count) * 0.18,
-    'Diamond Dragon': o.wallet_age_days * 0.08 + Math.log10(o.net_worth_usd + 10) * 20 - o.days_since_last_tx * 0.05,
-    'NFT Cat': o.nft_count * 9 + o.token_count * 0.4 + o.wallet_age_days * 0.02,
+    'Diamond Dragon': Math.log10(o.net_worth_usd + 10) * 22 + o.tx_count * 0.04 - o.days_since_last_tx * 0.05,
+    'NFT Cat': o.nft_count * 9 + o.token_count * 0.4,
     'Ghost Wallet': o.days_since_last_tx * 0.75 + Math.max(0, 50 - o.tx_count) * 2
   };
 
@@ -40,7 +40,7 @@ function doctorNote(archetype: Archetype, security: SecurityCheckup, identity: I
     'DeFi Owl': 'This wallet shows protocol literacy and DeFi-native behavior, with signs of active onchain operation.',
     'Meme Ape': 'This wallet carries a risk-on profile and appears willing to interact with volatile assets.',
     'Stable Turtle': 'This wallet looks defensive and controlled, with a preference for lower-chaos positioning.',
-    'Diamond Dragon': 'This wallet has long-term onchain gravity, suggesting age, patience, or accumulated capital.',
+    'Diamond Dragon': 'This wallet has strong capital gravity, suggesting patience, conviction, or accumulated assets.',
     'NFT Cat': 'This wallet shows collector-like behavior and cultural participation through NFT exposure.',
     'Ghost Wallet': 'This wallet is quiet or dormant, with limited recent onchain symptoms.'
   };
@@ -62,8 +62,8 @@ function inferByArchetype(
 ): WalletInferred {
   const risk = clamp(o.volatile_token_ratio * 75 + o.token_count * 0.2 + o.chain_count * 2 - o.stablecoin_ratio * 20);
   const activity = clamp(o.tx_count / 8 + (180 - Math.min(180, o.days_since_last_tx)) * 0.2);
-  const level = clamp(o.wallet_age_days / 25 + o.tx_count / 18 + o.defi_protocol_count * 2 + o.chain_count * 2, 1, 99);
-  const health = clamp(100 - security.hack_exposure_score * 0.38 - security.suspicious_token_score * 0.28 - risk * 0.12 + identity.defi_native_score * 0.08 + Math.min(15, o.wallet_age_days / 120));
+  const level = clamp(o.tx_count / 14 + o.defi_protocol_count * 3 + o.chain_count * 3 + Math.log10(o.net_worth_usd + 10) * 4, 1, 99);
+  const health = clamp(100 - security.hack_exposure_score * 0.38 - security.suspicious_token_score * 0.28 - risk * 0.12 + identity.defi_native_score * 0.08);
 
   const table: Record<Archetype, Omit<WalletInferred, 'archetype' | 'risk_score' | 'activity_score' | 'level' | 'health_score' | 'doctor_note'>> = {
     'Airdrop Fox': {
@@ -133,13 +133,11 @@ export function diagnoseWallet(wallet: string, observed: WalletObserved): Wallet
   const identity = buildIdentityScan(observed);
   const archetype = chooseArchetype(observed);
   const inferred = inferByArchetype(archetype, observed, security, identity);
-  const birthday = buildBirthday(wallet, observed);
-  const numerology = buildNumerology(wallet, birthday);
-  const zodiac = buildZodiac(birthday);
+  const numerology = buildNumerology(wallet);
   const fiveElements = buildFiveElements(observed, identity);
   const palm = buildPalm(observed, security, identity);
   const omens = buildOmens(security, identity);
-  const omikuji = buildOmikuji(wallet, observed, inferred, security, identity, palm, numerology, zodiac);
+  const omikuji = buildOmikuji(wallet, observed, inferred, security, identity, palm, numerology);
   const encoded = encodeURIComponent(wallet);
 
   return {
@@ -149,9 +147,7 @@ export function diagnoseWallet(wallet: string, observed: WalletObserved): Wallet
     identity_scan: identity,
     security,
     omikuji,
-    birthday,
     numerology,
-    zodiac,
     five_elements: fiveElements,
     palm,
     omens,

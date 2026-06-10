@@ -11,7 +11,6 @@ export type ElementStrength = 'Strong' | 'Medium' | 'Weak';
 
 export type WalletObserved = {
   tx_count: number;
-  wallet_age_days: number;
   token_count: number;
   nft_count: number;
   stablecoin_ratio: number;
@@ -76,23 +75,11 @@ export type WalletInferred = {
   weaknesses: string[];
 };
 
-export type OnchainBirthday = {
-  onchain_birthday: string;
-  wallet_age_years: number;
-  source: 'first_visible_onchain_activity' | 'wallet_age_estimate' | 'address_seed_fallback';
-};
-
 export type Numerology = {
-  destiny_number: number;
+  wallet_number: number;
   type: string;
   message: string;
-};
-
-export type Zodiac = {
-  sign: string;
-  sign_en: string;
-  type: string;
-  message: string;
+  source: 'wallet_address_hex';
 };
 
 export type FiveElements = {
@@ -121,6 +108,11 @@ export type Omens = {
   targeted_like_exposure: RiskLevel;
 };
 
+export type OmikujiSection = {
+  label: string;
+  text: string;
+};
+
 export type Omikuji = {
   rank: FortuneRank;
   rank_en: string;
@@ -141,6 +133,7 @@ export type Omikuji = {
   lucky_action: string;
   golden_words: string;
   oracle_message: string;
+  sections: OmikujiSection[];
   ritual_steps: string[];
   deep_reading: string[];
 };
@@ -152,9 +145,7 @@ export type WalletDiagnosis = {
   identity_scan: IdentityScan;
   security: SecurityCheckup;
   omikuji: Omikuji;
-  birthday: OnchainBirthday;
   numerology: Numerology;
-  zodiac: Zodiac;
   five_elements: FiveElements;
   palm: PalmReading;
   omens: Omens;

@@ -92,7 +92,7 @@ export function buildIdentityScan(o: WalletObserved): IdentityScan {
   const whaleLike = clamp(Math.log10(o.net_worth_usd + 10) * 18 + (o.net_worth_usd > 100000 ? 18 : 0));
   const defiNative = clamp(o.defi_protocol_count * 9 + o.chain_count * 4 + o.tx_count * 0.03);
   const riskExposure = clamp(o.volatile_token_ratio * 85 + (o.spam_name_count ?? 0) * 8 + (o.risky_label_count ?? 0) * 15);
-  const humanLike = clamp(100 - botLike * 0.55 + Math.min(25, o.nft_count * 2) + Math.min(20, o.wallet_age_days / 80));
+  const humanLike = clamp(100 - botLike * 0.55 + Math.min(25, o.nft_count * 2) + Math.min(20, o.tx_count / 25));
 
   return {
     bot_like_score: botLike,
