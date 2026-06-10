@@ -3,8 +3,9 @@ name: mantle-ark-omikuji
 description: >-
   Mantle Ark Omikuji agent skill for Mantle Turing Test Hackathon 2026.
   Analyzes a public wallet with SurfAI, generates Japanese omikuji fortune,
-  risk assessment, and concrete Mantle DeFi action proposals (Merchant Moe,
-  Agni Finance, mETH, Mantle Bridge). Use when the user asks for wallet omikuji,
+  risk assessment, and Mantle DeFi learning prompts (Merchant Moe,
+  Agni Finance, mETH, Mantle Bridge — docs only, not trade instructions).
+  Use when the user asks for wallet omikuji,
   onchain fortune, Mantle DeFi recommendations, or runs /mantle-ark-omikuji.
 tools:
   - bash
@@ -16,7 +17,7 @@ Turn a public wallet address into a **three-part agent report**:
 
 1. **おみくじ結果** — fortune rank + one-liner
 2. **リスク評価** — security level + symptoms
-3. **Mantle DeFi アクション提案** — 3 concrete, protocol-named steps
+3. **Mantle DeFi 学習ルート** — 3 protocol-named learning prompts (not execution steps)
 
 This skill respects the SurfAI Skills system: use `surf` CLI for onchain data,
 then call the Mantle Ark Omikuji API for diagnosis logic.

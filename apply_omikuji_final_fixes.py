@@ -84,8 +84,8 @@ if text:
     text = text.replace("Great Curse", "Great Caution").replace("Curse", "Caution").replace("Great Cautione", "Great Caution")
     write("lib/omikuji.ts", text)
 
-# compatibility if present
-for path in ["lib/compatibility.ts", "lib/diagnosis.ts"]:
+# diagnosis and other libs
+for path in ["lib/diagnosis.ts"]:
     text = read(path)
     if text:
         text = text.replace("Great Curse", "Great Caution").replace("Curse", "Caution").replace("Great Cautione", "Great Caution")
@@ -161,9 +161,6 @@ Some shrines and temples use different ordering, especially for the position of 
     text = text.replace('"rank": "Future Blessing"', '"rank": "末吉"')
     text = text.replace('"rank": "Caution"', '"rank": "凶"')
     text = text.replace('"rank": "Great Caution"', '"rank": "大凶"')
-    text = text.replace("Pair Rank: Great Blessing", "Pair Rank: 大吉 / Great Blessing")
-    text = text.replace("Pair Rank: Blessing", "Pair Rank: 吉 / Blessing")
-    text = text.replace("Pair Rank: Middle Blessing", "Pair Rank: 中吉 / Middle Blessing")
     write("README.md", text)
 
 print("\nNext:")

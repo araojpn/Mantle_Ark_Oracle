@@ -1,21 +1,21 @@
 # Mantle Ark Omikuji
 
-**SurfAI Wallet Agent — Omikuji Fortune + Mantle DeFi Actions**
+**SurfAI Wallet Agent — Omikuji Fortune + Mantle DeFi Learning Paths**
 
 > Built for **Mantle Turing Test Hackathon 2026**
 
-Mantle Ark Omikuji is an AI agent that turns any public wallet into a Japanese omikuji fortune **and** three concrete Mantle DeFi action proposals.
+Mantle Ark Omikuji is an AI agent that turns any public wallet into a Japanese omikuji fortune **and** three Mantle DeFi **learning prompts** (lucky research paths — not trade instructions).
 
 ```txt
 Wallet address
 → SurfAI analyze (tokens, transfers, DeFi, risk)
 → Risk judge (security level + omens)
 → Omikuji draw (rank, palm lines, wallet number)
-→ Mantle DeFi propose (Merchant Moe, Agni Finance, mETH, Mantle Bridge)
+→ Mantle DeFi research paths (Merchant Moe, Agni Finance, mETH, Mantle Bridge — docs only)
 → Shareable fortune card + PNG export
 ```
 
-Users only paste a wallet address. When `SURF_API_KEY` is configured, the server-side SurfAI adapter reads public wallet behavior. If SurfAI is unavailable, deterministic mock signals keep the demo working.
+Users only paste a wallet address — no wallet connection, login, or network switch required. When `SURF_API_KEY` is configured, the server-side SurfAI adapter reads public wallet behavior. If SurfAI is unavailable, deterministic mock signals keep the demo working.
 
 ---
 
@@ -66,10 +66,10 @@ Example Fortune Card:
 https://mantle-ark-oracle.vercel.app/omikuji?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2
 ```
 
-Compatibility Omikuji:
+Demo address (empty input fallback):
 
 ```txt
-https://mantle-ark-oracle.vercel.app/compatibility
+https://mantle-ark-oracle.vercel.app/omikuji?addr=0x8ba1f109551bd432803012645ac136ddd64dba72
 ```
 
 Agent Guide:
@@ -97,7 +97,7 @@ Wallet address
 → Five elements
 → Wallet palm reading
 → Risk omens
-→ Compatibility fortune
+→ Mantle DeFi lucky research paths
 → Shareable card
 ```
 
@@ -346,37 +346,20 @@ Next month, your protection luck may improve if you avoid unknown approvals and 
 
 ---
 
-### 9. Compatibility Omikuji
+### 9. Mantle DeFi Lucky Research Path
 
-Users can enter two wallet addresses and receive a compatibility fortune.
+After omikuji and risk omens, the app returns `agent_plan` with exactly **3 learning prompts** tied to Mantle ecosystem protocols (Merchant Moe, Agni Finance, Lendle, mETH, INIT Capital, and similar).
 
-The compatibility card includes:
-
-* Pair fortune rank
-* Compatibility score
-* Pair type
-* Resonance line
-* Conflict line
-* This month pair fortune
-* Next month pair fortune
-* Golden words
+Each path uses strategies such as **Explore, Learn, Observe, Review, Compare** — never swap, LP, allocation, buy, or sell instructions.
 
 Example:
 
 ```txt
-Pair Rank: 大吉 / Great Blessing
-Pair Type: Explorer x Guardian
+Agent posture: Curious DeFi Reader
 
-Resonance Line:
-Wallet A has strong adventure lines.
-Wallet B has strong protection lines.
-This pair has a healthy balance between exploration and caution.
-
-Conflict Line:
-If Wallet A touches too many unknown protocols, Wallet B’s protection luck may be disturbed.
-
-Golden Words:
-When adventure and protection meet, fortune grows.
+1. Agni Finance — Explore how Mantle liquidity pools are documented
+2. Merchant Moe — Learn fee flow diagrams from official docs
+3. Lendle — Review supply-market safety text after reading risk omens
 ```
 
 ---
@@ -384,15 +367,27 @@ When adventure and protection meet, fortune grows.
 ## Product Flow
 
 ```txt
-1. User opens the app
-2. User pastes a public wallet address
-3. The app fetches SurfAI wallet signals or uses deterministic fallback signals
-4. Signals are converted into normalized features
-5. Rule-based logic generates omikuji rank, wallet number, omikuji type, five elements, and palm lines
-6. The app displays a shareable fortune card
-7. Optional: users compare two wallets with compatibility omikuji
+1. User opens the home page
+2. User pastes a public wallet address (or leaves empty for demo address)
+3. User clicks「おみくじを引く」or presses Enter
+4. The app fetches SurfAI wallet signals or uses deterministic fallback signals
+5. Signals are converted into normalized features
+6. Rule-based logic generates omikuji rank, wallet number, omikuji type, five elements, palm lines, and agent_plan
+7. The app displays a shareable fortune card (PNG download, X share)
 8. Optional: diagnosis hash can be prepared for Mantle verification
 ```
+
+### Home page UX (no manual required)
+
+The landing page is Japanese-first and self-explanatory:
+
+* **Single input** — paste `0x...` and submit; wallet connection is not used
+* **Address copy help** — MetaMask, block explorer, and other wallet copy paths
+* **3-step explainer** — paste → AI reads onchain palm lines → omikuji card
+* **FAQ** — no connection, read-only data, not investment advice, deterministic results
+* **Demo link** — try a sample address before using your own
+
+Old `/compatibility` URLs redirect permanently to `/`.
 
 ---
 
@@ -400,7 +395,7 @@ When adventure and protection meet, fortune grows.
 
 Mantle Ark Omikuji has a server-side SurfAI adapter.
 
-When `SURF_API_KEY` is configured, the app uses SurfAI wallet intelligence to read public wallet behavior across configured chains such as Ethereum, Base, and Arbitrum. The API response exposes the active data path in `observed.source`:
+When `SURF_API_KEY` is configured, the app uses SurfAI wallet intelligence to read public wallet behavior across configured chains such as Mantle, Ethereum, Base, and Arbitrum. The API response exposes the active data path in `observed.source`:
 
 ```txt
 surfai        = live SurfAI data was used
@@ -592,62 +587,6 @@ Trimmed response example:
 
 ---
 
-### `POST /api/capability/compatibility`
-
-Generate compatibility omikuji for two wallets.
-
-Request:
-
-```json
-{
-  "walletA": "0x1111111111111111111111111111111111111111",
-  "walletB": "0x2222222222222222222222222222222222222222"
-}
-```
-
-Alternative keys are also supported:
-
-```json
-{
-  "wallet_a": "0x1111111111111111111111111111111111111111",
-  "wallet_b": "0x2222222222222222222222222222222222222222"
-}
-```
-
-Trimmed response example:
-
-```json
-{
-  "wallet_a": {
-    "wallet": "0x1111111111111111111111111111111111111111",
-    "observed": { "source": "surfai" },
-    "omikuji": { "rank": "中吉" },
-    "inferred": { "archetype": "Airdrop Fox" }
-  },
-  "wallet_b": {
-    "wallet": "0x2222222222222222222222222222222222222222",
-    "observed": { "source": "surfai" },
-    "omikuji": { "rank": "吉" },
-    "inferred": { "archetype": "Stable Turtle" }
-  },
-  "score": 84,
-  "rank": "大吉",
-  "rank_en": "Great Blessing",
-  "relationship": "Adventurer x Guardian",
-  "pair_diagnosis": "Great Blessing Pair Omikuji",
-  "summary": "Great Blessing Pair Omikuji: Adventurer x Guardian...",
-  "resonance_line": "Wallet A has the stronger adventure line...",
-  "conflict_line": "If both wallets touch unknown contracts or suspicious tokens at the same time...",
-  "this_month": "Pair luck is strong this month. Clear role sharing improves the reading.",
-  "next_month": "The resonance line should remain next month if both wallets keep clean protection habits.",
-  "golden_words": "When exploration and protection meet, good fortune has room to grow.",
-  "evidence": ["Risk rhythm match: 82%"],
-  "safety": { "disclaimer": "..." }
-}
-```
-
----
-
 ### `POST /api/record-fate`
 
 Mock or future Mantle verification endpoint.
@@ -694,25 +633,26 @@ Response example:
 /
 ```
 
-Home page. Enter wallet address.
+Home page. Japanese-first landing with paste-only wallet input, copy help, FAQ, and demo link.
 
 ```txt
 /omikuji?addr=0x...
 ```
 
-Main omikuji card page.
-
-```txt
-/compatibility
-```
-
-Two-wallet compatibility omikuji.
+Main omikuji card page. Shows analyzed address and a link back to try another address.
 
 ```txt
 /agent-guide
 ```
 
 Capability guide for agents, Minds, or developers.
+
+Redirects:
+
+```txt
+/tarot        → /omikuji
+/compatibility → /   (removed feature; old links land on home)
+```
 
 ---
 
@@ -737,7 +677,7 @@ Create `.env.local` for local development.
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 SURF_API_KEY=
 SURF_API_BASE_URL=https://api.asksurf.ai/gateway
-SURF_CHAINS=ethereum,base,arbitrum
+SURF_CHAINS=mantle,ethereum,base,arbitrum
 ```
 
 For production on Vercel:
@@ -746,7 +686,7 @@ For production on Vercel:
 NEXT_PUBLIC_APP_URL=https://mantle-ark-oracle.vercel.app
 SURF_API_KEY=your_surf_api_key
 SURF_API_BASE_URL=https://api.asksurf.ai/gateway
-SURF_CHAINS=ethereum,base,arbitrum
+SURF_CHAINS=mantle,ethereum,base,arbitrum
 ```
 
 Important:
@@ -862,7 +802,7 @@ Why it fits:
 * shareable fortune card
 * Japanese omikuji theme
 * monthly replay loop
-* compatibility feature
+* paste-only home UX (no wallet connect)
 * server-side SurfAI wallet adapter with deterministic fallback
 * Mantle-ready verification hash and recorder contract skeleton
 
@@ -889,9 +829,10 @@ Mantle Ark Omikuji reads wallet transactions like onchain palm lines and turns p
 Already implemented in the MVP:
 
 * Wallet omikuji card
-* Pair compatibility omikuji
+* Japanese-first home page (paste address only)
 * Server-side SurfAI adapter
 * Deterministic mock fallback
+* Mantle DeFi lucky research paths (`agent_plan`)
 * Shareable PNG card download
 * X share text generator
 * Mock fate recorder response
@@ -905,7 +846,6 @@ Planned features:
 * Monthly fortune history
 * More omikuji text variations
 * More Japanese-style visual design
-* Compatibility card sharing
 
 ---
 
