@@ -7,10 +7,9 @@ export function Header() {
         <Link href="/" className="text-lg font-black tracking-tight text-white">
           Mantle Ark Omikuji
         </Link>
-        <nav className="flex items-center gap-3 text-sm font-bold text-slate-300">
-          <Link href="/compatibility" className="hover:text-white">Pair Omikuji</Link>
-          <Link href="/agent-guide" className="hover:text-white">Agent Guide</Link>
-        </nav>
+        <p className="hidden text-xs font-semibold text-slate-400 sm:block">
+          アドレスを貼るだけ · Paste address only
+        </p>
       </div>
     </header>
   );

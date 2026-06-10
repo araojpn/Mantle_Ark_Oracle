@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, type FormEvent, type KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 
 const SAMPLE = '0x8ba1f109551bd432803012645ac136ddd64dba72';
@@ -12,43 +12,80 @@ export function WalletInput() {
   const [isDrawing, setIsDrawing] = useState(false);
   const [isPending, startTransition] = useTransition();
 
-  function submit() {
-    const value = address.trim() || SAMPLE;
-    if (!/^0x[a-fA-F0-9]{40}$/.test(value)) {
-      setError('Enter a valid 0x wallet address, or leave blank for demo.');
+  function goToOmikuji(value: string) {
+    const trimmed = value.trim() || SAMPLE;
+    if (!/^0x[a-fA-F0-9]{40}$/.test(trimmed)) {
+      setError('0x から始まる40文字のウォレットアドレスを入力してください。空欄のままならデモ用アドレスで占います。');
       return;
     }
     setIsDrawing(true);
     startTransition(() => {
-      router.push(`/omikuji?addr=${encodeURIComponent(value)}`);
+      router.push(`/omikuji?addr=${encodeURIComponent(trimmed)}`);
     });
   }
 
+  function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    goToOmikuji(address);
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      goToOmikuji(address);
+    }
+  }
+
+  function tryDemo() {
+    setAddress('');
+    setError('');
+    goToOmikuji(SAMPLE);
+  }
+
+  const busy = isDrawing || isPending;
+
   return (
-    <div className="w-full rounded-3xl border border-white/10 bg-white/10 p-5 shadow-glow backdrop-blur">
-      <label className="text-sm font-semibold text-slate-200">Public wallet address</label>
-      <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+    <form onSubmit={onSubmit} className="w-full rounded-3xl border-2 border-purple-400/30 bg-white/10 p-6 shadow-glow backdrop-blur sm:p-8">
+      <div className="text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">Step 1 — ここだけ</p>
+        <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">ウォレットアドレスを貼り付け</h2>
+        <p className="mt-2 text-sm text-slate-300">接続不要 · 秘密鍵不要 · 公開アドレスだけでOK</p>
+      </div>
+
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <input
           value={address}
           onChange={(event) => {
             setAddress(event.target.value);
             setError('');
           }}
-          placeholder={SAMPLE}
-          className="min-h-12 flex-1 rounded-2xl border border-white/10 bg-black/30 px-4 text-white outline-none ring-0 placeholder:text-slate-500 focus:border-purple-300"
+          onKeyDown={onKeyDown}
+          placeholder="0x... をここに貼り付け（空欄ならデモ）"
+          aria-label="Wallet address"
+          className="min-h-14 flex-1 rounded-2xl border border-white/15 bg-black/40 px-5 text-base text-white outline-none placeholder:text-slate-500 focus:border-amber-300 focus:ring-2 focus:ring-amber-300/20"
         />
         <button
-          onClick={submit}
-          disabled={isDrawing || isPending}
-          className="min-h-12 rounded-2xl bg-purple-500 px-6 font-bold text-white transition hover:bg-purple-400 disabled:cursor-wait disabled:bg-purple-300"
+          type="submit"
+          disabled={busy}
+          className="min-h-14 shrink-0 rounded-2xl bg-[#d90000] px-8 text-lg font-black text-white transition hover:bg-[#b80000] disabled:cursor-wait disabled:opacity-70"
         >
-          {isDrawing || isPending ? 'Drawing...' : 'Draw Omikuji'}
+          {busy ? 'おみくじ抽選中…' : 'おみくじを引く'}
         </button>
       </div>
+
       {error ? <p className="mt-3 text-sm text-rose-300">{error}</p> : null}
-      <p className="mt-3 text-xs text-slate-400">
-        No wallet connection. Public address only. Omikuji-style reading based on public onchain signals. No owner identification or financial advice.
-      </p>
-    </div>
+
+      <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
+        <button
+          type="button"
+          onClick={tryDemo}
+          disabled={busy}
+          className="text-sm font-bold text-amber-200 underline-offset-4 hover:text-amber-100 hover:underline disabled:opacity-60"
+        >
+          まずはデモアドレスで試す →
+        </button>
+        <p className="text-xs text-slate-400">Enter キーでも抽選できます</p>
+      </div>
+    </form>
   );
 }

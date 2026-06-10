@@ -39,14 +39,6 @@ const RESPONSE_CODE = `{
   }
 }`;
 
-const COMPAT_CODE = `POST /api/capability/compatibility
-Content-Type: application/json
-
-{
-  "wallet_a": "0x...",
-  "wallet_b": "0x..."
-}`;
-
 export default function AgentGuidePage() {
   return (
     <main className="min-h-screen pb-20">
@@ -69,8 +61,6 @@ export default function AgentGuidePage() {
 
         <GuideBlock title="Capability: read wallet omikuji" code={READ_WALLET_CODE} />
         <GuideBlock title="Response shape" code={RESPONSE_CODE} />
-        <GuideBlock title="Capability: pair omikuji" code={COMPAT_CODE} />
-
         <div className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-5">
           <h2 className="text-2xl font-black text-white">Safety</h2>
           <ul className="mt-3 space-y-2 text-slate-300">

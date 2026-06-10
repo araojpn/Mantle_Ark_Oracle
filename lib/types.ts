@@ -171,23 +171,3 @@ export type WalletDiagnosis = {
     disclaimer: string;
   };
 };
-
-export type CompatibilityResult = {
-  wallet_a: WalletDiagnosis;
-  wallet_b: WalletDiagnosis;
-  score: number;
-  rank: FortuneRank;
-  rank_en: string;
-  relationship: string;
-  pair_diagnosis: string;
-  summary: string;
-  resonance_line: string;
-  conflict_line: string;
-  this_month: string;
-  next_month: string;
-  golden_words: string;
-  evidence: string[];
-  safety: {
-    disclaimer: string;
-  };
-};
