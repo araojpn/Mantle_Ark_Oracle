@@ -386,6 +386,7 @@ The landing page is Japanese-first and self-explanatory:
 * **3-step explainer** — paste → AI reads onchain palm lines → omikuji card
 * **FAQ** — no connection, read-only data, not investment advice, deterministic results
 * **Demo link** — try a sample address before using your own
+* **Language toggle** — switch UI between Japanese (日本語) and English (EN) in the header; preference is saved in `localStorage`
 
 Old `/compatibility` URLs redirect permanently to `/`.
 

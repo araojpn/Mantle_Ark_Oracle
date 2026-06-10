@@ -2,31 +2,27 @@
 
 import { useEffect, useState } from 'react';
 import { Header } from '@/components/Header';
-
-const STEPS = [
-  { id: 1, label: 'SurfAI Analyze', detail: 'Reading wallet transfers, tokens, and DeFi protocols…' },
-  { id: 2, label: 'Risk Judge', detail: 'Scoring suspicious tokens, approvals, and hack exposure…' },
-  { id: 3, label: 'Omikuji Draw', detail: 'Mapping palm lines to fortune rank and wallet number…' },
-  { id: 4, label: 'Mantle DeFi Research', detail: 'Gathering Lendle, Merchant Moe, Agni, and mETH learning paths…' }
-] as const;
+import { useLanguage } from '@/components/LanguageProvider';
 
 export default function OmikujiLoading() {
+  const { dict } = useLanguage();
+  const t = dict.loading;
   const [activeStep, setActiveStep] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % STEPS.length);
+      setActiveStep((prev) => (prev + 1) % t.steps.length);
     }, 1400);
     return () => clearInterval(timer);
-  }, []);
+  }, [t.steps.length]);
 
   return (
     <main className="min-h-screen pb-20">
       <Header />
       <section className="mx-auto w-full max-w-3xl px-5 pt-8">
         <div className="mb-4 rounded-2xl border border-amber-300/25 bg-amber-400/10 px-4 py-3">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">AI Agent Running</p>
-          <p className="mt-1 text-sm text-amber-50">Analyze → Risk Omens → Research</p>
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">{t.agentRunning}</p>
+          <p className="mt-1 text-sm text-amber-50">{t.agentFlow}</p>
         </div>
 
         <div className="bg-[#fffdf7] p-3 text-[#18110f] shadow-2xl sm:p-5">
@@ -35,17 +31,17 @@ export default function OmikujiLoading() {
               <div className="border border-[#d90000] px-4 py-10 text-center sm:px-6">
                 <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#9f0000]">Mantle Ark Omikuji</p>
                 <h1 className="mt-4 font-serif text-4xl font-black leading-none text-[#d90000] sm:text-6xl">
-                  Agent Thinking…
+                  {t.thinking}
                 </h1>
-                <p className="mt-4 text-sm font-bold tracking-[0.2em] text-[#9f0000]">SURFAI → OMIKUJI → MANTLE DEFI</p>
+                <p className="mt-4 text-sm font-bold tracking-[0.2em] text-[#9f0000]">{t.pipeline}</p>
               </div>
 
               <div className="mt-7 space-y-3 border-t border-[#d90000]/25 pt-6">
-                {STEPS.map((step, index) => {
+                {t.steps.map((step, index) => {
                   const state = index < activeStep ? 'done' : index === activeStep ? 'active' : 'pending';
                   return (
                     <div
-                      key={step.id}
+                      key={step.label}
                       className={`rounded-lg border px-4 py-3 transition-colors ${
                         state === 'active'
                           ? 'border-[#d90000] bg-[#fff3ee]'
@@ -64,7 +60,7 @@ export default function OmikujiLoading() {
                                 : 'bg-[#ead8cf] text-[#6f5a50]'
                           }`}
                         >
-                          {state === 'done' ? '✓' : step.id}
+                          {state === 'done' ? '✓' : index + 1}
                         </span>
                         <div>
                           <p className="text-sm font-black text-[#18110f]">{step.label}</p>
@@ -76,9 +72,7 @@ export default function OmikujiLoading() {
                 })}
               </div>
 
-              <p className="mt-6 text-center text-xs leading-6 text-[#6f5a50]">
-                Public wallet signals only. Not financial advice.
-              </p>
+              <p className="mt-6 text-center text-xs leading-6 text-[#6f5a50]">{t.footer}</p>
             </div>
           </div>
         </div>

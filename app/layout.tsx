@@ -1,16 +1,19 @@
 import type { Metadata } from 'next';
+import { LanguageProvider } from '@/components/LanguageProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Mantle Ark Omikuji — アドレスを貼るだけAIおみくじ',
+  title: 'Mantle Ark Omikuji — Paste address · AI omikuji',
   description:
-    'ウォレットアドレスを貼るだけで、公開オンチェーンデータから日本式おみくじを表示。接続不要・読み取り専用。'
+    'Paste a wallet address to draw a Japanese-style AI omikuji from public onchain data. No wallet connection. Read-only.'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja">
-      <body>{children}</body>
+    <html lang="ja" suppressHydrationWarning>
+      <body>
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }

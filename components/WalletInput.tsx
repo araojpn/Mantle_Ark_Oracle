@@ -2,11 +2,14 @@
 
 import { useState, useTransition, type FormEvent, type KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import { useLanguage } from '@/components/LanguageProvider';
 
 const SAMPLE = '0x8ba1f109551bd432803012645ac136ddd64dba72';
 
 export function WalletInput() {
   const router = useRouter();
+  const { dict } = useLanguage();
+  const t = dict.walletInput;
   const [address, setAddress] = useState('');
   const [error, setError] = useState('');
   const [isDrawing, setIsDrawing] = useState(false);
@@ -15,7 +18,7 @@ export function WalletInput() {
   function goToOmikuji(value: string) {
     const trimmed = value.trim() || SAMPLE;
     if (!/^0x[a-fA-F0-9]{40}$/.test(trimmed)) {
-      setError('0x から始まる40文字のウォレットアドレスを入力してください。空欄のままならデモ用アドレスで占います。');
+      setError(t.error);
       return;
     }
     setIsDrawing(true);
@@ -47,9 +50,9 @@ export function WalletInput() {
   return (
     <form onSubmit={onSubmit} className="w-full rounded-3xl border-2 border-purple-400/30 bg-white/10 p-6 shadow-glow backdrop-blur sm:p-8">
       <div className="text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">Step 1 — ここだけ</p>
-        <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">ウォレットアドレスを貼り付け</h2>
-        <p className="mt-2 text-sm text-slate-300">接続不要 · 秘密鍵不要 · 公開アドレスだけでOK</p>
+        <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">{t.stepLabel}</p>
+        <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">{t.title}</h2>
+        <p className="mt-2 text-sm text-slate-300">{t.subtitle}</p>
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -60,7 +63,7 @@ export function WalletInput() {
             setError('');
           }}
           onKeyDown={onKeyDown}
-          placeholder="0x... をここに貼り付け（空欄ならデモ）"
+          placeholder={t.placeholder}
           aria-label="Wallet address"
           className="min-h-14 flex-1 rounded-2xl border border-white/15 bg-black/40 px-5 text-base text-white outline-none placeholder:text-slate-500 focus:border-amber-300 focus:ring-2 focus:ring-amber-300/20"
         />
@@ -69,7 +72,7 @@ export function WalletInput() {
           disabled={busy}
           className="min-h-14 shrink-0 rounded-2xl bg-[#d90000] px-8 text-lg font-black text-white transition hover:bg-[#b80000] disabled:cursor-wait disabled:opacity-70"
         >
-          {busy ? 'おみくじ抽選中…' : 'おみくじを引く'}
+          {busy ? t.submitting : t.submit}
         </button>
       </div>
 
@@ -82,9 +85,9 @@ export function WalletInput() {
           disabled={busy}
           className="text-sm font-bold text-amber-200 underline-offset-4 hover:text-amber-100 hover:underline disabled:opacity-60"
         >
-          まずはデモアドレスで試す →
+          {t.tryDemo}
         </button>
-        <p className="text-xs text-slate-400">Enter キーでも抽選できます</p>
+        <p className="text-xs text-slate-400">{t.enterHint}</p>
       </div>
     </form>
   );
