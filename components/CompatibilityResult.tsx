@@ -8,13 +8,14 @@ export function CompatibilityResult({ result }: { result: CompatibilityResultTyp
           <div className="border border-[#d90000] px-4 py-6 sm:px-7 sm:py-8">
             <header className="rounded-xl border border-[#d90000]/40 bg-gradient-to-b from-[#fff5f0] to-[#fffdf7] px-4 py-6 text-center sm:px-6">
               <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#9f0000]">Pair Omikuji / 相性おみくじ</p>
-              <h2 className="mt-3 font-serif text-4xl font-black leading-none text-[#d90000] sm:text-6xl">
-                御神籤：{result.rank}
-              </h2>
-              <p className="mt-2 font-serif text-xl text-[#6f5a50]">
-                {result.rank} / {result.rank_en}
+              <p className="mt-4 text-xs font-bold tracking-[0.25em] text-[#9f0000]/80">本日の相性御神籤</p>
+              <h2 className="mt-2 font-serif text-4xl font-black leading-none text-[#d90000] sm:text-6xl">{result.rank}</h2>
+              <p className="mt-2 font-serif text-base uppercase tracking-[0.2em] text-[#6f5a50] sm:text-lg">
+                {result.rank_en}
               </p>
-              <p className="mt-1 text-xs font-semibold tracking-[0.16em] text-[#9f0000]/80">Pair Rank / 相性ランク</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#9f0000]/60">
+                Pair Rank / 相性ランク
+              </p>
               <p className="mt-4 text-lg font-black text-[#18110f]">
                 Compatibility Score / 相性スコア：{result.score}/100
               </p>

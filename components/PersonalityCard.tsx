@@ -43,7 +43,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
   }
 
   function shareOnX() {
-    const text = `御神籤：${rankJp} — Mantle Ark Omikuji ${omikuji.number}. Lucky research, not trade advice. #MantleAIHackathon`;
+    const text = `本日の御神籤 ${rankJp}（${omikuji.rank_en}）— Mantle Ark Omikuji ${omikuji.number}. Lucky research, not trade advice. #MantleAIHackathon`;
     const url = encodeURIComponent(window.location.href);
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`, '_blank');
   }
@@ -68,11 +68,16 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
           <div className="border border-[#d90000] px-4 py-6 sm:px-7 sm:py-8">
             <header className="rounded-xl border border-[#d90000]/40 bg-gradient-to-b from-[#fff5f0] to-[#fffdf7] px-4 py-6 text-center sm:px-6">
               <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#9f0000]">Mantle Ark Omikuji</p>
-              <h1 className={`mt-3 font-serif font-black leading-none text-[#d90000] ${rankClass(rankJp)}`}>
-                御神籤：{rankJp}
+              <p className="mt-4 text-xs font-bold tracking-[0.25em] text-[#9f0000]/80">本日の御神籤</p>
+              <h1 className={`mt-2 font-serif font-black leading-none text-[#d90000] ${rankClass(rankJp)}`}>
+                {rankJp}
               </h1>
-              <p className="mt-2 font-serif text-base text-[#6f5a50] sm:text-lg">{omikuji.rank_en}</p>
-              <p className="mt-1 text-xs font-semibold tracking-[0.16em] text-[#9f0000]/80">AI Onchain Omikuji Rank</p>
+              <p className="mt-2 font-serif text-base uppercase tracking-[0.2em] text-[#6f5a50] sm:text-lg">
+                {omikuji.rank_en}
+              </p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#9f0000]/60">
+                AI Onchain Omikuji Rank
+              </p>
               <p className="mt-4 text-base font-semibold italic leading-relaxed text-[#5c4b43] sm:text-lg">
                 {omikuji.golden_words}
               </p>
@@ -97,11 +102,11 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
               {agent_plan.mantle_note ? (
                 <p className="mt-2 text-xs leading-6 text-[#6f5a50]">{agent_plan.mantle_note}</p>
               ) : null}
-              <ul className="mt-4 space-y-4">
+              <div className="mt-4 space-y-4">
                 {agent_plan.actions.map((action, index) => (
                   <ResearchPathItem key={`${action.protocol}-${action.strategy}`} index={index + 1} action={action} />
                 ))}
-              </ul>
+              </div>
             </section>
 
             <section className="mt-6">
@@ -231,13 +236,13 @@ function SummaryCard({ label, text, accent }: { label: string; text: string; acc
 
 function ResearchPathItem({ index, action }: { index: number; action: AgentAction }) {
   return (
-    <li className="rounded-lg border border-[#d90000]/25 bg-white p-4">
-      <p className="text-sm font-black leading-7 text-[#18110f]">
+    <div className="rounded-lg border border-[#d90000]/25 bg-white p-4">
+      <h4 className="text-sm font-black leading-7 text-[#18110f]">
         {index}. {action.protocol} {action.strategy}
-      </p>
+      </h4>
       <p className="mt-1.5 whitespace-pre-wrap text-sm leading-7 text-[#5c4b43]">{action.step}</p>
       <p className="mt-2 whitespace-pre-wrap text-xs leading-6 text-[#6f5a50]">{action.research_prompt}</p>
-    </li>
+    </div>
   );
 }
 
