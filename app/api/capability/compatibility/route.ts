@@ -5,8 +5,8 @@ import { isLikelyAddress, normalizeAddress } from '@/lib/safety';
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const walletA = normalizeAddress(body.wallet_a || '');
-    const walletB = normalizeAddress(body.wallet_b || '');
+    const walletA = normalizeAddress(body.wallet_a || body.walletA || '');
+    const walletB = normalizeAddress(body.wallet_b || body.walletB || '');
     if (!isLikelyAddress(walletA) || !isLikelyAddress(walletB)) {
       return NextResponse.json({ error: 'Invalid wallet address' }, { status: 400 });
     }

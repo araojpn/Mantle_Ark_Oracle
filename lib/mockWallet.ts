@@ -32,6 +32,8 @@ export function getMockObserved(wallet: string): WalletObserved {
     defi_protocol_count: pick(seed >>> 4, 0, 16),
     chain_count: pick(seed >>> 5, 1, 9),
     days_since_last_tx: pick(seed >>> 6, 0, 180),
-    net_worth_usd: pick(seed >>> 7, 80, 250000)
+    net_worth_usd: pick(seed >>> 7, 80, 250000),
+    source: 'mock-fallback',
+    chains: []
   };
 }

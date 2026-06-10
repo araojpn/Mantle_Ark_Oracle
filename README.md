@@ -1,47 +1,59 @@
-# Mantle Ark Oracle
+# Mantle Ark Omikuji
 
-SurfAI-ready onchain personality and compatibility Capability for consumer AI.
+AI Onchain Fortune & Wallet Palm Reading for public wallets.
 
-Mantle Ark Oracle turns any public Mantle wallet into a safe, shareable AI personality card. Users only paste a wallet address. The app separates observed onchain-style signals from AI-style interpretation, then returns a viral card URL and compatibility profile.
+Mantle Ark Omikuji turns any public wallet into a Japanese omikuji-style AI fortune card. SurfAI analyzes public wallet behavior such as token holdings, transfers, DeFi usage, NFT activity, and suspicious token exposure. The app reads wallet transactions like onchain palm lines and generates blessing rank, monthly fortune, onchain birthday, numerology, zodiac, five-element balance, risk omens, and compatibility.
 
-## Core concept
+## Core flow
 
-Wallet address  
-→ SurfAI-ready wallet behavior adapter  
-→ observed signals  
-→ personality inference  
-→ shareable card  
-→ optional Mantle diagnosis hash record
+```txt
+wallet address
+→ SurfAI-ready wallet behavior analysis
+→ onchain birthday
+→ numerology / zodiac / five elements
+→ wallet palm lines
+→ omikuji rank
+→ this month / next month fortune
+→ shareable card
+```
 
-## MVP features
+## Pages
 
-- Wallet address input only
-- AI-style wallet personality card
-- Two-wallet compatibility diagnosis
-- Capability-style JSON API
-- `/agent-guide` for other agents/Minds
-- PNG card download
-- X share intent
-- Safe fallback mock data for stable demos
-- Optional Mantle recorder contract stub
+```txt
+/                     Wallet input
+/tarot?addr=0x...     Omikuji card
+/compatibility        2-wallet compatibility omikuji
+/agent-guide          Capability API guide
+```
 
-## Safety model
+## API
 
-- Observed data and inferred interpretation are separated.
-- The app does not identify a real person.
-- The app does not provide financial advice.
-- The output is entertainment based on public wallet behavior.
+```txt
+POST /api/capability/read-wallet
+POST /api/capability/compatibility
+POST /api/record-fate
+```
 
-## Tech stack
+## SurfAI integration
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
-- Vercel-ready
-- SurfAI adapter boundary in `lib/surf.ts`
-- Minimal Solidity recorder in `contracts/MantleArkRecorder.sol`
+The app is SurfAI-ready and uses server-side environment variables only. The API key is never exposed to the browser.
 
-## Run locally
+Required environment variables:
+
+```env
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+SURF_API_KEY=
+SURF_API_BASE_URL=https://api.asksurf.ai/gateway
+SURF_CHAINS=ethereum,base,arbitrum
+```
+
+If SurfAI is unavailable or a chain is unsupported, the app falls back to deterministic mock signals so the demo remains stable.
+
+## Safety
+
+Mantle Ark Omikuji summarizes public onchain signals only. It does not identify real-world wallet owners, accuse wallets of crimes, predict asset prices, or provide financial advice. Bot-like, suspicious-token, and hack-exposure values are omens/risk signals, not accusations.
+
+## Local development
 
 ```bash
 npm install
@@ -54,80 +66,27 @@ Open:
 http://localhost:3000
 ```
 
-## Environment variables
+## Production on Vercel
 
-```bash
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-SURF_API_KEY=
-```
-
-`SURF_API_KEY` is optional in the MVP. If it is missing, the app uses deterministic mock wallet signals so the demo never breaks.
-
-## Main routes
+Recommended settings:
 
 ```txt
-/                         Home
-/tarot?addr=0x...          Personality card
-/compatibility             Wallet compatibility
-/agent-guide               Agent/Capability guide
+Node.js Version: 20.x
+Install Command: npm ci --no-audit --no-fund --omit=optional
+Build Command: npm run build
 ```
 
-## Capability API
+Set these in Vercel Environment Variables:
 
-### Read one wallet
-
-```bash
-curl -X POST http://localhost:3000/api/capability/read-wallet \
-  -H "Content-Type: application/json" \
-  -d '{"wallet":"0x8ba1f109551bd432803012645ac136ddd64dba72"}'
+```env
+NEXT_PUBLIC_APP_URL=https://your-vercel-domain.vercel.app
+SURF_API_KEY=your_surf_api_key
+SURF_API_BASE_URL=https://api.asksurf.ai/gateway
+SURF_CHAINS=ethereum,base,arbitrum
 ```
 
-### Check compatibility
+Do not use `NEXT_PUBLIC_SURF_API_KEY`.
 
-```bash
-curl -X POST http://localhost:3000/api/capability/compatibility \
-  -H "Content-Type: application/json" \
-  -d '{"wallet_a":"0x8ba1f109551bd432803012645ac136ddd64dba72","wallet_b":"0x742d35cc6634c0532925a3b844bc454e4438f44e"}'
-```
+## Hackathon pitch
 
-### Record fate mock
-
-```bash
-curl -X POST http://localhost:3000/api/record-fate \
-  -H "Content-Type: application/json" \
-  -d '{"wallet":"0x8ba1f109551bd432803012645ac136ddd64dba72","archetype":"Airdrop Fox","score":81}'
-```
-
-## SurfAI integration point
-
-Edit only this file later:
-
-```txt
-lib/surf.ts
-```
-
-Map the real SurfAI response into:
-
-```ts
-type WalletObserved = {
-  tx_count: number;
-  wallet_age_days: number;
-  token_count: number;
-  nft_count: number;
-  stablecoin_ratio: number;
-  volatile_token_ratio: number;
-  defi_protocol_count: number;
-  chain_count: number;
-  days_since_last_tx: number;
-  net_worth_usd: number;
-};
-```
-
-## Demo pitch
-
-Mantle Ark Oracle is not just a tarot website. It is a reusable SurfAI-ready Capability that turns public wallet behavior into a safe, viral, and verifiable consumer AI experience on Mantle.
-
-## Hackathon track
-
-Primary: Consumer & Viral DApps  
-Secondary story: AI Capability / Agent-readable API / optional Mantle verification
+Mantle Ark Omikuji is a Consumer & Viral DApp that turns unreadable wallet behavior into a fun Japanese omikuji-style AI fortune. It combines SurfAI wallet intelligence with onchain palm reading, monthly fortune, risk omens, and pair compatibility.

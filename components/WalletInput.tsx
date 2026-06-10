@@ -36,12 +36,12 @@ export function WalletInput() {
           onClick={submit}
           className="min-h-12 rounded-2xl bg-purple-500 px-6 font-bold text-white transition hover:bg-purple-400"
         >
-          Analyze Wallet
+          Draw Omikuji
         </button>
       </div>
       {error ? <p className="mt-3 text-sm text-rose-300">{error}</p> : null}
       <p className="mt-3 text-xs text-slate-400">
-        No wallet connection. Public address only. Entertainment profile, not financial advice.
+        No wallet connection. Public address only. Omikuji-style reading based on public onchain signals. No owner identification or financial advice.
       </p>
     </div>
   );

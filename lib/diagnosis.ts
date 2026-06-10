@@ -1,77 +1,119 @@
 import { SAFETY_DISCLAIMER } from './safety';
-import type { Archetype, WalletDiagnosis, WalletInferred, WalletObserved } from './types';
+import { buildIdentityScan, buildSecurityCheckup, clamp } from './security';
+import { buildBirthday, buildFiveElements, buildNumerology, buildOmens, buildOmikuji, buildPalm, buildZodiac } from './omikuji';
+import type { Archetype, IdentityScan, SecurityCheckup, WalletDiagnosis, WalletInferred, WalletObserved } from './types';
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
-function clamp(value: number, min = 0, max = 100): number {
-  return Math.max(min, Math.min(max, Math.round(value)));
-}
-
-function buildEvidence(o: WalletObserved): string[] {
+function buildEvidence(o: WalletObserved, security: SecurityCheckup, identity: IdentityScan): string[] {
   const evidence: string[] = [];
   if (o.tx_count > 250) evidence.push('High transaction count suggests active onchain behavior.');
-  if (o.chain_count >= 4) evidence.push('Multiple chains/protocol surfaces suggest exploration.');
-  if (o.defi_protocol_count >= 6) evidence.push('Frequent DeFi interactions suggest yield or protocol literacy.');
-  if (o.volatile_token_ratio >= 0.6) evidence.push('High volatile token exposure suggests risk-taking behavior.');
-  if (o.stablecoin_ratio >= 0.55) evidence.push('High stablecoin ratio suggests defensive positioning.');
-  if (o.wallet_age_days >= 900) evidence.push('Old wallet age suggests long-term onchain experience.');
+  if (o.chain_count >= 3) evidence.push('Multi-chain activity suggests exploration across ecosystems.');
+  if (o.defi_protocol_count >= 4) evidence.push('DeFi protocol activity suggests protocol literacy.');
+  if (o.nft_count >= 5) evidence.push('NFT holdings suggest collector or culture participation.');
+  if (security.suspicious_token_score >= 61) evidence.push('Suspicious inbound token exposure is elevated.');
+  if (security.dust_attack_score >= 55) evidence.push('Low-value inbound transfers suggest dust or spam exposure.');
+  if (identity.bot_like_score >= 65) evidence.push('Repetitive or low-value activity creates bot-like symptoms.');
+  if (identity.whale_like_score >= 70) evidence.push('Net worth signals are whale-like from available data.');
   if (o.days_since_last_tx <= 7) evidence.push('Recent activity shows the wallet is currently alive.');
-  if (evidence.length === 0) evidence.push('Mixed wallet signals create a balanced onchain profile.');
-  return evidence.slice(0, 5);
+  if (evidence.length === 0) evidence.push('Mixed wallet signals create a balanced onchain health profile.');
+  return evidence.slice(0, 6);
 }
 
 function chooseArchetype(o: WalletObserved): Archetype {
   const scores: Record<Archetype, number> = {
-    'Airdrop Fox': o.tx_count * 0.25 + o.chain_count * 12 + o.token_count * 1.4,
-    'DeFi Owl': o.defi_protocol_count * 18 + o.stablecoin_ratio * 40 + o.tx_count * 0.08,
-    'Meme Ape': o.volatile_token_ratio * 95 + o.token_count * 1.1 - o.stablecoin_ratio * 20,
+    'Airdrop Fox': o.tx_count * 0.2 + o.chain_count * 13 + o.token_count * 1.4 + (o.low_value_inbound_count ?? 0) * 3,
+    'DeFi Owl': o.defi_protocol_count * 19 + o.stablecoin_ratio * 30 + o.tx_count * 0.08,
+    'Meme Ape': o.volatile_token_ratio * 95 + o.token_count * 0.9 - o.stablecoin_ratio * 18,
     'Stable Turtle': o.stablecoin_ratio * 120 + Math.max(0, 120 - o.tx_count) * 0.18,
-    'Diamond Dragon': o.wallet_age_days * 0.08 + Math.log10(o.net_worth_usd + 10) * 20 - o.days_since_last_tx * 0.05
+    'Diamond Dragon': o.wallet_age_days * 0.08 + Math.log10(o.net_worth_usd + 10) * 20 - o.days_since_last_tx * 0.05,
+    'NFT Cat': o.nft_count * 9 + o.token_count * 0.4 + o.wallet_age_days * 0.02,
+    'Ghost Wallet': o.days_since_last_tx * 0.75 + Math.max(0, 50 - o.tx_count) * 2
   };
 
   return Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0] as Archetype;
 }
 
-function inferByArchetype(archetype: Archetype, o: WalletObserved): WalletInferred {
-  const risk = clamp(o.volatile_token_ratio * 80 + o.token_count * 0.25 + o.chain_count * 2 - o.stablecoin_ratio * 25);
+function doctorNote(archetype: Archetype, security: SecurityCheckup, identity: IdentityScan): string {
+  const base: Record<Archetype, string> = {
+    'Airdrop Fox': 'This wallet behaves like an active onchain explorer that frequently touches new assets and protocols.',
+    'DeFi Owl': 'This wallet shows protocol literacy and DeFi-native behavior, with signs of active onchain operation.',
+    'Meme Ape': 'This wallet carries a risk-on profile and appears willing to interact with volatile assets.',
+    'Stable Turtle': 'This wallet looks defensive and controlled, with a preference for lower-chaos positioning.',
+    'Diamond Dragon': 'This wallet has long-term onchain gravity, suggesting age, patience, or accumulated capital.',
+    'NFT Cat': 'This wallet shows collector-like behavior and cultural participation through NFT exposure.',
+    'Ghost Wallet': 'This wallet is quiet or dormant, with limited recent onchain symptoms.'
+  };
+
+  const risk = security.level === 'High' || security.level === 'Critical'
+    ? ' Security hygiene should be reviewed because suspicious-token or hack-exposure signals are elevated.'
+    : ' Security symptoms are not severe from available public signals.';
+  const bot = identity.bot_like_score >= 65
+    ? ' Repetitive activity creates bot-like symptoms, but this is not proof that the owner is a bot.'
+    : '';
+  return `${base[archetype]}${risk}${bot}`;
+}
+
+function inferByArchetype(
+  archetype: Archetype,
+  o: WalletObserved,
+  security: SecurityCheckup,
+  identity: IdentityScan
+): WalletInferred {
+  const risk = clamp(o.volatile_token_ratio * 75 + o.token_count * 0.2 + o.chain_count * 2 - o.stablecoin_ratio * 20);
   const activity = clamp(o.tx_count / 8 + (180 - Math.min(180, o.days_since_last_tx)) * 0.2);
   const level = clamp(o.wallet_age_days / 25 + o.tx_count / 18 + o.defi_protocol_count * 2 + o.chain_count * 2, 1, 99);
+  const health = clamp(100 - security.hack_exposure_score * 0.38 - security.suspicious_token_score * 0.28 - risk * 0.12 + identity.defi_native_score * 0.08 + Math.min(15, o.wallet_age_days / 120));
 
-  const table: Record<Archetype, Omit<WalletInferred, 'archetype' | 'risk_score' | 'activity_score' | 'level'>> = {
+  const table: Record<Archetype, Omit<WalletInferred, 'archetype' | 'risk_score' | 'activity_score' | 'level' | 'health_score' | 'doctor_note'>> = {
     'Airdrop Fox': {
       animal: 'Fox',
       element: 'Wind',
-      summary: 'This wallet behaves like a fast-moving onchain explorer that searches for new opportunities before they become obvious.',
+      summary: 'Fast-moving explorer with opportunity-seeking behavior and possible spam-token exposure.',
       strengths: ['Exploration', 'Speed', 'Opportunity discovery'],
-      weaknesses: ['Over-experimenting', 'Noise exposure']
+      weaknesses: ['Over-experimenting', 'Spam exposure']
     },
     'DeFi Owl': {
       animal: 'Owl',
       element: 'Water',
-      summary: 'This wallet shows analytical DeFi behavior, with signs of protocol curiosity and yield-seeking discipline.',
-      strengths: ['Protocol literacy', 'Analysis', 'Patience'],
-      weaknesses: ['Smart contract risk', 'Complexity bias']
+      summary: 'Protocol-literate wallet with DeFi-native symptoms and smart-contract exposure.',
+      strengths: ['Protocol literacy', 'Analysis', 'Yield awareness'],
+      weaknesses: ['Approval risk', 'Complexity bias']
     },
     'Meme Ape': {
       animal: 'Ape',
       element: 'Fire',
-      summary: 'This wallet carries a high-energy risk profile and appears willing to chase volatile narratives.',
-      strengths: ['Boldness', 'Momentum', 'Conviction'],
-      weaknesses: ['Drawdown risk', 'Impulsive exposure']
+      summary: 'Risk-on wallet with volatile asset exposure and degen fever symptoms.',
+      strengths: ['Boldness', 'Narrative speed', 'Conviction'],
+      weaknesses: ['Drawdown risk', 'Suspicious token exposure']
     },
     'Stable Turtle': {
       animal: 'Turtle',
       element: 'Earth',
-      summary: 'This wallet looks defensive and controlled, preferring stability over chaotic experimentation.',
-      strengths: ['Capital preservation', 'Discipline', 'Calm behavior'],
+      summary: 'Defensive wallet with calmer capital behavior and lower chaos exposure.',
+      strengths: ['Capital preservation', 'Discipline', 'Patience'],
       weaknesses: ['Missed upside', 'Slow reaction']
     },
     'Diamond Dragon': {
       animal: 'Dragon',
       element: 'Light',
-      summary: 'This wallet has long-term onchain gravity, suggesting experience, patience, and accumulated conviction.',
-      strengths: ['Experience', 'Endurance', 'Long-term thinking'],
-      weaknesses: ['Inertia', 'Late adaptation']
+      summary: 'Experienced wallet with long-term onchain gravity and whale-like potential.',
+      strengths: ['Experience', 'Endurance', 'Capital gravity'],
+      weaknesses: ['Inertia', 'Concentration risk']
+    },
+    'NFT Cat': {
+      animal: 'Cat',
+      element: 'Dream',
+      summary: 'Collector-like wallet with NFT culture symptoms and visual identity signals.',
+      strengths: ['Culture', 'Taste', 'Community signal'],
+      weaknesses: ['Illiquidity', 'Spam NFT exposure']
+    },
+    'Ghost Wallet': {
+      animal: 'Ghost',
+      element: 'Shadow',
+      summary: 'Dormant or low-activity wallet with limited recent health signals.',
+      strengths: ['Low noise', 'Reduced signing exposure'],
+      weaknesses: ['Dormancy', 'Stale approvals']
     }
   };
 
@@ -80,20 +122,40 @@ function inferByArchetype(archetype: Archetype, o: WalletObserved): WalletInferr
     level,
     risk_score: risk,
     activity_score: activity,
+    health_score: health,
+    doctor_note: doctorNote(archetype, security, identity),
     ...table[archetype]
   };
 }
 
 export function diagnoseWallet(wallet: string, observed: WalletObserved): WalletDiagnosis {
+  const security = buildSecurityCheckup(observed);
+  const identity = buildIdentityScan(observed);
   const archetype = chooseArchetype(observed);
-  const inferred = inferByArchetype(archetype, observed);
+  const inferred = inferByArchetype(archetype, observed, security, identity);
+  const birthday = buildBirthday(wallet, observed);
+  const numerology = buildNumerology(wallet, birthday);
+  const zodiac = buildZodiac(birthday);
+  const fiveElements = buildFiveElements(observed, identity);
+  const palm = buildPalm(observed, security, identity);
+  const omens = buildOmens(security, identity);
+  const omikuji = buildOmikuji(wallet, observed, inferred, security, identity, palm, numerology, zodiac);
   const encoded = encodeURIComponent(wallet);
 
   return {
     wallet,
     observed,
     inferred,
-    evidence: buildEvidence(observed),
+    identity_scan: identity,
+    security,
+    omikuji,
+    birthday,
+    numerology,
+    zodiac,
+    five_elements: fiveElements,
+    palm,
+    omens,
+    evidence: buildEvidence(observed, security, identity),
     share_url: `${APP_URL}/tarot?addr=${encoded}`,
     safety: { disclaimer: SAFETY_DISCLAIMER }
   };

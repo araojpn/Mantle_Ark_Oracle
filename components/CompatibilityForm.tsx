@@ -32,7 +32,7 @@ export function CompatibilityForm() {
       if (!res.ok) throw new Error('request failed');
       setResult(await res.json());
     } catch {
-      setError('Compatibility check failed. Try again.');
+      setError('Pair omikuji failed. Try again.');
     } finally {
       setLoading(false);
     }
@@ -51,7 +51,7 @@ export function CompatibilityForm() {
           disabled={loading}
           className="mt-4 rounded-2xl bg-cyan-400 px-6 py-3 font-black text-slate-950 transition hover:bg-cyan-300 disabled:opacity-60"
         >
-          {loading ? 'Checking...' : 'Check Compatibility'}
+          {loading ? 'Drawing...' : 'Draw Pair Omikuji'}
         </button>
       </div>
 

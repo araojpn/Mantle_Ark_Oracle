@@ -1,24 +1,71 @@
 import { Header } from '@/components/Header';
 
+const READ_WALLET_CODE = `POST /api/capability/read-wallet
+Content-Type: application/json
+
+{
+  "wallet": "0x..."
+}`;
+
+const RESPONSE_CODE = `{
+  "wallet": "0x...",
+  "observed": {
+    "tx_count": 248,
+    "token_count": 36,
+    "source": "surfai"
+  },
+  "omikuji": {
+    "rank": "中吉",
+    "rank_en": "Middle Blessing",
+    "number": "OMI-4821",
+    "this_month": "...",
+    "next_month": "...",
+    "lucky_action": "..."
+  },
+  "birthday": {
+    "onchain_birthday": "2021-08-14",
+    "wallet_age_years": 4
+  },
+  "numerology": { "destiny_number": 5, "type": "Explorer" },
+  "zodiac": { "sign": "獅子座", "type": "Whale Aura" },
+  "five_elements": { "wood": "Strong", "fire": "Medium" },
+  "palm": { "wealth_line": 42, "adventure_line": 81 },
+  "omens": { "suspicious_token_exposure": "High" }
+}`;
+
+const COMPAT_CODE = `POST /api/capability/compatibility
+Content-Type: application/json
+
+{
+  "wallet_a": "0x...",
+  "wallet_b": "0x..."
+}`;
+
 export default function AgentGuidePage() {
   return (
     <main className="min-h-screen pb-20">
       <Header />
-      <section className="mx-auto w-full max-w-4xl px-5 pt-10">
-        <h1 className="text-4xl font-black text-white sm:text-6xl">Agent Guide</h1>
-        <p className="mt-5 text-lg leading-8 text-slate-300">
-          Mantle Ark Oracle exposes a simple Capability-style API. Any agent can send public wallet addresses and receive observed wallet signals, inferred personality data, safety notes, and a shareable card URL.
+      <section className="mx-auto max-w-5xl px-5 pt-10">
+        <p className="text-xs uppercase tracking-[0.35em] text-amber-200">Agent Guide</p>
+        <h1 className="mt-3 text-4xl font-black text-white sm:text-6xl">Mantle Ark Omikuji Capability</h1>
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
+          Mantle Ark Omikuji turns a public wallet address into a Japanese omikuji-style AI fortune card.
+          SurfAI wallet signals are interpreted as onchain birthday, numerology, zodiac, five elements, palm lines, risk omens, and monthly luck.
         </p>
 
-        <GuideBlock title="Read one wallet" code={`curl -X POST https://YOUR_APP_URL/api/capability/read-wallet \\
-  -H "Content-Type: application/json" \\
-  -d '{"wallet":"0x8ba1f109551bd432803012645ac136ddd64dba72"}'`} />
+        <GuideBlock title="Capability: read wallet omikuji" code={READ_WALLET_CODE} />
+        <GuideBlock title="Response shape" code={RESPONSE_CODE} />
+        <GuideBlock title="Capability: pair omikuji" code={COMPAT_CODE} />
 
-        <GuideBlock title="Check compatibility" code={`curl -X POST https://YOUR_APP_URL/api/capability/compatibility \\
-  -H "Content-Type: application/json" \\
-  -d '{"wallet_a":"0x8ba1f109551bd432803012645ac136ddd64dba72","wallet_b":"0x742d35cc6634c0532925a3b844bc454e4438f44e"}'`} />
-
-        <GuideBlock title="Safety model" code={`observed = public wallet signals\ninferred = entertainment interpretation\nnever infer real-world identity\nnever provide financial advice`} />
+        <div className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-5">
+          <h2 className="text-2xl font-black text-white">Safety</h2>
+          <ul className="mt-3 space-y-2 text-slate-300">
+            <li>• Public wallet signals only.</li>
+            <li>• No real-world owner identification.</li>
+            <li>• No financial advice or price prediction.</li>
+            <li>• Bot-like, suspicious-token, and hack-exposure fields are risk omens, not accusations.</li>
+          </ul>
+        </div>
       </section>
     </main>
   );
@@ -26,9 +73,9 @@ export default function AgentGuidePage() {
 
 function GuideBlock({ title, code }: { title: string; code: string }) {
   return (
-    <div className="mt-8 rounded-3xl border border-white/10 bg-white/10 p-5">
-      <h2 className="text-xl font-black text-white">{title}</h2>
-      <pre className="mt-4 overflow-x-auto rounded-2xl bg-black/50 p-4 text-sm text-slate-200"><code>{code}</code></pre>
+    <div className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-5">
+      <h2 className="text-2xl font-black text-white">{title}</h2>
+      <pre className="mt-4 overflow-auto rounded-2xl bg-black/40 p-4 text-sm leading-6 text-amber-100">{code}</pre>
     </div>
   );
 }

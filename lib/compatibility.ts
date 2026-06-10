@@ -1,6 +1,7 @@
 import { diagnoseWallet } from './diagnosis';
 import { fetchWalletObserved } from './surf';
 import { SAFETY_DISCLAIMER } from './safety';
+import { fortuneRankEn, rankFromScore } from './omikuji';
 import type { CompatibilityResult, WalletDiagnosis } from './types';
 
 function similarity(a: number, b: number, maxDistance: number): number {
@@ -18,12 +19,22 @@ function relationship(a: WalletDiagnosis, b: WalletDiagnosis): string {
   const bb = b.inferred.archetype;
   const pair = new Set([aa, bb]);
 
-  if (aa === 'Meme Ape' && bb === 'Meme Ape') return 'Degens in Sync';
+  if (aa === 'Meme Ape' && bb === 'Meme Ape') return 'Degen x Degen';
   if (pair.has('Meme Ape') && pair.has('Stable Turtle')) return 'Adventurer x Guardian';
-  if (aa === 'DeFi Owl' && bb === 'DeFi Owl') return 'Yield Partners';
-  if (pair.has('Diamond Dragon') && pair.has('Airdrop Fox')) return 'Mentor x Explorer';
+  if (aa === 'DeFi Owl' && bb === 'DeFi Owl') return 'Yield Shrine Partners';
+  if (pair.has('Diamond Dragon') && pair.has('Airdrop Fox')) return 'Dragon x Fox';
+  if (pair.has('Ghost Wallet')) return 'Ghost x Living Wallet';
   if (aa === bb) return `${aa} Mirror Pair`;
-  return 'Balanced Pair';
+  return 'Balanced Onchain Pair';
+}
+
+function pairDiagnosis(score: number, a: WalletDiagnosis, b: WalletDiagnosis): string {
+  const maxMisfortune = Math.max(a.palm.misfortune_line, b.palm.misfortune_line);
+  if (maxMisfortune >= 75) return 'Shared Misfortune Line Warning';
+  if (score >= 81) return '大吉 Pair Omikuji';
+  if (score >= 66) return '中吉 Pair Omikuji';
+  if (score >= 51) return '小吉 Pair Omikuji';
+  return 'Pair Luck Needs Cleansing';
 }
 
 export async function compareWallets(walletA: string, walletB: string): Promise<CompatibilityResult> {
@@ -38,31 +49,46 @@ export async function compareWallets(walletA: string, walletB: string): Promise<
   const activitySimilarity = similarity(a.inferred.activity_score, b.inferred.activity_score, 100);
   const tokenOverlap = overlap(a.observed.token_count, b.observed.token_count);
   const defiSimilarity = similarity(a.observed.defi_protocol_count, b.observed.defi_protocol_count, 16);
+  const protectionBalance = similarity(a.palm.protection_line, b.palm.protection_line, 100);
   const complementaryBonus =
-    relationship(a, b) === 'Adventurer x Guardian' || relationship(a, b) === 'Mentor x Explorer' ? 1 : 0.45;
+    relationship(a, b) === 'Adventurer x Guardian' || relationship(a, b) === 'Dragon x Fox' ? 1 : 0.45;
 
   const score = Math.round(
     100 *
-      (0.3 * riskSimilarity +
-        0.2 * activitySimilarity +
-        0.2 * tokenOverlap +
-        0.15 * defiSimilarity +
+      (0.2 * riskSimilarity +
+        0.18 * activitySimilarity +
+        0.14 * tokenOverlap +
+        0.16 * defiSimilarity +
+        0.17 * protectionBalance +
         0.15 * complementaryBonus)
   );
 
+  const rank = rankFromScore(score);
   const rel = relationship(a, b);
+  const pair = pairDiagnosis(score, a, b);
+  const stronger = a.palm.adventure_line >= b.palm.adventure_line ? 'Wallet A' : 'Wallet B';
+  const guardian = a.palm.protection_line >= b.palm.protection_line ? 'Wallet A' : 'Wallet B';
 
   return {
     wallet_a: a,
     wallet_b: b,
     score,
+    rank,
+    rank_en: fortuneRankEn(rank),
     relationship: rel,
-    summary: `${rel}: these wallets show ${score >= 75 ? 'strong' : score >= 55 ? 'moderate' : 'challenging'} onchain compatibility based on risk, activity, token breadth, and DeFi style.`,
+    pair_diagnosis: pair,
+    summary: `${pair}: ${rel}. The pair luck is ${rank}. This reading compares risk rhythm, activity, token breadth, DeFi wisdom, and protection lines.`,
+    resonance_line: `${stronger} has the stronger adventure line, while ${guardian} carries the stronger protection line. When exploration and guard energy meet, pair fortune becomes easier to stabilize.`,
+    conflict_line: 'If both wallets touch unknown contracts or suspicious tokens at the same time, the shared misfortune line becomes darker.',
+    this_month: score >= 66 ? '今月のペア運は良好。役割分担を意識すると吉。' : '今月のペア運は調整期。未知の署名や怪しいトークン接触は避けると吉。',
+    next_month: score >= 66 ? '来月も共鳴線は残ります。守護線を保てばさらに吉。' : '来月は守護線を整えるほど相性運が回復しやすい月です。',
+    golden_words: '冒険する者と守る者、二つの線が交わる時に吉運は育つ。',
     evidence: [
-      `Risk similarity: ${Math.round(riskSimilarity * 100)}%`,
-      `Activity similarity: ${Math.round(activitySimilarity * 100)}%`,
+      `Risk rhythm match: ${Math.round(riskSimilarity * 100)}%`,
+      `Activity rhythm match: ${Math.round(activitySimilarity * 100)}%`,
       `Token breadth overlap: ${Math.round(tokenOverlap * 100)}%`,
-      `DeFi style similarity: ${Math.round(defiSimilarity * 100)}%`
+      `DeFi wisdom match: ${Math.round(defiSimilarity * 100)}%`,
+      `Protection line balance: ${Math.round(protectionBalance * 100)}%`
     ],
     safety: { disclaimer: SAFETY_DISCLAIMER }
   };
