@@ -1,5 +1,12 @@
 export type RiskLevel = 'Low' | 'Medium' | 'High' | 'Critical';
-export type FortuneRank = '大吉' | '中吉' | '小吉' | '吉' | '末吉' | '凶' | '大凶';
+export type FortuneRank =
+  | 'Great Blessing'
+  | 'Middle Blessing'
+  | 'Small Blessing'
+  | 'Blessing'
+  | 'Future Blessing'
+  | 'Curse'
+  | 'Great Curse';
 export type ElementStrength = 'Strong' | 'Medium' | 'Weak';
 
 export type WalletObserved = {
@@ -118,9 +125,13 @@ export type Omikuji = {
   rank: FortuneRank;
   rank_en: string;
   number: string;
+  fortune_title: string;
+  wallet_spirit: string;
   this_month: string;
   next_month: string;
   overall: string;
+  blessing: string;
+  caution: string;
   trading_luck: number;
   defi_luck: number;
   growth_luck: number;
@@ -130,6 +141,8 @@ export type Omikuji = {
   lucky_action: string;
   golden_words: string;
   oracle_message: string;
+  ritual_steps: string[];
+  deep_reading: string[];
 };
 
 export type WalletDiagnosis = {

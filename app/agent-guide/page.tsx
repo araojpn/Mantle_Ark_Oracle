@@ -15,19 +15,25 @@ const RESPONSE_CODE = `{
     "source": "surfai"
   },
   "omikuji": {
-    "rank": "中吉",
+    "rank": "Middle Blessing",
     "rank_en": "Middle Blessing",
     "number": "OMI-4821",
+    "fortune_title": "Middle Blessing of the Adventure Line",
+    "wallet_spirit": "A growing active Explorer with a balanced and exploratory posture.",
     "this_month": "...",
     "next_month": "...",
-    "lucky_action": "..."
+    "blessing": "...",
+    "caution": "...",
+    "lucky_action": "...",
+    "ritual_steps": ["..."],
+    "deep_reading": ["..."]
   },
   "birthday": {
     "onchain_birthday": "2021-08-14",
     "wallet_age_years": 4
   },
   "numerology": { "destiny_number": 5, "type": "Explorer" },
-  "zodiac": { "sign": "獅子座", "type": "Whale Aura" },
+  "zodiac": { "sign": "Leo", "type": "Whale Aura" },
   "five_elements": { "wood": "Strong", "fire": "Medium" },
   "palm": { "wealth_line": 42, "adventure_line": 81 },
   "omens": { "suspicious_token_exposure": "High" }

@@ -31,9 +31,9 @@ function relationship(a: WalletDiagnosis, b: WalletDiagnosis): string {
 function pairDiagnosis(score: number, a: WalletDiagnosis, b: WalletDiagnosis): string {
   const maxMisfortune = Math.max(a.palm.misfortune_line, b.palm.misfortune_line);
   if (maxMisfortune >= 75) return 'Shared Misfortune Line Warning';
-  if (score >= 81) return '大吉 Pair Omikuji';
-  if (score >= 66) return '中吉 Pair Omikuji';
-  if (score >= 51) return '小吉 Pair Omikuji';
+  if (score >= 81) return 'Great Blessing Pair Omikuji';
+  if (score >= 66) return 'Middle Blessing Pair Omikuji';
+  if (score >= 51) return 'Small Blessing Pair Omikuji';
   return 'Pair Luck Needs Cleansing';
 }
 
@@ -80,9 +80,9 @@ export async function compareWallets(walletA: string, walletB: string): Promise<
     summary: `${pair}: ${rel}. The pair luck is ${rank}. This reading compares risk rhythm, activity, token breadth, DeFi wisdom, and protection lines.`,
     resonance_line: `${stronger} has the stronger adventure line, while ${guardian} carries the stronger protection line. When exploration and guard energy meet, pair fortune becomes easier to stabilize.`,
     conflict_line: 'If both wallets touch unknown contracts or suspicious tokens at the same time, the shared misfortune line becomes darker.',
-    this_month: score >= 66 ? '今月のペア運は良好。役割分担を意識すると吉。' : '今月のペア運は調整期。未知の署名や怪しいトークン接触は避けると吉。',
-    next_month: score >= 66 ? '来月も共鳴線は残ります。守護線を保てばさらに吉。' : '来月は守護線を整えるほど相性運が回復しやすい月です。',
-    golden_words: '冒険する者と守る者、二つの線が交わる時に吉運は育つ。',
+    this_month: score >= 66 ? 'Pair luck is strong this month. Clear role sharing improves the reading.' : 'Pair luck is in an adjustment phase this month. Avoid unknown signatures and suspicious token contact.',
+    next_month: score >= 66 ? 'The resonance line should remain next month. Keeping the protection line clean makes the pair luck stronger.' : 'Next month, the pair reading can recover as both wallets improve their protection lines.',
+    golden_words: 'When exploration and protection meet, good fortune has room to grow.',
     evidence: [
       `Risk rhythm match: ${Math.round(riskSimilarity * 100)}%`,
       `Activity rhythm match: ${Math.round(activitySimilarity * 100)}%`,

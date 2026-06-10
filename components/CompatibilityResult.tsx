@@ -20,10 +20,10 @@ export function CompatibilityResult({ result }: { result: CompatibilityResultTyp
       <p className="mt-6 text-lg leading-8 text-slate-100">{result.summary}</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <Block title="共鳴線" body={result.resonance_line} />
-        <Block title="衝突線" body={result.conflict_line} />
-        <Block title="今月のペア運" body={result.this_month} />
-        <Block title="来月のペア運" body={result.next_month} />
+        <Block title="Resonance Line" body={result.resonance_line} />
+        <Block title="Conflict Line" body={result.conflict_line} />
+        <Block title="This Month Pair Luck" body={result.this_month} />
+        <Block title="Next Month Pair Luck" body={result.next_month} />
       </div>
 
       <div className="mt-6 rounded-2xl bg-black/25 p-4">

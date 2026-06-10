@@ -1,44 +1,704 @@
 # Mantle Ark Omikuji
 
-AI Onchain Fortune & Wallet Palm Reading for public wallets.
+**AI Onchain Fortune & Wallet Palm Reading**
 
-Mantle Ark Omikuji turns any public wallet into a Japanese omikuji-style AI fortune card. SurfAI analyzes public wallet behavior such as token holdings, transfers, DeFi usage, NFT activity, and suspicious token exposure. The app reads wallet transactions like onchain palm lines and generates blessing rank, monthly fortune, onchain birthday, numerology, zodiac, five-element balance, risk omens, and compatibility.
+Mantle Ark Omikuji turns any public wallet into a Japanese omikuji-style AI fortune card.
 
-## Core flow
+Users only paste a wallet address. When `SURF_API_KEY` is configured, the server-side SurfAI adapter reads public wallet behavior such as token holdings, transfers, DeFi usage, NFT activity, suspicious token exposure, and wallet history. If SurfAI is unavailable, the app uses deterministic mock signals so the demo still works. The app interprets those signals as an onchain omikuji, onchain birthday, numerology, zodiac, five-element balance, wallet palm lines, risk omens, and compatibility fortune.
+
+This is built for a simple, fun, shareable consumer experience.
+
+---
+
+## Demo
+
+Live App:
 
 ```txt
-wallet address
-→ SurfAI-ready wallet behavior analysis
-→ onchain birthday
-→ numerology / zodiac / five elements
-→ wallet palm lines
-→ omikuji rank
-→ this month / next month fortune
-→ shareable card
+https://mantle-ark-oracle.vercel.app
 ```
+
+Example Fortune Card:
+
+```txt
+https://mantle-ark-oracle.vercel.app/tarot?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2
+```
+
+Compatibility Omikuji:
+
+```txt
+https://mantle-ark-oracle.vercel.app/compatibility
+```
+
+Agent Guide:
+
+```txt
+https://mantle-ark-oracle.vercel.app/agent-guide
+```
+
+---
+
+## What is Mantle Ark Omikuji?
+
+Mantle Ark Omikuji is a consumer AI DApp that reads wallet transactions like **onchain palm lines**.
+
+Instead of showing raw blockchain data, it converts a wallet’s public activity into a fun Japanese-style fortune report.
+
+Core idea:
+
+```txt
+Wallet address
+→ SurfAI wallet behavior analysis or deterministic fallback
+→ Onchain birthday
+→ Omikuji fortune
+→ Numerology
+→ Zodiac
+→ Five elements
+→ Wallet palm reading
+→ Risk omens
+→ Compatibility fortune
+→ Shareable card
+```
+
+The goal is to make onchain data understandable, memorable, and shareable.
+
+---
+
+## Why Omikuji?
+
+Traditional omikuji is simple, emotional, and easy to share.
+
+Wallet history also has patterns:
+
+```txt
+Transaction frequency = Activity line
+Token holdings        = Desire line
+DeFi usage            = Wisdom line
+NFT activity          = Sensibility line
+Suspicious tokens     = Misfortune line
+Long-term usage       = Longevity line
+Large holdings        = Wealth line
+```
+
+Mantle Ark Omikuji treats wallet transactions as an **onchain palm reading** and generates an AI fortune card.
+
+---
+
+## Main Features
+
+### 1. AI Onchain Omikuji
+
+Input one wallet address and receive a Japanese-style fortune card.
+
+The card includes:
+
+* Omikuji rank
+* Fortune title
+* Wallet spirit
+* This month’s fortune
+* Next month’s fortune
+* Overall fortune
+* Blessing and caution
+* Trading luck
+* DeFi luck
+* Growth luck
+* Protection luck
+* Misfortune luck
+* Lucky action
+* 3-step ritual
+* Deep reading layers
+* Golden words
+* Omikuji number
+
+Fortune ranks:
+
+| Rank            | Meaning            |
+| --------------- | ------------------ |
+| Great Blessing  | Very good          |
+| Middle Blessing | Good               |
+| Small Blessing  | Moderately good    |
+| Blessing        | Normal good        |
+| Future Blessing | Future improvement |
+| Curse           | Caution            |
+| Great Curse     | Rare warning       |
+
+---
+
+### 2. Onchain Birthday
+
+The wallet’s first visible onchain activity is treated as its **onchain birthday**.
+
+This is not the exact wallet creation date. It is the earliest visible public onchain activity detected or estimated from available wallet data.
+
+Example:
+
+```txt
+Onchain Birthday: 2021-08-14
+Wallet Age: 4 years
+```
+
+This date is used for:
+
+* Onchain zodiac
+* Monthly fortune
+* Wallet age
+* Fortune interpretation
+
+---
+
+### 3. Onchain Numerology
+
+Mantle Ark Omikuji derives an onchain destiny number from wallet address data and onchain birthday.
+
+Destiny numbers:
+
+| Number | Type      | Meaning        |
+| -----: | --------- | -------------- |
+|      1 | Pioneer   | First mover    |
+|      2 | Connector | Bridge builder |
+|      3 | Creator   | Creative actor |
+|      4 | Builder   | Steady builder |
+|      5 | Explorer  | Adventurer     |
+|      6 | Guardian  | Protector      |
+|      7 | Analyst   | Researcher     |
+|      8 | Whale     | Power holder   |
+|      9 | Oracle    | Visionary      |
+
+Example:
+
+```txt
+Destiny Number: 5
+Type: Explorer
+```
+
+---
+
+### 4. Onchain Zodiac
+
+The wallet’s onchain birthday is used to assign a zodiac sign.
+
+Each zodiac sign is interpreted in crypto-native language.
+
+| Zodiac      | Onchain Archetype     |
+| ----------- | --------------------- |
+| Aries       | Fast Swapper          |
+| Taurus      | HODL Guardian         |
+| Gemini      | Multi-chain Wanderer  |
+| Cancer      | Stablecoin Keeper     |
+| Leo         | Whale Aura            |
+| Virgo       | Risk Checker          |
+| Libra       | Liquidity Balancer    |
+| Scorpio     | Degen Hunter          |
+| Sagittarius | Airdrop Explorer      |
+| Capricorn   | Yield Builder         |
+| Aquarius    | Protocol Experimenter |
+| Pisces      | NFT Dreamer           |
+
+Example:
+
+```txt
+Zodiac: Leo
+Onchain Type: Whale Aura
+```
+
+---
+
+### 5. Onchain Five Elements
+
+Mantle Ark Omikuji includes a five-element balance inspired by East Asian fortune systems.
+
+This is not a strict traditional fortune-telling system. It is an onchain interpretation layer.
+
+| Element | Onchain Meaning      | Source Signals                   |
+| ------- | -------------------- | -------------------------------- |
+| Wood    | Growth / exploration | token count, chain count         |
+| Fire    | Risk / speculation   | volatile token ratio, risk score |
+| Earth   | Stability / defense  | stablecoin ratio, wallet age     |
+| Metal   | Wealth / assets      | net worth, whale-like score      |
+| Water   | Liquidity / DeFi     | DeFi protocol count, transfers   |
+
+Example:
+
+```txt
+Wood: Strong
+Fire: Medium
+Earth: Weak
+Metal: Medium
+Water: Strong
+```
+
+---
+
+### 6. Wallet Palm Reading
+
+Wallet transactions are interpreted as palm lines.
+
+| Palm Line        | Meaning            | Source Signals                     |
+| ---------------- | ------------------ | ---------------------------------- |
+| Wealth Line      | Asset strength     | net worth, whale-like score        |
+| Adventure Line   | Exploration power  | tx count, token count, chain count |
+| Protection Line  | Wallet safety      | inverse of suspicious exposure     |
+| DeFi Wisdom Line | DeFi understanding | DeFi protocol count                |
+| NFT Sense Line   | Collector tendency | NFT count                          |
+| Misfortune Line  | Risk exposure      | suspicious token score             |
+
+Example:
+
+```txt
+Wealth Line: 42
+Adventure Line: 81
+Protection Line: 36
+DeFi Wisdom Line: 68
+NFT Sense Line: 55
+Misfortune Line: 72
+```
+
+---
+
+### 7. Risk Omens
+
+Mantle Ark Omikuji adds practical but lightweight risk signals.
+
+These are shown as **omens**, not accusations.
+
+Risk omens include:
+
+* Suspicious Token Exposure
+* Dust Attack Symptoms
+* Bot-like Activity
+* Hack Exposure Risk
+* Targeted-like Exposure
+
+Safe wording is important.
+
+The app does not say:
+
+```txt
+This wallet is a scammer.
+This wallet is hacked.
+This wallet is a bot.
+This wallet owner is dangerous.
+```
+
+Instead, it says:
+
+```txt
+Suspicious Token Exposure: High
+Bot-like Activity: Medium
+Hack Exposure Risk: Medium
+Targeted-like Exposure: Possible
+```
+
+These are public onchain behavior signals only.
+
+---
+
+### 8. Monthly Fortune
+
+The app generates both this month’s and next month’s fortune.
+
+This creates a reason to come back later.
+
+The monthly fortune is deterministic but changes by month.
+
+Concept:
+
+```txt
+This month fortune = wallet score + monthly seed
+Next month fortune = wallet score + next month seed
+```
+
+Seed format:
+
+```txt
+wallet address + YYYY-MM
+```
+
+The app does not predict token prices or investment returns.
+
+It does not say:
+
+```txt
+MNT will go up next month.
+Buy this token.
+You will make money.
+```
+
+Instead, it says:
+
+```txt
+Next month, your protection luck may improve if you avoid unknown approvals and suspicious token links.
+```
+
+---
+
+### 9. Compatibility Omikuji
+
+Users can enter two wallet addresses and receive a compatibility fortune.
+
+The compatibility card includes:
+
+* Pair fortune rank
+* Compatibility score
+* Pair type
+* Resonance line
+* Conflict line
+* This month pair fortune
+* Next month pair fortune
+* Golden words
+
+Example:
+
+```txt
+Pair Rank: Great Blessing
+Pair Type: Explorer x Guardian
+
+Resonance Line:
+Wallet A has strong adventure lines.
+Wallet B has strong protection lines.
+This pair has a healthy balance between exploration and caution.
+
+Conflict Line:
+If Wallet A touches too many unknown protocols, Wallet B’s protection luck may be disturbed.
+
+Golden Words:
+When adventure and protection meet, fortune grows.
+```
+
+---
+
+## Product Flow
+
+```txt
+1. User opens the app
+2. User pastes a public wallet address
+3. The app fetches SurfAI wallet signals or uses deterministic fallback signals
+4. Signals are converted into normalized features
+5. Rule-based logic generates omikuji, zodiac, numerology, five elements, and palm lines
+6. The app displays a shareable fortune card
+7. Optional: users compare two wallets with compatibility omikuji
+8. Optional: diagnosis hash can be prepared for Mantle verification
+```
+
+---
+
+## SurfAI Integration
+
+Mantle Ark Omikuji has a server-side SurfAI adapter.
+
+When `SURF_API_KEY` is configured, the app uses SurfAI wallet intelligence to read public wallet behavior across configured chains such as Ethereum, Base, and Arbitrum. The API response exposes the active data path in `observed.source`:
+
+```txt
+surfai        = live SurfAI data was used
+mock-fallback = SurfAI was unavailable, misconfigured, or returned no usable wallet data
+```
+
+SurfAI-related wallet operations:
+
+* `wallet-detail`
+* `wallet-history`
+* `wallet-transfers`
+* `wallet-protocols`
+
+These are used or prepared for:
+
+| SurfAI Data                 | App Interpretation                   |
+| --------------------------- | ------------------------------------ |
+| Token holdings              | Wealth line, growth luck             |
+| Transfers                   | Trading luck, activity pattern       |
+| Wallet history              | Onchain birthday, wallet age         |
+| DeFi positions              | DeFi luck, water element             |
+| NFT holdings                | NFT sense line                       |
+| Unknown or low-value tokens | Misfortune line, suspicious exposure |
+
+If SurfAI is unavailable, misconfigured, or the API key is missing, the app falls back to deterministic mock data so that the demo remains stable.
+
+The fallback is deterministic by wallet address. The same address returns the same style of result.
+
+---
+
+## Mantle Integration
+
+The current app includes a mock recorder endpoint and a Solidity recorder contract skeleton for Mantle verification.
+
+The live MVP does not submit transactions from the API yet. It prepares the same minimal payload that can be sent to the Mantle contract after deployment.
+
+The app includes an optional record endpoint:
+
+```txt
+POST /api/record-fate
+```
+
+Current MVP flow:
+
+```txt
+Omikuji result
+→ hash generated
+→ mock recorder response
+→ return omikuji number and hash
+```
+
+Target Mantle flow:
+
+```txt
+Omikuji result
+→ hash generated
+→ record hash on Mantle
+→ return explorer URL
+```
+
+The app does not store full wallet details or sensitive interpretations onchain.
+
+Only minimal verification data should be prepared or recorded:
+
+* wallet address
+* omikuji hash
+* omikuji number
+* timestamp
+* rank
+* archetype
+* score
+
+This keeps the experience lightweight and privacy-conscious.
+
+---
+
+## API
+
+### `POST /api/capability/read-wallet`
+
+Generate an omikuji report for one wallet.
+
+Request:
+
+```json
+{
+  "wallet": "0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2"
+}
+```
+
+Trimmed response example:
+
+```json
+{
+  "wallet": "0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2",
+  "observed": {
+    "tx_count": 248,
+    "wallet_age_days": 720,
+    "token_count": 36,
+    "nft_count": 12,
+    "defi_protocol_count": 4,
+    "chain_count": 3,
+    "source": "surfai"
+  },
+  "omikuji": {
+    "rank": "Middle Blessing",
+    "rank_en": "Middle Blessing",
+    "number": "OMI-4821",
+    "fortune_title": "Middle Blessing of the Adventure Line",
+    "wallet_spirit": "A growing active Explorer with a balanced and exploratory posture.",
+    "this_month": "Adventure Line is strong, and the Explorer pattern is active this month.",
+    "next_month": "Next month favors better protection habits.",
+    "overall": "This wallet has active onchain momentum. Pause before every signature.",
+    "blessing": "The blessing comes from movement: this wallet can discover new paths before they become obvious.",
+    "caution": "The caution is moderation. Over-chasing every new token can weaken the protection line.",
+    "trading_luck": 5,
+    "defi_luck": 4,
+    "growth_luck": 3,
+    "protection_luck": 2,
+    "misfortune_luck": 4,
+    "lucky_action": "Avoid unknown token and NFT links. Watch Mantle DeFi flows from a distance.",
+    "golden_words": "Good fortune follows active wallets, but every signature reshapes the palm lines.",
+    "ritual_steps": [
+      "Before signing, read the domain, contract prompt, and wallet simulation one more time.",
+      "Keep a small watchlist of Mantle DeFi and mETH-related flows instead of reacting to every token.",
+      "End each session by ignoring unexpected token or NFT links unless they come from a trusted source."
+    ],
+    "deep_reading": [
+      "Data layer: this reading uses live SurfAI wallet signals...",
+      "Personality layer: the wallet behaves like a growing active Explorer..."
+    ]
+  },
+  "birthday": {
+    "onchain_birthday": "2021-08-14",
+    "wallet_age_years": 4,
+    "source": "first_visible_onchain_activity"
+  },
+  "numerology": {
+    "destiny_number": 5,
+    "type": "Explorer"
+  },
+  "zodiac": {
+    "sign": "Leo",
+    "type": "Whale Aura"
+  },
+  "five_elements": {
+    "wood": "Strong",
+    "fire": "Medium",
+    "earth": "Weak",
+    "metal": "Medium",
+    "water": "Strong"
+  },
+  "palm": {
+    "wealth_line": 42,
+    "adventure_line": 81,
+    "protection_line": 36,
+    "defi_wisdom_line": 68,
+    "nft_sense_line": 55,
+    "misfortune_line": 72
+  },
+  "omens": {
+    "suspicious_token_exposure": "High",
+    "dust_attack_symptoms": "Detected",
+    "bot_like_activity": "Medium",
+    "hack_exposure_risk": "Medium"
+  },
+  "share_url": "https://mantle-ark-oracle.vercel.app/tarot?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2"
+}
+```
+
+---
+
+### `POST /api/capability/compatibility`
+
+Generate compatibility omikuji for two wallets.
+
+Request:
+
+```json
+{
+  "walletA": "0x1111111111111111111111111111111111111111",
+  "walletB": "0x2222222222222222222222222222222222222222"
+}
+```
+
+Alternative keys are also supported:
+
+```json
+{
+  "wallet_a": "0x1111111111111111111111111111111111111111",
+  "wallet_b": "0x2222222222222222222222222222222222222222"
+}
+```
+
+Trimmed response example:
+
+```json
+{
+  "wallet_a": {
+    "wallet": "0x1111111111111111111111111111111111111111",
+    "observed": { "source": "surfai" },
+    "omikuji": { "rank": "Middle Blessing" },
+    "inferred": { "archetype": "Airdrop Fox" }
+  },
+  "wallet_b": {
+    "wallet": "0x2222222222222222222222222222222222222222",
+    "observed": { "source": "surfai" },
+    "omikuji": { "rank": "Blessing" },
+    "inferred": { "archetype": "Stable Turtle" }
+  },
+  "score": 84,
+  "rank": "Great Blessing",
+  "rank_en": "Great Blessing",
+  "relationship": "Adventurer x Guardian",
+  "pair_diagnosis": "Great Blessing Pair Omikuji",
+  "summary": "Great Blessing Pair Omikuji: Adventurer x Guardian...",
+  "resonance_line": "Wallet A has the stronger adventure line...",
+  "conflict_line": "If both wallets touch unknown contracts or suspicious tokens at the same time...",
+  "this_month": "Pair luck is strong this month. Clear role sharing improves the reading.",
+  "next_month": "The resonance line should remain next month if both wallets keep clean protection habits.",
+  "golden_words": "When exploration and protection meet, good fortune has room to grow.",
+  "evidence": ["Risk rhythm match: 82%"],
+  "safety": { "disclaimer": "..." }
+}
+```
+
+---
+
+### `POST /api/record-fate`
+
+Mock or future Mantle verification endpoint.
+
+Request:
+
+```json
+{
+  "wallet": "0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2",
+  "omikujiNumber": "OMI-4821",
+  "rank": "Middle Blessing",
+  "archetype": "DeFi Owl",
+  "score": 72
+}
+```
+
+Response example:
+
+```json
+{
+  "ok": true,
+  "mode": "mock-recorder",
+  "message": "Fate record prepared. Replace mock-recorder with a Mantle contract call after deployment.",
+  "diagnosis_hash": "0x...",
+  "explorer_url": null,
+  "record": {
+    "wallet": "0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2",
+    "omikujiNumber": "OMI-4821",
+    "rank": "Middle Blessing",
+    "archetype": "DeFi Owl",
+    "score": 72,
+    "hash": "0x...",
+    "timestamp": 1781098277847,
+    "explorer_url": null
+  }
+}
+```
+
+---
 
 ## Pages
 
 ```txt
-/                     Wallet input
-/tarot?addr=0x...     Omikuji card
-/compatibility        2-wallet compatibility omikuji
-/agent-guide          Capability API guide
+/
 ```
 
-## API
+Home page. Enter wallet address.
 
 ```txt
-POST /api/capability/read-wallet
-POST /api/capability/compatibility
-POST /api/record-fate
+/tarot?addr=0x...
 ```
 
-## SurfAI integration
+Main omikuji card page.
 
-The app is SurfAI-ready and uses server-side environment variables only. The API key is never exposed to the browser.
+```txt
+/compatibility
+```
 
-Required environment variables:
+Two-wallet compatibility omikuji.
+
+```txt
+/agent-guide
+```
+
+Capability guide for agents, Minds, or developers.
+
+---
+
+## Tech Stack
+
+* Next.js
+* TypeScript
+* Tailwind CSS
+* Vercel
+* Server-side SurfAI API adapter
+* Deterministic mock fallback
+* Mock recorder endpoint
+* Mantle recorder contract skeleton
+
+---
+
+## Environment Variables
+
+Create `.env.local` for local development.
 
 ```env
 NEXT_PUBLIC_APP_URL=http://localhost:3000
@@ -47,16 +707,36 @@ SURF_API_BASE_URL=https://api.asksurf.ai/gateway
 SURF_CHAINS=ethereum,base,arbitrum
 ```
 
-If SurfAI is unavailable or a chain is unsupported, the app falls back to deterministic mock signals so the demo remains stable.
+For production on Vercel:
 
-## Safety
+```env
+NEXT_PUBLIC_APP_URL=https://mantle-ark-oracle.vercel.app
+SURF_API_KEY=your_surf_api_key
+SURF_API_BASE_URL=https://api.asksurf.ai/gateway
+SURF_CHAINS=ethereum,base,arbitrum
+```
 
-Mantle Ark Omikuji summarizes public onchain signals only. It does not identify real-world wallet owners, accuse wallets of crimes, predict asset prices, or provide financial advice. Bot-like, suspicious-token, and hack-exposure values are omens/risk signals, not accusations.
+Important:
 
-## Local development
+```txt
+Do not use NEXT_PUBLIC_SURF_API_KEY.
+```
+
+`NEXT_PUBLIC_` variables are exposed to the browser. The SurfAI API key must stay server-side only.
+
+---
+
+## Local Development
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Run development server:
+
+```bash
 npm run dev
 ```
 
@@ -66,27 +746,135 @@ Open:
 http://localhost:3000
 ```
 
-## Production on Vercel
+Build:
 
-Recommended settings:
+```bash
+npm run build
+```
+
+---
+
+## Vercel Deployment
+
+Recommended Vercel settings:
 
 ```txt
-Node.js Version: 20.x
-Install Command: npm ci --no-audit --no-fund --omit=optional
+Framework Preset: Next.js
+Install Command: npm ci --no-audit --no-fund
 Build Command: npm run build
+Output Directory: empty
+Node.js Version: 20.x
 ```
 
-Set these in Vercel Environment Variables:
+Do not use:
 
-```env
-NEXT_PUBLIC_APP_URL=https://your-vercel-domain.vercel.app
-SURF_API_KEY=your_surf_api_key
-SURF_API_BASE_URL=https://api.asksurf.ai/gateway
-SURF_CHAINS=ethereum,base,arbitrum
+```bash
+npm ci --no-audit --no-fund --omit=optional
 ```
 
-Do not use `NEXT_PUBLIC_SURF_API_KEY`.
+Next.js may require optional SWC packages during build.
 
-## Hackathon pitch
+---
 
-Mantle Ark Omikuji is a Consumer & Viral DApp that turns unreadable wallet behavior into a fun Japanese omikuji-style AI fortune. It combines SurfAI wallet intelligence with onchain palm reading, monthly fortune, risk omens, and pair compatibility.
+## Safety and Privacy
+
+Mantle Ark Omikuji only summarizes public onchain signals.
+
+It does not:
+
+* identify the real-world wallet owner
+* accuse wallets of crimes
+* claim a wallet is hacked
+* claim a wallet is a bot
+* provide financial advice
+* predict token prices
+* recommend buying or selling assets
+
+Safe interpretation examples:
+
+```txt
+Bot-like Activity: Medium
+Suspicious Token Exposure: High
+Hack Exposure Risk: Medium
+Targeted-like Exposure: Possible
+```
+
+Unsafe interpretations are avoided:
+
+```txt
+This wallet is a scammer.
+This wallet is hacked.
+This person owns this address.
+Buy this token.
+```
+
+---
+
+## Hackathon Positioning
+
+Mantle Ark Omikuji is designed for:
+
+```txt
+Consumer & Viral DApps
+```
+
+Why it fits:
+
+* simple wallet-address input
+* instantly understandable output
+* shareable fortune card
+* Japanese omikuji theme
+* monthly replay loop
+* compatibility feature
+* server-side SurfAI wallet adapter with deterministic fallback
+* Mantle-ready verification hash and recorder contract skeleton
+
+Judging alignment:
+
+| Criterion | Fit |
+| --------- | --- |
+| Technical | Next.js app, typed API routes, SurfAI adapter, deterministic fallback, recorder contract skeleton |
+| Ecosystem fit | Built around Mantle hackathon positioning, Mantle DeFi language, and future Mantle verification |
+| Business potential | Consumer-friendly wallet identity and share loop without requiring trading execution |
+| Innovation | Japanese omikuji + onchain palm reading turns wallet data into a memorable social object |
+| User experience | One wallet address input, no wallet connection required, downloadable PNG, X share text |
+
+Core pitch:
+
+```txt
+Mantle Ark Omikuji reads wallet transactions like onchain palm lines and turns public wallet behavior into a Japanese omikuji-style AI fortune card.
+```
+
+---
+
+## Future Improvements
+
+Already implemented in the MVP:
+
+* Wallet omikuji card
+* Pair compatibility omikuji
+* Server-side SurfAI adapter
+* Deterministic mock fallback
+* Shareable PNG card download
+* X share text generator
+* Mock fate recorder response
+* Mantle recorder contract skeleton
+
+Planned features:
+
+* Real Mantle onchain hash recording
+* Better SurfAI field mapping
+* Improved suspicious token detection
+* Better wallet birthday extraction from oldest transaction
+* Monthly fortune history
+* More omikuji text variations
+* More Japanese-style visual design
+* Compatibility card sharing
+
+---
+
+## Disclaimer
+
+Mantle Ark Omikuji is an entertainment and educational consumer AI application.
+
+The fortune card is based on public onchain behavior signals and deterministic interpretation rules. It is not financial, legal, security, or medical advice. It does not identify real-world wallet owners or prove malicious activity.

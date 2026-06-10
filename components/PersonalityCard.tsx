@@ -5,13 +5,13 @@ import { useRef, type ReactNode } from 'react';
 import type { WalletDiagnosis } from '@/lib/types';
 
 const RANK_STYLE: Record<string, string> = {
-  '大吉': 'from-yellow-300 via-amber-200 to-white text-slate-950',
-  '中吉': 'from-cyan-300 via-sky-200 to-white text-slate-950',
-  '小吉': 'from-emerald-300 via-lime-200 to-white text-slate-950',
-  '吉': 'from-purple-300 via-fuchsia-200 to-white text-slate-950',
-  '末吉': 'from-slate-200 via-white to-slate-300 text-slate-950',
-  '凶': 'from-rose-500 via-orange-300 to-white text-slate-950',
-  '大凶': 'from-red-700 via-rose-400 to-white text-slate-950'
+  'Great Blessing': 'from-yellow-300 via-amber-200 to-white text-slate-950',
+  'Middle Blessing': 'from-cyan-300 via-sky-200 to-white text-slate-950',
+  'Small Blessing': 'from-emerald-300 via-lime-200 to-white text-slate-950',
+  'Blessing': 'from-purple-300 via-fuchsia-200 to-white text-slate-950',
+  'Future Blessing': 'from-slate-200 via-white to-slate-300 text-slate-950',
+  'Curse': 'from-rose-500 via-orange-300 to-white text-slate-950',
+  'Great Curse': 'from-red-700 via-rose-400 to-white text-slate-950'
 };
 
 export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
@@ -28,7 +28,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
   }
 
   function shareOnX() {
-    const text = `My onchain omikuji is ${omikuji.rank} (${omikuji.rank_en}) — ${omikuji.number}. Read your wallet transactions like palm lines with Mantle Ark Omikuji. #MantleAIHackathon`;
+    const text = `My onchain omikuji is ${omikuji.rank} — ${omikuji.number}. Read your wallet transactions like palm lines with Mantle Ark Omikuji. #MantleAIHackathon`;
     const url = encodeURIComponent(window.location.href);
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`, '_blank');
   }
@@ -44,10 +44,11 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
               <p className="mt-3 text-lg font-bold text-amber-100">Wallet Palm Reading & Monthly Fortune</p>
             </div>
             <div className={`rounded-[1.5rem] bg-gradient-to-br ${RANK_STYLE[omikuji.rank]} px-8 py-6 text-center shadow-glow`}>
-              <p className="text-xs font-black tracking-[0.25em]">本日の御神籤</p>
-              <p className="mt-1 text-6xl font-black leading-none">{omikuji.rank}</p>
-              <p className="mt-2 text-sm font-black">{omikuji.rank_en}</p>
+              <p className="text-xs font-black tracking-[0.25em]">TODAY&apos;S FORTUNE</p>
+              <p className="mt-1 text-5xl font-black leading-none sm:text-6xl">{omikuji.rank}</p>
+              <p className="mt-2 text-sm font-black">Onchain Omikuji Rank</p>
               <p className="mt-2 text-xs font-bold">#{omikuji.number}</p>
+              <p className="mt-3 text-sm font-black">{omikuji.fortune_title}</p>
             </div>
           </div>
 
@@ -59,60 +60,81 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
-            <Panel title="今月の運勢">
+            <Panel title="This Month">
               <p className="leading-8 text-slate-100">{omikuji.this_month}</p>
             </Panel>
-            <Panel title="来月の運勢">
+            <Panel title="Next Month">
               <p className="leading-8 text-slate-100">{omikuji.next_month}</p>
             </Panel>
           </div>
 
           <div className="mt-6 rounded-2xl border border-amber-200/15 bg-black/25 p-5">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-amber-200">神託メッセージ</p>
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-amber-200">Oracle Message</p>
             <p className="mt-3 text-lg leading-8 text-slate-100">{omikuji.overall}</p>
             <p className="mt-3 text-base leading-7 text-slate-300">{omikuji.oracle_message}</p>
           </div>
 
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            <Panel title="Wallet Spirit">
+              <p className="leading-7 text-slate-100">{omikuji.wallet_spirit}</p>
+            </Panel>
+            <Panel title="Blessing">
+              <p className="leading-7 text-slate-100">{omikuji.blessing}</p>
+            </Panel>
+            <Panel title="Caution">
+              <p className="leading-7 text-slate-100">{omikuji.caution}</p>
+            </Panel>
+          </div>
+
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
-            <Panel title="運勢内訳">
-              <Stars label="取引運" value={omikuji.trading_luck} />
-              <Stars label="DeFi運" value={omikuji.defi_luck} />
-              <Stars label="資産成長運" value={omikuji.growth_luck} />
-              <Stars label="守護運" value={omikuji.protection_luck} />
-              <Stars label="厄災運" value={omikuji.misfortune_luck} />
-              <Stars label="NFT運" value={omikuji.nft_luck} />
+            <Panel title="Fortune Breakdown">
+              <Stars label="Trading Luck" value={omikuji.trading_luck} />
+              <Stars label="DeFi Luck" value={omikuji.defi_luck} />
+              <Stars label="Growth Luck" value={omikuji.growth_luck} />
+              <Stars label="Protection Luck" value={omikuji.protection_luck} />
+              <Stars label="Misfortune Luck" value={omikuji.misfortune_luck} />
+              <Stars label="NFT Luck" value={omikuji.nft_luck} />
             </Panel>
 
-            <Panel title="オンチェーン手相">
-              <Score label="財運線" value={palm.wealth_line} />
-              <Score label="冒険線" value={palm.adventure_line} />
-              <Score label="守護線" value={palm.protection_line} />
-              <Score label="DeFi知能線" value={palm.defi_wisdom_line} />
-              <Score label="NFT感性線" value={palm.nft_sense_line} />
-              <Score label="厄災線" value={palm.misfortune_line} />
+            <Panel title="Onchain Palm Lines">
+              <Score label="Wealth Line" value={palm.wealth_line} />
+              <Score label="Adventure Line" value={palm.adventure_line} />
+              <Score label="Protection Line" value={palm.protection_line} />
+              <Score label="DeFi Wisdom Line" value={palm.defi_wisdom_line} />
+              <Score label="NFT Sense Line" value={palm.nft_sense_line} />
+              <Score label="Misfortune Line" value={palm.misfortune_line} />
             </Panel>
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
-            <Panel title="オンチェーン五行">
-              <Element label="木 / Growth" value={five_elements.wood} />
-              <Element label="火 / Risk" value={five_elements.fire} />
-              <Element label="土 / Guard" value={five_elements.earth} />
-              <Element label="金 / Wealth" value={five_elements.metal} />
-              <Element label="水 / DeFi" value={five_elements.water} />
+            <Panel title="Onchain Five Elements">
+              <Element label="Wood / Growth" value={five_elements.wood} />
+              <Element label="Fire / Risk" value={five_elements.fire} />
+              <Element label="Earth / Guard" value={five_elements.earth} />
+              <Element label="Metal / Wealth" value={five_elements.metal} />
+              <Element label="Water / DeFi" value={five_elements.water} />
               <p className="mt-3 text-sm leading-6 text-slate-300">{five_elements.message}</p>
             </Panel>
-            <Panel title="厄災シグナル">
+            <Panel title="Risk Omens">
               <Omen label="Suspicious Token" value={omens.suspicious_token_exposure} />
               <Omen label="Dust Attack" value={omens.dust_attack_symptoms} />
               <Omen label="Bot-like Activity" value={omens.bot_like_activity} />
               <Omen label="Hack Exposure" value={omens.hack_exposure_risk} />
               <Omen label="Targeted-like" value={omens.targeted_like_exposure} />
             </Panel>
-            <Panel title="開運アクション">
+            <Panel title="Lucky Action">
               <p className="leading-7 text-slate-100">{omikuji.lucky_action}</p>
+              <ol className="mt-4 space-y-2 text-sm leading-6 text-slate-300">
+                {omikuji.ritual_steps.map((step, index) => (
+                  <li key={step}><span className="font-bold text-amber-100">{index + 1}.</span> {step}</li>
+                ))}
+              </ol>
               <p className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-3 text-sm font-bold text-amber-100">{omikuji.golden_words}</p>
             </Panel>
+          </div>
+
+          <div className="mt-6">
+            <InfoList title="Deep Reading Layers" items={omikuji.deep_reading} />
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-2">

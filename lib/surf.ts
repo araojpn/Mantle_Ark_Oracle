@@ -95,10 +95,20 @@ async function findOperation(apiKey: string, command: string): Promise<SurfOpera
 }
 
 function buildUrl(operation: SurfOperation, query: Record<string, string | number | undefined>): string {
-  const base = process.env.SURF_API_BASE_URL || operation.serverUrl || DEFAULT_SURF_SERVER;
-  const cleanBase = base.replace(/\/+$/, '');
-  const cleanPath = operation.path.startsWith('/') ? operation.path : `/${operation.path}`;
-  const url = new URL(`${cleanBase}${cleanPath}`);
+  const configuredBase = process.env.SURF_API_BASE_URL ||
+    (operation.serverUrl && operation.serverUrl !== '/' ? operation.serverUrl : DEFAULT_SURF_SERVER);
+  const base = /^https?:\/\//.test(configuredBase) ? configuredBase : DEFAULT_SURF_SERVER;
+  const baseUrl = new URL(base);
+  const basePath = baseUrl.pathname.replace(/\/+$/, '');
+  let operationPath = operation.path.startsWith('/') ? operation.path : `/${operation.path}`;
+
+  if (basePath && operationPath === basePath) {
+    operationPath = '/';
+  } else if (basePath && operationPath.startsWith(`${basePath}/`)) {
+    operationPath = operationPath.slice(basePath.length);
+  }
+
+  const url = new URL(`${baseUrl.origin}${basePath}${operationPath}`);
   for (const [key, value] of Object.entries(query)) {
     if (value !== undefined && value !== '') url.searchParams.set(key, String(value));
   }

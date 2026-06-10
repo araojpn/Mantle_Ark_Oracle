@@ -16,28 +16,28 @@ import type {
 } from './types';
 
 const RANK_EN: Record<FortuneRank, string> = {
-  '大吉': 'Great Blessing',
-  '中吉': 'Middle Blessing',
-  '小吉': 'Small Blessing',
-  '吉': 'Blessing',
-  '末吉': 'Future Blessing',
-  '凶': 'Curse',
-  '大凶': 'Great Curse'
+  'Great Blessing': 'Great Blessing',
+  'Middle Blessing': 'Middle Blessing',
+  'Small Blessing': 'Small Blessing',
+  'Blessing': 'Blessing',
+  'Future Blessing': 'Future Blessing',
+  'Curse': 'Curse',
+  'Great Curse': 'Great Curse'
 };
 
 const ZODIAC = [
-  { sign: '山羊座', sign_en: 'Capricorn', type: 'Yield Builder', from: [12, 22], to: [1, 19] },
-  { sign: '水瓶座', sign_en: 'Aquarius', type: 'Protocol Experimenter', from: [1, 20], to: [2, 18] },
-  { sign: '魚座', sign_en: 'Pisces', type: 'NFT Dreamer', from: [2, 19], to: [3, 20] },
-  { sign: '牡羊座', sign_en: 'Aries', type: 'Fast Swapper', from: [3, 21], to: [4, 19] },
-  { sign: '牡牛座', sign_en: 'Taurus', type: 'HODL Guardian', from: [4, 20], to: [5, 20] },
-  { sign: '双子座', sign_en: 'Gemini', type: 'Multi-chain Wanderer', from: [5, 21], to: [6, 21] },
-  { sign: '蟹座', sign_en: 'Cancer', type: 'Stablecoin Keeper', from: [6, 22], to: [7, 22] },
-  { sign: '獅子座', sign_en: 'Leo', type: 'Whale Aura', from: [7, 23], to: [8, 22] },
-  { sign: '乙女座', sign_en: 'Virgo', type: 'Risk Checker', from: [8, 23], to: [9, 22] },
-  { sign: '天秤座', sign_en: 'Libra', type: 'Liquidity Balancer', from: [9, 23], to: [10, 23] },
-  { sign: '蠍座', sign_en: 'Scorpio', type: 'Degen Hunter', from: [10, 24], to: [11, 22] },
-  { sign: '射手座', sign_en: 'Sagittarius', type: 'Airdrop Explorer', from: [11, 23], to: [12, 21] }
+  { sign: 'Capricorn', sign_en: 'Capricorn', type: 'Yield Builder', from: [12, 22], to: [1, 19] },
+  { sign: 'Aquarius', sign_en: 'Aquarius', type: 'Protocol Experimenter', from: [1, 20], to: [2, 18] },
+  { sign: 'Pisces', sign_en: 'Pisces', type: 'NFT Dreamer', from: [2, 19], to: [3, 20] },
+  { sign: 'Aries', sign_en: 'Aries', type: 'Fast Swapper', from: [3, 21], to: [4, 19] },
+  { sign: 'Taurus', sign_en: 'Taurus', type: 'HODL Guardian', from: [4, 20], to: [5, 20] },
+  { sign: 'Gemini', sign_en: 'Gemini', type: 'Multi-chain Wanderer', from: [5, 21], to: [6, 21] },
+  { sign: 'Cancer', sign_en: 'Cancer', type: 'Stablecoin Keeper', from: [6, 22], to: [7, 22] },
+  { sign: 'Leo', sign_en: 'Leo', type: 'Whale Aura', from: [7, 23], to: [8, 22] },
+  { sign: 'Virgo', sign_en: 'Virgo', type: 'Risk Checker', from: [8, 23], to: [9, 22] },
+  { sign: 'Libra', sign_en: 'Libra', type: 'Liquidity Balancer', from: [9, 23], to: [10, 23] },
+  { sign: 'Scorpio', sign_en: 'Scorpio', type: 'Degen Hunter', from: [10, 24], to: [11, 22] },
+  { sign: 'Sagittarius', sign_en: 'Sagittarius', type: 'Airdrop Explorer', from: [11, 23], to: [12, 21] }
 ] as const;
 
 function hashString(input: string): number {
@@ -68,13 +68,13 @@ function strength(score: number): ElementStrength {
 }
 
 export function rankFromScore(score: number): FortuneRank {
-  if (score >= 81) return '大吉';
-  if (score >= 66) return '中吉';
-  if (score >= 51) return '小吉';
-  if (score >= 36) return '吉';
-  if (score >= 21) return '末吉';
-  if (score >= 11) return '凶';
-  return '大凶';
+  if (score >= 81) return 'Great Blessing';
+  if (score >= 66) return 'Middle Blessing';
+  if (score >= 51) return 'Small Blessing';
+  if (score >= 36) return 'Blessing';
+  if (score >= 21) return 'Future Blessing';
+  if (score >= 11) return 'Curse';
+  return 'Great Curse';
 }
 
 function starsScore(score: number): number {
@@ -115,15 +115,15 @@ export function buildBirthday(wallet: string, observed: WalletObserved): Onchain
 export function buildNumerology(wallet: string, birthday: OnchainBirthday): Numerology {
   const n = digitalRoot(`${wallet}${birthday.onchain_birthday}`);
   const table: Record<number, { type: string; message: string }> = {
-    1: { type: 'Pioneer', message: '先駆者の数。新しいプロトコルや初期の流れに縁があります。' },
-    2: { type: 'Connector', message: '調停者の数。複数のチェーンや人との接点をつなぐ運があります。' },
-    3: { type: 'Creator', message: '表現者の数。NFTやコミュニティ文化との相性が出やすい宿命です。' },
-    4: { type: 'Builder', message: '構築者の数。継続、積み上げ、長期運用と相性があります。' },
-    5: { type: 'Explorer', message: '冒険者の数。未知のトークンや新しい機会を見つける力があります。' },
-    6: { type: 'Guardian', message: '守護者の数。安全性、分散、安定運を整えるほど吉が増します。' },
-    7: { type: 'Analyst', message: '研究者の数。DeFiやプロトコル理解を深めるほど運が開きます。' },
-    8: { type: 'Whale', message: '支配者の数。財運線が太くなりやすい一方、集中リスクに注意です。' },
-    9: { type: 'Oracle', message: '神託者の数。市場の空気や物語を読む直感に縁があります。' }
+    1: { type: 'Pioneer', message: 'A pioneer number. This wallet has luck around early flows and new protocols.' },
+    2: { type: 'Connector', message: 'A connector number. This wallet has luck around bridges, networks, and multi-chain contact points.' },
+    3: { type: 'Creator', message: 'A creator number. This wallet is naturally aligned with NFTs, community culture, and expression.' },
+    4: { type: 'Builder', message: 'A builder number. This wallet favors consistency, accumulation, and long-term operation.' },
+    5: { type: 'Explorer', message: 'An explorer number. This wallet has a strong instinct for finding new tokens and opportunities.' },
+    6: { type: 'Guardian', message: 'A guardian number. Safety, diversification, and stable habits improve this wallet fortune.' },
+    7: { type: 'Analyst', message: 'An analyst number. Deeper protocol understanding and DeFi research open better luck.' },
+    8: { type: 'Whale', message: 'A power number. The wealth line can grow strongly, but concentration risk needs attention.' },
+    9: { type: 'Oracle', message: 'An oracle number. This wallet is aligned with reading market narratives and onchain mood.' }
   };
   return { destiny_number: n, ...table[n] };
 }
@@ -143,7 +143,7 @@ export function buildZodiac(birthday: OnchainBirthday): Zodiac {
     sign: z.sign,
     sign_en: z.sign_en,
     type: z.type,
-    message: `${z.sign}の${z.type}型。オンチェーン上では「${z.type}」の気配をまといます。`
+    message: `${z.sign} carries the ${z.type} pattern in this onchain reading.`
   };
 }
 
@@ -166,7 +166,7 @@ export function buildFiveElements(observed: WalletObserved, identity: IdentitySc
   const waterScore = clamp(observed.defi_protocol_count * 12 + observed.tx_count * 0.04 + observed.chain_count * 4);
 
   const strongest = [
-    ['木', woodScore], ['火', fireScore], ['土', earthScore], ['金', metalScore], ['水', waterScore]
+    ['Wood', woodScore], ['Fire', fireScore], ['Earth', earthScore], ['Metal', metalScore], ['Water', waterScore]
   ].sort((a, b) => Number(b[1]) - Number(a[1]))[0][0];
 
   return {
@@ -175,7 +175,7 @@ export function buildFiveElements(observed: WalletObserved, identity: IdentitySc
     earth: strength(earthScore),
     metal: strength(metalScore),
     water: strength(waterScore),
-    message: `${strongest}の気が強めです。ウォレットの行動傾向では、${strongest}に対応するオンチェーン運が表に出ています。`
+    message: `${strongest} is the strongest element in this wallet reading, so the onchain behavior tied to ${strongest} is most visible.`
   };
 }
 
@@ -197,14 +197,117 @@ function monthKey(offset = 0): string {
 
 function lineName(palm: PalmReading): { strongest: string; weakest: string } {
   const lines = [
-    ['財運線', palm.wealth_line],
-    ['冒険線', palm.adventure_line],
-    ['守護線', palm.protection_line],
-    ['DeFi知能線', palm.defi_wisdom_line],
-    ['NFT感性線', palm.nft_sense_line],
-    ['厄災線', palm.misfortune_line]
+    ['Wealth Line', palm.wealth_line],
+    ['Adventure Line', palm.adventure_line],
+    ['Protection Line', palm.protection_line],
+    ['DeFi Wisdom Line', palm.defi_wisdom_line],
+    ['NFT Sense Line', palm.nft_sense_line],
+    ['Misfortune Line', palm.misfortune_line]
   ].sort((a, b) => Number(b[1]) - Number(a[1]));
   return { strongest: String(lines[0][0]), weakest: String(lines[lines.length - 1][0]) };
+}
+
+function activityBand(observed: WalletObserved): string {
+  if (observed.tx_count >= 1000) return 'high-tempo';
+  if (observed.tx_count >= 250) return 'active';
+  if (observed.tx_count >= 50) return 'steady';
+  return 'quiet';
+}
+
+function capitalBand(observed: WalletObserved): string {
+  if (observed.net_worth_usd >= 100000) return 'large-capital';
+  if (observed.net_worth_usd >= 10000) return 'capital-aware';
+  if (observed.net_worth_usd >= 1000) return 'growing';
+  return 'lightweight';
+}
+
+function sourceLabel(observed: WalletObserved): string {
+  return observed.source === 'surfai' ? 'live SurfAI wallet signals' : 'deterministic fallback signals';
+}
+
+function marketPosture(observed: WalletObserved): string {
+  if (observed.stablecoin_ratio >= 0.55) return 'defensive and liquidity-aware';
+  if (observed.volatile_token_ratio >= 0.65) return 'risk-on and narrative-sensitive';
+  if (observed.defi_protocol_count >= 6) return 'protocol-native and yield-curious';
+  if (observed.nft_count >= 8) return 'culture-driven and identity-rich';
+  return 'balanced and exploratory';
+}
+
+function blessingText(
+  inferred: WalletInferred,
+  palm: PalmReading,
+  lines: { strongest: string; weakest: string },
+  numerology: Numerology,
+  zodiac: Zodiac
+): string {
+  if (palm.wealth_line >= 75) {
+    return `The blessing comes from capital gravity: ${lines.strongest} is carrying the reading, while the ${numerology.type} number gives the wallet room to compound patiently.`;
+  }
+  if (palm.adventure_line >= 75) {
+    return `The blessing comes from movement: this ${inferred.archetype} wallet can discover new paths before they become obvious, especially when the ${zodiac.type} pattern is active.`;
+  }
+  if (palm.defi_wisdom_line >= 75) {
+    return `The blessing comes from protocol literacy: the wallet reads smart-contract terrain well, and the ${zodiac.type} pattern supports careful experimentation.`;
+  }
+  if (palm.nft_sense_line >= 70) {
+    return `The blessing comes from identity and culture: the wallet has a strong NFT Sense Line, which makes it good at finding communities with symbolic value.`;
+  }
+  return `The blessing comes from balance: no single line controls the whole reading, so small improvements to ${lines.weakest} can shift the entire fortune upward.`;
+}
+
+function cautionText(security: SecurityCheckup, identity: IdentityScan, palm: PalmReading): string {
+  if (palm.misfortune_line >= 75 || security.level === 'Critical') {
+    return 'The caution is clear: suspicious-token exposure is strong. Do not click unknown token or NFT links, and treat surprise assets as noise until proven safe.';
+  }
+  if (security.approval_hygiene_score >= 60) {
+    return 'The main caution is approval hygiene. Review old allowances and avoid signing from unfamiliar front ends.';
+  }
+  if (identity.bot_like_score >= 65) {
+    return 'The main caution is rhythm. Repetitive activity can look bot-like, so slower and more intentional transaction timing improves the wallet aura.';
+  }
+  if (palm.protection_line < 45) {
+    return 'The main caution is protection. A few simple safety habits can improve the whole reading more than another risky interaction.';
+  }
+  return 'The caution is moderation. The wallet has usable momentum, but over-trading or chasing every new token can weaken the protection line.';
+}
+
+function ritualSteps(palm: PalmReading, observed: WalletObserved): string[] {
+  const steps = [
+    'Before signing, read the domain, contract prompt, and wallet simulation one more time.',
+    'Keep a small watchlist of Mantle DeFi and mETH-related flows instead of reacting to every token.',
+    'End each session by ignoring unexpected token or NFT links unless they come from a trusted source.'
+  ];
+
+  if (palm.protection_line < 45) {
+    steps[0] = 'Start with wallet hygiene: review approvals, separate hot-wallet activity, and pause before unknown signatures.';
+  }
+  if (observed.defi_protocol_count >= 6) {
+    steps[1] = 'Choose one DeFi theme to study this week, then compare new protocols against that baseline.';
+  }
+  if (palm.wealth_line >= 75) {
+    steps[2] = 'Protect the Wealth Line by reducing unnecessary contract touches and keeping capital paths simple.';
+  }
+
+  return steps;
+}
+
+function deepReading(
+  observed: WalletObserved,
+  inferred: WalletInferred,
+  security: SecurityCheckup,
+  identity: IdentityScan,
+  palm: PalmReading,
+  numerology: Numerology,
+  zodiac: Zodiac,
+  lines: { strongest: string; weakest: string }
+): string[] {
+  return [
+    `Data layer: this reading uses ${sourceLabel(observed)} across ${observed.chain_count} chain${observed.chain_count === 1 ? '' : 's'}, with ${observed.tx_count} visible transactions shaping the wallet aura.`,
+    `Personality layer: the wallet behaves like a ${capitalBand(observed)} ${activityBand(observed)} ${inferred.archetype}, with a ${marketPosture(observed)} posture.`,
+    `Destiny layer: ${numerology.message} The zodiac pattern adds ${zodiac.type}, so the wallet reads best when action and discipline are kept in balance.`,
+    `Palm layer: ${lines.strongest} is the strongest line and ${lines.weakest} is the line to train. This creates the core tension of the fortune.`,
+    `Safety layer: current security level is ${security.level}, bot-like rhythm is ${riskLevel(identity.bot_like_score)}, and the Misfortune Line is ${palm.misfortune_line}/100. These are omens, not accusations.`
+  ];
 }
 
 export function buildOmikuji(
@@ -238,21 +341,29 @@ export function buildOmikuji(
   const misfortune = starsScore(palm.misfortune_line);
   const nft = starsScore(palm.nft_sense_line);
 
-  const thisMonth = `${lines.strongest}が強く、${inferred.archetype}としての流れが出ています。${rank}の月ですが、厄災線が濃い場合は知らないトークンに触れないほど吉です。`;
+  const thisMonth = `${lines.strongest} is strong, and the ${inferred.archetype} pattern is active this month. The monthly rank is ${rank}. If the Misfortune Line is high, avoid unknown tokens and suspicious links.`;
   const nextMonthRank = rankFromScore(nextScore);
-  const nextMonth = `来月は${nextMonthRank}の気配。${zodiac.type}の星回りが強まり、${palm.protection_line < 45 ? '守護運を整えるほど運が開きます。' : '今の良い習慣を保つほど運が安定します。'}`;
+  const nextMonth = `Next month carries a ${nextMonthRank} signal. The ${zodiac.type} pattern becomes stronger, and ${palm.protection_line < 45 ? 'better protection habits can improve the reading.' : 'keeping the current good habits should stabilize the reading.'}`;
 
   const luckyAction = palm.misfortune_line >= 60
-    ? '知らないトークンやNFTのURLには触れず、Mantle DeFiの流れを観察すると吉。署名の前には一呼吸。'
-    : 'Mantle DeFiやmETH周辺の動きを学び、オンチェーン知能線を磨くと吉。無理な取引より観察が開運です。';
+    ? 'Avoid unknown token and NFT links. Watch Mantle DeFi flows from a distance, and pause before every signature.'
+    : 'Study Mantle DeFi and the mETH ecosystem to strengthen the DeFi Wisdom Line. Observation is better than forced trading.';
+  const fortuneTitle = `${rank} of the ${lines.strongest}`;
+  const walletSpirit = `A ${capitalBand(observed)} ${activityBand(observed)} ${inferred.archetype} with a ${marketPosture(observed)} posture.`;
+  const blessing = blessingText(inferred, palm, lines, numerology, zodiac);
+  const caution = cautionText(security, identity, palm);
 
   return {
     rank,
     rank_en: RANK_EN[rank],
     number: `OMI-${String(hashString(`${wallet}:${monthKey(0)}:omikuji`) % 10000).padStart(4, '0')}`,
+    fortune_title: fortuneTitle,
+    wallet_spirit: walletSpirit,
     this_month: thisMonth,
     next_month: nextMonth,
-    overall: `${numerology.type}の運命数と${zodiac.type}の星回りを持つウォレットです。${lines.strongest}が運を動かし、${lines.weakest}を整えるほど吉に転じます。`,
+    overall: `This wallet combines the ${numerology.type} destiny number with the ${zodiac.type} zodiac pattern. ${lines.strongest} drives the fortune, and improving ${lines.weakest} can make the reading healthier.`,
+    blessing,
+    caution,
     trading_luck: trading,
     defi_luck: defi,
     growth_luck: growth,
@@ -260,7 +371,9 @@ export function buildOmikuji(
     misfortune_luck: misfortune,
     nft_luck: nft,
     lucky_action: luckyAction,
-    golden_words: palm.misfortune_line >= 60 ? '触らぬトークンに祟りなし。署名の前には一呼吸。' : '動く者に幸運は宿る。ただし、手相は日々の署名で変わる。',
-    oracle_message: `あなたのトランザクションはオンチェーン手相のように刻まれています。${lines.strongest}を活かし、${lines.weakest}を整えると運気は上向きます。`
+    golden_words: palm.misfortune_line >= 60 ? 'Untouched suspicious tokens cannot harm you. Pause before every signature.' : 'Good fortune follows active wallets, but every signature reshapes the palm lines.',
+    oracle_message: `Your transactions are carved like onchain palm lines. Use ${lines.strongest} well and improve ${lines.weakest} to make the reading trend upward.`,
+    ritual_steps: ritualSteps(palm, observed),
+    deep_reading: deepReading(observed, inferred, security, identity, palm, numerology, zodiac, lines)
   };
 }
