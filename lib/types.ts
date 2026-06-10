@@ -114,7 +114,7 @@ export type OmikujiSection = {
 };
 
 export type Omikuji = {
-  rank: FortuneRank;
+  rank: string;
   rank_en: string;
   number: string;
   fortune_title: string;
@@ -176,7 +176,7 @@ export type CompatibilityResult = {
   wallet_a: WalletDiagnosis;
   wallet_b: WalletDiagnosis;
   score: number;
-  rank: FortuneRank;
+  rank: string;
   rank_en: string;
   relationship: string;
   pair_type: string;

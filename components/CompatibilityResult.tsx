@@ -1,18 +1,6 @@
 import type { CompatibilityResult as CompatibilityResultType } from '@/lib/types';
 
-const RANK_JP: Record<string, string> = {
-  'Great Blessing': '大吉',
-  Blessing: '吉',
-  'Middle Blessing': '中吉',
-  'Small Blessing': '小吉',
-  'Future Blessing': '末吉',
-  Caution: '凶',
-  'Great Caution': '大凶'
-};
-
 export function CompatibilityResult({ result }: { result: CompatibilityResultType }) {
-  const rankJp = RANK_JP[result.rank] ?? result.rank;
-
   return (
     <div className="mt-8">
       <div className="bg-[#fffdf7] p-3 text-[#18110f] shadow-2xl sm:p-5">
@@ -20,30 +8,34 @@ export function CompatibilityResult({ result }: { result: CompatibilityResultTyp
           <div className="border border-[#d90000] px-4 py-6 sm:px-7 sm:py-8">
             <header className="rounded-xl border border-[#d90000]/40 bg-gradient-to-b from-[#fff5f0] to-[#fffdf7] px-4 py-6 text-center sm:px-6">
               <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#9f0000]">Pair Omikuji / 相性おみくじ</p>
-              <h2 className="mt-3 font-serif text-5xl font-black leading-none text-[#d90000] sm:text-7xl">
-                御神籤：{rankJp}
+              <h2 className="mt-3 font-serif text-4xl font-black leading-none text-[#d90000] sm:text-6xl">
+                御神籤：{result.rank}
               </h2>
-              <p className="mt-2 font-serif text-lg text-[#6f5a50]">{result.rank_en}</p>
+              <p className="mt-2 font-serif text-xl text-[#6f5a50]">
+                {result.rank} / {result.rank_en}
+              </p>
               <p className="mt-1 text-xs font-semibold tracking-[0.16em] text-[#9f0000]/80">Pair Rank / 相性ランク</p>
-              <p className="mt-4 text-xl font-black text-[#18110f]">
+              <p className="mt-4 text-lg font-black text-[#18110f]">
+                Compatibility Score / 相性スコア：{result.score}/100
+              </p>
+              <p className="mt-3 text-xl font-black text-[#18110f]">
                 Pair Type / 相性タイプ：{result.pair_type}
               </p>
               <p className="mt-2 text-sm font-semibold text-[#6f5a50]">{result.relationship}</p>
-              <p className="mt-3 text-xs font-semibold tracking-[0.18em] text-[#9f0000]">
-                Pair Score · {result.score}/100
-              </p>
             </header>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <WalletChip
                 label="Wallet A"
                 rank={result.wallet_a.omikuji.rank}
+                rankEn={result.wallet_a.omikuji.rank_en}
                 archetype={result.wallet_a.inferred.archetype}
                 walletType={result.wallet_a.numerology.type}
               />
               <WalletChip
                 label="Wallet B"
                 rank={result.wallet_b.omikuji.rank}
+                rankEn={result.wallet_b.omikuji.rank_en}
                 archetype={result.wallet_b.inferred.archetype}
                 walletType={result.wallet_b.numerology.type}
               />
@@ -54,8 +46,8 @@ export function CompatibilityResult({ result }: { result: CompatibilityResultTyp
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <FortuneBlock title="Resonance Line / 共鳴線" body={result.resonance_line} />
               <FortuneBlock title="Conflict Line / 衝突線" body={result.conflict_line} accent />
-              <FortuneBlock title="This Month / 今月" body={result.this_month} />
-              <FortuneBlock title="Next Month / 来月" body={result.next_month} />
+              <FortuneBlock title="This Month / 今月のペア運" body={result.this_month} />
+              <FortuneBlock title="Next Month / 来月のペア運" body={result.next_month} />
             </div>
 
             <section className="mt-6 rounded-xl border border-[#d90000]/30 bg-[#fff3ee] px-4 py-4">
@@ -91,11 +83,13 @@ export function CompatibilityResult({ result }: { result: CompatibilityResultTyp
 function WalletChip({
   label,
   rank,
+  rankEn,
   archetype,
   walletType
 }: {
   label: string;
   rank: string;
+  rankEn: string;
   archetype: string;
   walletType: string;
 }) {
@@ -105,7 +99,9 @@ function WalletChip({
       <p className="mt-1 text-sm font-bold text-[#18110f]">
         {walletType} · {archetype}
       </p>
-      <p className="mt-1 text-xs text-[#6f5a50]">{rank}</p>
+      <p className="mt-1 text-xs text-[#6f5a50]">
+        {rank} / {rankEn}
+      </p>
     </div>
   );
 }

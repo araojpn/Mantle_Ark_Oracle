@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type KeyboardEvent } from 'react';
+import { compareWalletsMock } from '@/lib/compatibilityMock';
 import type { CompatibilityResult as CompatibilityResultType } from '@/lib/types';
 import { CompatibilityResult } from './CompatibilityResult';
 
@@ -12,6 +13,7 @@ export function CompatibilityForm() {
   const [walletB, setWalletB] = useState('');
   const [result, setResult] = useState<CompatibilityResultType | null>(null);
   const [error, setError] = useState('');
+  const [usedFallback, setUsedFallback] = useState(false);
   const [loading, setLoading] = useState(false);
 
   async function submit() {
@@ -23,6 +25,7 @@ export function CompatibilityForm() {
     }
     setLoading(true);
     setError('');
+    setUsedFallback(false);
     try {
       const res = await fetch('/api/capability/compatibility', {
         method: 'POST',
@@ -32,7 +35,8 @@ export function CompatibilityForm() {
       if (!res.ok) throw new Error('request failed');
       setResult(await res.json());
     } catch {
-      setError('Pair omikuji failed. Try again.');
+      setResult(compareWalletsMock(a, b));
+      setUsedFallback(true);
     } finally {
       setLoading(false);
     }
@@ -44,8 +48,8 @@ export function CompatibilityForm() {
 
   return (
     <div className="mx-auto w-full max-w-4xl">
-      <div className="rounded-2xl border border-[#d90000]/30 bg-[#fffdf7]/10 p-5 shadow-glow backdrop-blur">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-200">Step 1 — Paste two addresses</p>
+      <div className="rounded-2xl border-2 border-[#d90000]/40 bg-[#fffdf7]/5 p-5 shadow-glow backdrop-blur">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff8a8a]">Pair Omikuji Form / 相性入力</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <Input
             label="Wallet A"
@@ -75,6 +79,12 @@ export function CompatibilityForm() {
         </button>
       </div>
 
+      {usedFallback ? (
+        <p className="mt-4 rounded-xl border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
+          API unavailable — showing deterministic mock pair result from the two addresses.
+        </p>
+      ) : null}
+
       {result ? <CompatibilityResult result={result} /> : null}
     </div>
   );
@@ -91,7 +101,7 @@ function Input({
   value: string;
   setValue: (v: string) => void;
   placeholder: string;
-  onKeyDown?: (event: React.KeyboardEvent) => void;
+  onKeyDown?: (event: KeyboardEvent) => void;
 }) {
   return (
     <label className="block">

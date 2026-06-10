@@ -23,7 +23,7 @@ const RESPONSE_CODE = `{
     "source": "surfai"
   },
   "omikuji": {
-    "rank": "Middle Blessing",
+    "rank": "中吉",
     "rank_en": "Middle Blessing",
     "number": "OMI-4821",
     "sections": [

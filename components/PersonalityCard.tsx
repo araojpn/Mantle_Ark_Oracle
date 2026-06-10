@@ -5,16 +5,6 @@ import { useRef, useState } from 'react';
 import { formatRiskOmen, formatSecurityOmen } from '@/lib/copySafety';
 import type { AgentAction, WalletDiagnosis } from '@/lib/types';
 
-const RANK_JP: Record<string, string> = {
-  'Great Blessing': '大吉',
-  Blessing: '吉',
-  'Middle Blessing': '中吉',
-  'Small Blessing': '小吉',
-  'Future Blessing': '末吉',
-  Caution: '凶',
-  'Great Caution': '大凶'
-};
-
 function rankClass(rank: string): string {
   return rank.length > 4 ? 'text-4xl sm:text-6xl' : 'text-5xl sm:text-7xl';
 }
@@ -36,7 +26,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
     safety
   } = diagnosis;
 
-  const rankJp = RANK_JP[omikuji.rank] ?? omikuji.rank;
+  const rankJp = omikuji.rank;
 
   async function downloadCard() {
     if (!cardRef.current || isSaving) return;
@@ -81,7 +71,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
               <h1 className={`mt-3 font-serif font-black leading-none text-[#d90000] ${rankClass(rankJp)}`}>
                 御神籤：{rankJp}
               </h1>
-              <p className="mt-2 font-serif text-base text-[#6f5a50] sm:text-lg">{omikuji.rank}</p>
+              <p className="mt-2 font-serif text-base text-[#6f5a50] sm:text-lg">{omikuji.rank_en}</p>
               <p className="mt-1 text-xs font-semibold tracking-[0.16em] text-[#9f0000]/80">AI Onchain Omikuji Rank</p>
               <p className="mt-4 text-base font-semibold italic leading-relaxed text-[#5c4b43] sm:text-lg">
                 {omikuji.golden_words}
@@ -243,7 +233,7 @@ function ResearchPathItem({ index, action }: { index: number; action: AgentActio
   return (
     <li className="rounded-lg border border-[#d90000]/25 bg-white p-4">
       <p className="text-sm font-black leading-7 text-[#18110f]">
-        {index}. {action.title}
+        {index}. {action.protocol} {action.strategy}
       </p>
       <p className="mt-1.5 whitespace-pre-wrap text-sm leading-7 text-[#5c4b43]">{action.step}</p>
       <p className="mt-2 whitespace-pre-wrap text-xs leading-6 text-[#6f5a50]">{action.research_prompt}</p>

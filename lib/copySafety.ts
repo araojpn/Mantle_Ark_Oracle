@@ -32,6 +32,8 @@ const REPLACEMENTS: Array<{ pattern: RegExp; replacement: string }> = [
   { pattern: /LP on Agni/gi, replacement: 'Agni documentation research' },
   { pattern: /\brebalancer\b/gi, replacement: 'documentation comparison' },
   { pattern: /Security Critical/gi, replacement: 'Security Omen: Critical' },
+  { pattern: /Great Curse/gi, replacement: 'Great Caution' },
+  { pattern: /\bCurse\b/gi, replacement: 'Caution' },
   { pattern: /small USDC→MNT swap/gi, replacement: 'read Merchant Moe route documentation' },
   { pattern: /USDC→MNT swap/gi, replacement: 'route documentation study' },
   { pattern: /swap USDC→MNT/gi, replacement: 'read route documentation' }

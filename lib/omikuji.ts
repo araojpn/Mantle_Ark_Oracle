@@ -1,3 +1,4 @@
+import { fortuneRankEn, fortuneRankJp } from './ranks';
 import { clamp, riskLevel } from './security';
 import type {
   ElementStrength,
@@ -13,16 +14,6 @@ import type {
   WalletInferred,
   WalletObserved
 } from './types';
-
-const RANK_EN: Record<FortuneRank, string> = {
-  'Great Blessing': 'Great Blessing',
-  'Blessing': 'Blessing',
-  'Middle Blessing': 'Middle Blessing',
-  'Small Blessing': 'Small Blessing',
-  'Future Blessing': 'Future Blessing',
-  'Caution': 'Caution',
-  'Great Caution': 'Great Caution'
-};
 
 function hashString(input: string): number {
   let h = 2166136261;
@@ -77,9 +68,7 @@ function starsScore(score: number): number {
   return 1;
 }
 
-export function fortuneRankEn(rank: FortuneRank): string {
-  return RANK_EN[rank];
-}
+export { fortuneRankEn, fortuneRankJp } from './ranks';
 
 export function buildNumerology(wallet: string): Numerology {
   const n = walletNumber(wallet);
@@ -347,7 +336,7 @@ export function buildOmikuji(
   );
   const thisScore = clamp(baseScore * 0.7 + thisNoise * 0.3);
   const nextScore = clamp(baseScore * 0.6 + nextNoise * 0.4);
-  const rank = rankFromScore(thisScore);
+  const rankKey = rankFromScore(thisScore);
   const lines = lineName(palm);
 
   const trading = starsScore(clamp(inferred.activity_score));
@@ -357,22 +346,22 @@ export function buildOmikuji(
   const misfortune = starsScore(palm.misfortune_line);
   const nft = starsScore(palm.nft_sense_line);
 
-  const thisMonth = `${lines.strongest} is strong, and the ${inferred.archetype} pattern is active this month. The monthly rank is ${rank}. If the Misfortune Line is high, avoid unknown tokens and suspicious links.`;
+  const thisMonth = `${lines.strongest} is strong, and the ${inferred.archetype} pattern is active this month. The monthly rank is ${fortuneRankJp(rankKey)}. If the Misfortune Line is high, avoid unknown tokens and suspicious links.`;
   const nextMonthRank = rankFromScore(nextScore);
-  const nextMonth = `Next month carries a ${nextMonthRank} signal. The ${numerology.type} number becomes more visible, and ${palm.protection_line < 45 ? 'better protection habits can improve the reading.' : 'keeping the current good habits should stabilize the reading.'}`;
-  const sections = buildOmikujiSections(rank, observed, inferred, security, identity, palm, numerology, nextMonthRank);
+  const nextMonth = `Next month carries a ${fortuneRankJp(nextMonthRank)} signal. The ${numerology.type} number becomes more visible, and ${palm.protection_line < 45 ? 'better protection habits can improve the reading.' : 'keeping the current good habits should stabilize the reading.'}`;
+  const sections = buildOmikujiSections(rankKey, observed, inferred, security, identity, palm, numerology, nextMonthRank);
 
   const luckyAction = palm.misfortune_line >= 60
     ? 'Avoid unknown token and NFT links. Watch Mantle DeFi flows from a distance, and pause before every signature.'
     : 'Study Mantle DeFi and the mETH ecosystem to strengthen the DeFi Wisdom Line. Observation is better than forced trading.';
-  const fortuneTitle = `${rank} of the ${lines.strongest}`;
+  const fortuneTitle = `${fortuneRankEn(rankKey)} of the ${lines.strongest}`;
   const walletSpirit = `A ${capitalBand(observed)} ${activityBand(observed)} ${inferred.archetype} with a ${marketPosture(observed)} posture.`;
   const blessing = blessingText(inferred, palm, lines, numerology);
   const caution = cautionText(security, identity, palm);
 
   return {
-    rank,
-    rank_en: RANK_EN[rank],
+    rank: fortuneRankJp(rankKey),
+    rank_en: fortuneRankEn(rankKey),
     number: `OMI-${String(hashString(`${wallet}:${monthKey(0)}:omikuji`) % 10000).padStart(4, '0')}`,
     fortune_title: fortuneTitle,
     wallet_spirit: walletSpirit,
