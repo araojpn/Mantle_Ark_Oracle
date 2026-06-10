@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 
 const SAMPLE = '0x8ba1f109551bd432803012645ac136ddd64dba72';
@@ -9,6 +9,8 @@ export function WalletInput() {
   const router = useRouter();
   const [address, setAddress] = useState('');
   const [error, setError] = useState('');
+  const [isDrawing, setIsDrawing] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   function submit() {
     const value = address.trim() || SAMPLE;
@@ -16,7 +18,10 @@ export function WalletInput() {
       setError('Enter a valid 0x wallet address, or leave blank for demo.');
       return;
     }
-    router.push(`/tarot?addr=${encodeURIComponent(value)}`);
+    setIsDrawing(true);
+    startTransition(() => {
+      router.push(`/tarot?addr=${encodeURIComponent(value)}`);
+    });
   }
 
   return (
@@ -34,9 +39,10 @@ export function WalletInput() {
         />
         <button
           onClick={submit}
-          className="min-h-12 rounded-2xl bg-purple-500 px-6 font-bold text-white transition hover:bg-purple-400"
+          disabled={isDrawing || isPending}
+          className="min-h-12 rounded-2xl bg-purple-500 px-6 font-bold text-white transition hover:bg-purple-400 disabled:cursor-wait disabled:bg-purple-300"
         >
-          Draw Omikuji
+          {isDrawing || isPending ? 'Drawing...' : 'Draw Omikuji'}
         </button>
       </div>
       {error ? <p className="mt-3 text-sm text-rose-300">{error}</p> : null}

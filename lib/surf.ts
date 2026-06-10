@@ -13,13 +13,26 @@ type OpenApiLike = {
   paths?: Record<string, Record<string, any>>;
 };
 
+type ChainPayload = {
+  chain: string;
+  detail: any;
+  protocols: any;
+  transfers: any;
+  history: any;
+};
+
 const OPENAPI_URL = 'https://api.asksurf.ai/gateway/openapi.json';
 const DEFAULT_SURF_SERVER = 'https://api.asksurf.ai/gateway';
 const DEFAULT_CHAINS = ['ethereum', 'base', 'arbitrum'] as const;
 const STABLE_SYMBOLS = new Set(['USDC', 'USDT', 'DAI', 'FRAX', 'TUSD', 'USDE', 'USDS', 'PYUSD', 'USDP', 'LUSD']);
+const OBSERVED_CACHE_TTL_MS = 60_000;
+const DEFAULT_SURF_TIMEOUT_MS = 2800;
 
 let cachedSpec: OpenApiLike | null = null;
+let cachedSpecPromise: Promise<OpenApiLike> | null = null;
 let operationCache: Record<string, SurfOperation | null> = {};
+const observedCache = new Map<string, { expiresAt: number; observed: WalletObserved }>();
+const observedInflight = new Map<string, Promise<WalletObserved>>();
 
 function fallback(wallet: string): WalletObserved {
   return { ...getMockObserved(wallet), source: 'mock-fallback', chains: [] };
@@ -40,13 +53,45 @@ function headers(apiKey: string): HeadersInit {
   };
 }
 
+function surfTimeoutMs(): number {
+  const configured = Number(process.env.SURF_TIMEOUT_MS);
+  return Number.isFinite(configured) && configured > 0 ? configured : DEFAULT_SURF_TIMEOUT_MS;
+}
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit & { next?: { revalidate?: number } },
+  timeoutMs: number
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function loadOpenApi(apiKey: string): Promise<OpenApiLike> {
   if (cachedSpec) return cachedSpec;
-  const res = await fetch(OPENAPI_URL, { headers: headers(apiKey), next: { revalidate: 3600 } });
-  if (!res.ok) throw new Error(`Surf OpenAPI failed: ${res.status}`);
-  const spec = (await res.json()) as OpenApiLike;
-  cachedSpec = spec;
-  return spec;
+  if (!cachedSpecPromise) {
+    cachedSpecPromise = fetchWithTimeout(
+      OPENAPI_URL,
+      { headers: headers(apiKey), next: { revalidate: 3600 } },
+      Math.max(surfTimeoutMs(), 3500)
+    )
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`Surf OpenAPI failed: ${res.status}`);
+        const spec = (await res.json()) as OpenApiLike;
+        cachedSpec = spec;
+        return spec;
+      })
+      .catch((error) => {
+        cachedSpecPromise = null;
+        throw error;
+      });
+  }
+  return cachedSpecPromise;
 }
 
 function kebab(value: string): string {
@@ -120,13 +165,21 @@ async function surfGet(
   command: string,
   query: Record<string, string | number | undefined>
 ): Promise<any | null> {
-  const operation = await findOperation(apiKey, command);
-  if (!operation) return null;
-  const url = buildUrl(operation, query);
-  const res = await fetch(url, { method: operation.method, headers: headers(apiKey), cache: 'no-store' });
-  if (!res.ok) return null;
-  const json = await res.json();
-  return json?.body?.data ?? json?.data ?? json;
+  try {
+    const operation = await findOperation(apiKey, command);
+    if (!operation) return null;
+    const url = buildUrl(operation, query);
+    const res = await fetchWithTimeout(
+      url,
+      { method: operation.method, headers: headers(apiKey), cache: 'no-store' },
+      surfTimeoutMs()
+    );
+    if (!res.ok) return null;
+    const json = await res.json();
+    return json?.body?.data ?? json?.data ?? json;
+  } catch {
+    return null;
+  }
 }
 
 function toNumber(value: unknown): number {
@@ -183,7 +236,7 @@ function uniqueKey(obj: Record<string, any>): string {
   return String(obj.contract_address || obj.token_address || obj.address || obj.symbol || obj.name || JSON.stringify(obj)).toLowerCase();
 }
 
-function signalsFromSurf(wallet: string, chainPayloads: Array<{ chain: string; detail: any; protocols: any; transfers: any; history: any }>): WalletObserved {
+function signalsFromSurf(wallet: string, chainPayloads: ChainPayload[]): WalletObserved {
   const mock = getMockObserved(wallet);
   const tokens = new Map<string, { symbol: string; usd: number }>();
   const nfts = new Set<string>();
@@ -295,37 +348,51 @@ function signalsFromSurf(wallet: string, chainPayloads: Array<{ chain: string; d
   };
 }
 
-export async function fetchWalletObserved(wallet: string): Promise<WalletObserved> {
+async function fetchWalletDetail(apiKey: string, wallet: string, chain: string): Promise<any | null> {
+  return (
+    (await surfGet(apiKey, 'wallet-detail', { address: wallet, chain, fields: 'balance,tokens,nfts,labels' })) ||
+    (await surfGet(apiKey, 'wallet-detail', { address: wallet, chain }))
+  );
+}
+
+async function fetchChainPayload(apiKey: string, wallet: string, chain: string): Promise<ChainPayload> {
+  const [detail, transfers, history] = await Promise.all([
+    fetchWalletDetail(apiKey, wallet, chain),
+    surfGet(apiKey, 'wallet-transfers', {
+      address: wallet,
+      chain,
+      limit: 40,
+      offset: 0,
+      include: 'labels'
+    }),
+    surfGet(apiKey, 'wallet-history', {
+      address: wallet,
+      chain,
+      limit: 20,
+      offset: 0,
+      order: 'desc'
+    })
+  ]);
+
+  return { chain, detail, protocols: null, transfers, history };
+}
+
+async function fetchWalletObservedUncached(wallet: string): Promise<WalletObserved> {
   const apiKey = process.env.SURF_API_KEY;
   if (!apiKey) return fallback(wallet);
 
   try {
-    const payloads: Array<{ chain: string; detail: any; protocols: any; transfers: any; history: any }> = [];
+    const chains = getChains();
+    const [protocols, chainResults] = await Promise.all([
+      surfGet(apiKey, 'wallet-protocols', { address: wallet, limit: 20, offset: 0 }),
+      Promise.all(chains.map((chain) => fetchChainPayload(apiKey, wallet, chain)))
+    ]);
 
-    for (const chain of getChains()) {
-      const detail =
-        (await surfGet(apiKey, 'wallet-detail', { address: wallet, chain, fields: 'balance,tokens,nfts,labels' })) ||
-        (await surfGet(apiKey, 'wallet-detail', { address: wallet, chain }));
-
-      const protocols = await surfGet(apiKey, 'wallet-protocols', { address: wallet, limit: 20, offset: 0 });
-      const transfers = await surfGet(apiKey, 'wallet-transfers', {
-        address: wallet,
-        chain,
-        limit: 40,
-        offset: 0,
-        include: 'labels'
-      });
-      const history = await surfGet(apiKey, 'wallet-history', {
-        address: wallet,
-        chain,
-        limit: 20,
-        offset: 0,
-        order: 'desc'
-      });
-
-      if (detail || protocols || transfers || history) {
-        payloads.push({ chain, detail, protocols, transfers, history });
-      }
+    const payloads = chainResults.filter((payload) => payload.detail || payload.transfers || payload.history);
+    if (protocols && payloads.length > 0) {
+      payloads[0] = { ...payloads[0], protocols };
+    } else if (protocols) {
+      payloads.push({ chain: chains[0] || 'wallet', detail: null, protocols, transfers: null, history: null });
     }
 
     if (payloads.length === 0) return fallback(wallet);
@@ -333,4 +400,28 @@ export async function fetchWalletObserved(wallet: string): Promise<WalletObserve
   } catch {
     return fallback(wallet);
   }
+}
+
+export async function fetchWalletObserved(wallet: string): Promise<WalletObserved> {
+  const apiKey = process.env.SURF_API_KEY;
+  const normalized = wallet.toLowerCase();
+  const cacheKey = `${apiKey ? 'surfai' : 'fallback'}:${getChains().join(',')}:${normalized}`;
+  const now = Date.now();
+  const cached = observedCache.get(cacheKey);
+  if (cached && cached.expiresAt > now) return cached.observed;
+
+  const inflight = observedInflight.get(cacheKey);
+  if (inflight) return inflight;
+
+  const request = fetchWalletObservedUncached(wallet)
+    .then((observed) => {
+      observedCache.set(cacheKey, { observed, expiresAt: Date.now() + OBSERVED_CACHE_TTL_MS });
+      return observed;
+    })
+    .finally(() => {
+      observedInflight.delete(cacheKey);
+    });
+
+  observedInflight.set(cacheKey, request);
+  return request;
 }
