@@ -102,11 +102,11 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
               {agent_plan.mantle_note ? (
                 <p className="mt-2 text-xs leading-6 text-[#6f5a50]">{agent_plan.mantle_note}</p>
               ) : null}
-              <div className="mt-4 space-y-4">
-                {agent_plan.actions.map((action, index) => (
-                  <ResearchPathItem key={`${action.protocol}-${action.strategy}`} index={index + 1} action={action} />
+              <ol className="mt-4 list-decimal space-y-4 pl-5 marker:font-black marker:text-[#18110f]">
+                {agent_plan.actions.map((action) => (
+                  <ResearchPathItem key={`${action.protocol}-${action.strategy}`} action={action} />
                 ))}
-              </div>
+              </ol>
             </section>
 
             <section className="mt-6">
@@ -234,15 +234,15 @@ function SummaryCard({ label, text, accent }: { label: string; text: string; acc
   );
 }
 
-function ResearchPathItem({ index, action }: { index: number; action: AgentAction }) {
+function ResearchPathItem({ action }: { action: AgentAction }) {
   return (
-    <div className="rounded-lg border border-[#d90000]/25 bg-white p-4">
+    <li className="rounded-lg border border-[#d90000]/25 bg-white p-4 pl-4 marker:align-middle">
       <h4 className="text-sm font-black leading-7 text-[#18110f]">
-        {index}. {action.protocol} {action.strategy}
+        {action.protocol} {action.strategy}
       </h4>
       <p className="mt-1.5 whitespace-pre-wrap text-sm leading-7 text-[#5c4b43]">{action.step}</p>
       <p className="mt-2 whitespace-pre-wrap text-xs leading-6 text-[#6f5a50]">{action.research_prompt}</p>
-    </div>
+    </li>
   );
 }
 
