@@ -259,7 +259,7 @@ function buildOmikujiSections(
     : 'The expected visitor is slow. A better signal comes after the wallet becomes active again.';
 
   const lostItem = security.approval_hygiene_score >= 60
-    ? 'Look first at old approvals, forgotten allowances, and stale positions. The missing clue is probably in wallet hygiene.'
+    ? 'Look first at old approvals, forgotten allowances, and stale signing habits. The missing clue is probably in wallet hygiene.'
     : 'The missing thing is close. Check watchlists, small balances, and old notes before searching somewhere new.';
 
   const travel = observed.chain_count >= 3

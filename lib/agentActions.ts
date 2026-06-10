@@ -83,7 +83,7 @@ const PLAYBOOKS: Record<AgentPosture, StrategyTemplate[]> = {
       title: 'Learn the mETH staking story on Mantle',
       whyTemplate: 'mETH is core Mantle lore — useful context for any wallet reading',
       step: 'Review official mETH docs, restaking overview, and risk disclosures',
-      research_prompt: 'Focus on how LST yield is described, not on sizing any position'
+      research_prompt: 'Focus on how LST yield is described in official docs — no sizing or execution'
     }
   ],
   'Stable Flow Observer': [
@@ -109,7 +109,7 @@ const PLAYBOOKS: Record<AgentPosture, StrategyTemplate[]> = {
       title: 'Learn how mETH fits beside stable-flow reading',
       whyTemplate: 'A short mETH doc pass rounds out Mantle stable + ETH context',
       step: 'Read mETH overview pages and how Mantle describes ETH restaking',
-      research_prompt: 'Treat mETH as study material, not a buy/sell cue'
+      research_prompt: 'Treat mETH as study material, not a trading cue'
     }
   ],
   'Ecosystem Explorer': [
@@ -135,7 +135,7 @@ const PLAYBOOKS: Record<AgentPosture, StrategyTemplate[]> = {
       title: 'Review INIT Capital docs for Mantle leverage vocabulary',
       whyTemplate: 'risk={risk} is manageable for doc review — learn the words before any future study',
       step: 'Review INIT Capital risk pages, LTV glossary, and liquidation explainers',
-      research_prompt: 'Learn terms only; do not plan positions from this omikuji'
+      research_prompt: 'Learn terms only; do not plan trades from this omikuji'
     }
   ],
   'Deep Wallet Scholar': [
@@ -153,7 +153,7 @@ const PLAYBOOKS: Record<AgentPosture, StrategyTemplate[]> = {
       title: 'Compare Agni concentrated LP docs with standard pool guides',
       whyTemplate: 'Advanced readers can compare how concentrated liquidity is explained on Mantle',
       step: 'Compare Agni concentrated LP docs against their standard pool guides',
-      research_prompt: 'Focus on range, IL, and fee language — not deployment'
+      research_prompt: 'Focus on range, IL, and fee language in docs — research first, no deployment'
     },
     {
       protocol: PROTOCOLS.lendle,

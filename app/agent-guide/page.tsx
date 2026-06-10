@@ -19,8 +19,8 @@ const RESPONSE_CODE = `{
     "rank_en": "Middle Blessing",
     "number": "OMI-4821",
     "sections": [
-      { "label": "Wish", "text": "..." },
-      { "label": "Business", "text": "..." }
+      { "label": "Wish / 願望", "text": "..." },
+      { "label": "Business / 商売", "text": "..." }
     ]
   },
   "agent_plan": {
@@ -39,6 +39,17 @@ const RESPONSE_CODE = `{
   }
 }`;
 
+const SAFETY_ITEMS = [
+  'DeFi suggestions are learning prompts, not execution instructions.',
+  'This app does not recommend swaps, LP positions, allocations, buying, selling, or holding assets.',
+  'This app summarizes public onchain signals only.',
+  'It does not identify the real-world owner.',
+  'It does not accuse wallets.',
+  'It does not predict token prices.',
+  'It does not provide financial advice.',
+  'Risk omens use soft language — e.g. Bot-like Rhythm, Hack Exposure, Suspicious Airdrop Rash.'
+] as const;
+
 export default function AgentGuidePage() {
   return (
     <main className="min-h-screen pb-20">
@@ -48,7 +59,7 @@ export default function AgentGuidePage() {
         <h1 className="mt-3 text-4xl font-black text-white sm:text-6xl">Mantle Ark Omikuji Capability</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
           Mantle Ark Omikuji is an AI omikuji agent that analyzes a public wallet with SurfAI, reads risk omens,
-          draws a Japanese fortune, and returns Mantle DeFi <strong>lucky research paths</strong> — learning prompts
+          draws a Japanese fortune, and returns <strong>Mantle DeFi Lucky Research Paths</strong> — learning prompts
           only.
         </p>
 
@@ -56,8 +67,8 @@ export default function AgentGuidePage() {
           <h2 className="text-xl font-black text-amber-100">Omikuji flow</h2>
           <p className="mt-2 text-slate-300">SurfAI Analyze → Risk Omens → Omikuji Draw → Mantle DeFi Research</p>
           <p className="mt-2 text-sm text-slate-400">
-            DeFi suggestions are learning prompts, not execution instructions. No swaps, LP, allocations, buying, or
-            selling.
+            DeFi suggestions are learning prompts, not execution instructions. This app does not recommend swaps, LP
+            positions, allocations, buying, selling, or holding assets.
           </p>
         </div>
 
@@ -66,11 +77,9 @@ export default function AgentGuidePage() {
         <div className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-5">
           <h2 className="text-2xl font-black text-white">Safety</h2>
           <ul className="mt-3 space-y-2 text-slate-300">
-            <li>• Public wallet signals only.</li>
-            <li>• No real-world owner identification.</li>
-            <li>• Risk omens use soft language — not accusations.</li>
-            <li>• DeFi paths are Explore / Learn / Observe / Review / Compare only.</li>
-            <li>• No financial advice or price prediction.</li>
+            {SAFETY_ITEMS.map((item) => (
+              <li key={item}>• {item}</li>
+            ))}
           </ul>
         </div>
       </section>

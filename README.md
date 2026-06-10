@@ -44,7 +44,8 @@ Users only paste a wallet address — no wallet connection, login, or network sw
 **Safety (important for judges):**
 
 * DeFi suggestions are learning prompts, not execution instructions.
-* This app does not recommend swaps, LP positions, allocations, buying, or selling.
+* This app does not recommend swaps, LP positions, allocations, buying, selling, or holding assets.
+* This app summarizes public onchain signals only. It does not identify the real-world owner, accuse wallets, predict token prices, or provide financial advice.
 
 **Mantle ecosystem fit:** Merchant Moe, Agni Finance, Lendle, mETH, and INIT Capital appear as **doc-study paths only**.
 
@@ -386,7 +387,7 @@ The landing page is English-only and self-explanatory:
 * **3-step explainer** — paste → AI reads onchain palm lines → omikuji card
 * **FAQ** — no connection, read-only data, not investment advice, deterministic results
 * **Demo link** — try a sample address before using your own
-Old `/compatibility` URLs redirect permanently to `/`.
+**Compatibility omikuji:** The two-wallet `/compatibility` feature was removed to keep the hackathon demo focused on single-address paste-and-draw. `/compatibility` redirects to `/`. There is no `Pair Omikuji` link on the home page.
 
 ---
 
@@ -754,7 +755,7 @@ Mantle Ark Omikuji only summarizes public onchain signals.
 
 **DeFi suggestions are learning prompts, not execution instructions.**
 
-**This app does not recommend swaps, LP positions, allocations, buying, or selling.**
+**This app does not recommend swaps, LP positions, allocations, buying, selling, or holding assets.**
 
 It does not:
 
@@ -769,9 +770,11 @@ It does not:
 Safe interpretation examples:
 
 ```txt
-Bot-like Activity: Medium
+Security Omen: Critical
+Risk Omen: Suspicious Airdrop Rash
+Bot-like Rhythm: Medium
 Suspicious Token Exposure: High
-Hack Exposure Risk: Medium
+Hack Exposure: Medium
 Targeted-like Exposure: Possible
 ```
 

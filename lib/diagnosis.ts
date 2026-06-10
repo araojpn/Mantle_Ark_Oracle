@@ -40,7 +40,7 @@ function doctorNote(archetype: Archetype, security: SecurityCheckup, identity: I
     'Airdrop Fox': 'This wallet behaves like an active onchain explorer that frequently touches new assets and protocols.',
     'DeFi Owl': 'This wallet shows protocol literacy and DeFi-native behavior, with signs of active onchain operation.',
     'Meme Ape': 'This wallet carries a risk-on profile and appears willing to interact with volatile assets.',
-    'Stable Turtle': 'This wallet looks defensive and controlled, with a preference for lower-chaos positioning.',
+    'Stable Turtle': 'This wallet looks defensive and controlled, with a preference for lower-chaos capital habits.',
     'Diamond Dragon': 'This wallet has strong capital gravity, suggesting patience, conviction, or accumulated assets.',
     'NFT Cat': 'This wallet shows collector-like behavior and cultural participation through NFT exposure.',
     'Ghost Wallet': 'This wallet is quiet or dormant, with limited recent onchain symptoms.'
