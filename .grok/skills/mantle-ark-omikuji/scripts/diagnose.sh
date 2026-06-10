@@ -71,7 +71,7 @@ echo "$DIAGNOSIS" | jq -r '.security.symptoms[:3][]' | sed 's/^/  - /'
 echo "- Prescription:"
 echo "$DIAGNOSIS" | jq -r '.security.prescription[:2][]' | sed 's/^/  - /'
 echo ""
-echo "## Mantle DeFi アクション提案 / Mantle DeFi Action Plan"
+echo "## Mantle DeFi Lucky Research Path / 縁起研究ルート"
 if [[ -n "$MANTLE_NOTE" ]]; then
   echo "_${MANTLE_NOTE}_"
   echo ""
@@ -81,7 +81,7 @@ echo ""
 echo "$DIAGNOSIS" | jq -r '
   .agent_plan.actions
   | to_entries[]
-  | "\(.key + 1). [\(.value.protocol)] \(.value.strategy) — \(.value.title)\n   - Why: \(.value.why)\n   - Allocation: \(.value.allocation_hint)\n   - Step: \(.value.step)\n   - Risk: \(.value.risk_note)\n"
+  | "\(.key + 1). [\(.value.protocol)] \(.value.strategy) — \(.value.title)\n   - Why: \(.value.why)\n   - Learn: \(.value.step)\n   - Research: \(.value.research_prompt)\n"
 '
 echo "## エージェント証跡 / Agent Evidence"
 echo "$DIAGNOSIS" | jq -r '.evidence[:5][]' | sed 's/^/- /'

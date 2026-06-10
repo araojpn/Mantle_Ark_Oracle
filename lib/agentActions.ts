@@ -8,45 +8,41 @@ const PROTOCOLS = {
   init: 'INIT Capital'
 } as const;
 
+const LEARN_FOOTER = 'Do not execute swaps, LP, allocations, or trades from this omikuji.';
+
 export type AgentPosture =
-  | 'DeFi Native Yield'
-  | 'Stable Yield Allocator'
-  | 'Growth Explorer'
-  | 'Whale Compounder'
-  | 'Risk-Aware Rebalancer';
+  | 'Curious DeFi Reader'
+  | 'Stable Flow Observer'
+  | 'Ecosystem Explorer'
+  | 'Deep Wallet Scholar'
+  | 'Careful Risk Observer';
 
 type StrategyTemplate = Omit<AgentAction, 'why'> & { whyTemplate: string };
 
-/** Map wallet signals to an agent posture label shown in UI. */
 function detectPosture(
   observed: WalletObserved,
   inferred: WalletInferred,
   security: SecurityCheckup
 ): AgentPosture {
-  // Elevated risk overrides whale signals — agent still proposes DeFi, but via recovery playbook.
   if (security.level === 'Critical' || security.level === 'High') {
-    return 'Risk-Aware Rebalancer';
+    return 'Careful Risk Observer';
   }
   if (inferred.archetype === 'Diamond Dragon' || observed.net_worth_usd >= 50_000) {
-    return 'Whale Compounder';
+    return 'Deep Wallet Scholar';
   }
   if (inferred.archetype === 'DeFi Owl' || observed.defi_protocol_count >= 4) {
-    return 'DeFi Native Yield';
+    return 'Curious DeFi Reader';
   }
   if (observed.stablecoin_ratio >= 0.55 || inferred.archetype === 'Stable Turtle') {
-    return 'Stable Yield Allocator';
+    return 'Stable Flow Observer';
   }
-  if (inferred.archetype === 'Meme Ape' || inferred.archetype === 'Airdrop Fox') {
-    return 'Growth Explorer';
-  }
-  return 'Growth Explorer';
+  return 'Ecosystem Explorer';
 }
 
-/** Fill strategy templates with wallet-specific context. */
 function personalize(template: StrategyTemplate, observed: WalletObserved, security: SecurityCheckup): AgentAction {
-  const hygienePrefix =
+  const learnPrefix =
     security.level === 'High' || security.level === 'Critical'
-      ? 'After revoking stale approvals, '
+      ? 'Review wallet hygiene guides and approval safety notes first. '
       : '';
 
   return {
@@ -56,179 +52,158 @@ function personalize(template: StrategyTemplate, observed: WalletObserved, secur
     why: template.whyTemplate
       .replace('{defi_count}', String(observed.defi_protocol_count))
       .replace('{stable_ratio}', String(observed.stablecoin_ratio))
-      .replace('{net_worth}', String(observed.net_worth_usd))
       .replace('{risk}', security.level),
-    step: `${hygienePrefix}${template.step}`,
-    allocation_hint: template.allocation_hint,
-    risk_note: template.risk_note
+    step: `${learnPrefix}${template.step} ${LEARN_FOOTER}`,
+    research_prompt: template.research_prompt
   };
 }
 
-/** Posture-specific Mantle DeFi playbooks — concrete pools and yield paths. */
+/** Learning-path templates — observation and docs only, never execution instructions. */
 const PLAYBOOKS: Record<AgentPosture, StrategyTemplate[]> = {
-  'DeFi Native Yield': [
+  'Curious DeFi Reader': [
     {
       protocol: PROTOCOLS.agni,
-      strategy: 'Volatile LP',
-      title: 'Deploy into Agni MNT/ETH pool for swap-fee yield',
-      whyTemplate: 'defi_protocol_count={defi_count} signals protocol literacy; MNT/ETH LP fits active DeFi wallets on Mantle',
-      step: 'Bridge to Mantle, add balanced MNT+ETH liquidity on Agni Finance MNT/ETH pool, monitor IL vs fee APR',
-      allocation_hint: '10–15% of Mantle allocation',
-      risk_note: 'Medium'
+      strategy: 'Explore',
+      title: 'Explore how Agni Finance explains Mantle liquidity pools',
+      whyTemplate: 'defi_protocol_count={defi_count} suggests you may enjoy reading how Mantle DEX pools are documented',
+      step: 'Read Agni Finance docs on pool types, fees, and risk labels',
+      research_prompt: 'Compare pool docs, fee flow diagrams, and official FAQ pages'
     },
     {
       protocol: PROTOCOLS.merchantMoe,
-      strategy: 'DEX Routing',
-      title: 'Route recurring swaps through Merchant Moe MNT/USDC',
-      whyTemplate: 'Merchant Moe is Mantle-native DEX; routing size-limited swaps builds ecosystem footprint without overexposure',
-      step: 'Set a weekly USDC→MNT DCA via Merchant Moe, pair with limit-style small clips instead of one large market buy',
-      allocation_hint: '3–5% per clip, max 15%/month',
-      risk_note: 'Medium'
+      strategy: 'Observe',
+      title: 'Observe Merchant Moe as a Mantle-native DEX map',
+      whyTemplate: 'Merchant Moe is a common Mantle entry point to study before any real action elsewhere',
+      step: 'Browse Merchant Moe docs and token route pages without connecting a wallet',
+      research_prompt: 'Note supported pairs, bridge notes, and ecosystem links'
     },
     {
       protocol: PROTOCOLS.meth,
-      strategy: 'LST Yield',
-      title: 'Stack mETH LST yield under Mantle restaking narrative',
-      whyTemplate: 'net_worth_usd={net_worth} supports a core mETH position for Mantle-aligned ETH yield',
-      step: 'Convert a core ETH slice to mETH, hold for LST yield + Mantle ecosystem alignment; avoid looping on first entry',
-      allocation_hint: '20–30% of ETH holdings',
-      risk_note: 'Medium'
+      strategy: 'Learn',
+      title: 'Learn the mETH staking story on Mantle',
+      whyTemplate: 'mETH is core Mantle lore — useful context for any wallet reading',
+      step: 'Review official mETH docs, restaking overview, and risk disclosures',
+      research_prompt: 'Focus on how LST yield is described, not on sizing any position'
     }
   ],
-  'Stable Yield Allocator': [
+  'Stable Flow Observer': [
     {
       protocol: PROTOCOLS.agni,
-      strategy: 'Stable LP',
-      title: 'Farm USDC/USDT stable pool on Agni Finance',
-      whyTemplate: 'stablecoin_ratio={stable_ratio} favors low-volatility LP; Agni stable pools are the primary Mantle stable yield lane',
-      step: 'Bridge USDC to Mantle, deposit USDC/USDT into Agni stable pool, compound rewards weekly',
-      allocation_hint: '15–25% of stable holdings',
-      risk_note: 'Low'
+      strategy: 'Compare',
+      title: 'Compare Agni stable-pool docs with other Mantle guides',
+      whyTemplate: 'stablecoin_ratio={stable_ratio} fits a calm reading path focused on stable-flow mechanics',
+      step: 'Read Agni USDC/USDT pool documentation and compare wording with Mantle ecosystem primers',
+      research_prompt: 'Look for IL explanations, reward token notes, and audit links'
     },
     {
       protocol: PROTOCOLS.lendle,
-      strategy: 'Lending Supply',
-      title: 'Supply USDC on Lendle for base lending yield',
-      whyTemplate: 'Stable-heavy wallets benefit from lending supply before volatile LP; Lendle is a core Mantle money market',
-      step: 'Supply USDC on Lendle, keep borrow disabled, use supply APY as baseline Mantle yield floor',
-      allocation_hint: '10–20% of stables',
-      risk_note: 'Low'
+      strategy: 'Review',
+      title: 'Review Lendle money-market docs on Mantle',
+      whyTemplate: 'Stable-heavy wallets often start learning from lending market structure',
+      step: 'Review Lendle supply-market docs, oracle notes, and safety sections',
+      research_prompt: 'Learn supply vs borrow mechanics from docs only'
     },
     {
       protocol: PROTOCOLS.meth,
-      strategy: 'LST Sleeve',
-      title: 'Add mETH as ETH yield sleeve alongside stables',
-      whyTemplate: 'Balanced allocator can pair stable yield with mETH LST for Mantle-native ETH exposure',
-      step: 'Allocate a minority ETH slice to mETH while keeping majority in stable yield lanes',
-      allocation_hint: '10–15% of ETH sleeve',
-      risk_note: 'Medium'
+      strategy: 'Learn',
+      title: 'Learn how mETH fits beside stable-flow reading',
+      whyTemplate: 'A short mETH doc pass rounds out Mantle stable + ETH context',
+      step: 'Read mETH overview pages and how Mantle describes ETH restaking',
+      research_prompt: 'Treat mETH as study material, not a buy/sell cue'
     }
   ],
-  'Growth Explorer': [
+  'Ecosystem Explorer': [
     {
       protocol: PROTOCOLS.merchantMoe,
-      strategy: 'Ecosystem Entry',
-      title: 'Open Mantle position via Merchant Moe MNT/USDC LP',
-      whyTemplate: 'defi_protocol_count={defi_count} is low; Merchant Moe LP is the fastest Mantle-native growth entry',
-      step: 'Bridge USDC, swap 40% to MNT on Merchant Moe, add remaining USDC+MNT as MNT/USDC LP',
-      allocation_hint: '8–12% of portfolio',
-      risk_note: 'Medium'
+      strategy: 'Explore',
+      title: 'Explore Merchant Moe ecosystem pages like a travel map',
+      whyTemplate: 'defi_protocol_count={defi_count} is still growing — map reading helps before deeper study',
+      step: 'Explore Merchant Moe docs, blog posts, and pair listings as a Mantle tour',
+      research_prompt: 'Collect three facts: native pairs, bridge hints, community links'
     },
     {
       protocol: PROTOCOLS.agni,
-      strategy: 'Farm Boost',
-      title: 'Stake Agni LP tokens for boosted farm rewards',
-      whyTemplate: 'Explorer wallets can accept medium risk; Agni farms amplify LP positions on Mantle',
-      step: 'After creating Agni MNT/USDC LP, stake LP tokens in the matching farm and track reward token exposure',
-      allocation_hint: '5–10% incremental on top of LP',
-      risk_note: 'Medium'
+      strategy: 'Observe',
+      title: 'Observe Agni farm docs without touching rewards UI',
+      whyTemplate: 'Agni farm pages are good reading for how Mantle yield is explained publicly',
+      step: 'Observe Agni farm documentation and reward-token descriptions from the docs sidebar',
+      research_prompt: 'Compare how farms describe reward tokens and lock periods'
     },
     {
       protocol: PROTOCOLS.init,
-      strategy: 'Leveraged Loop (capped)',
-      title: 'Test INIT Capital ETH supply with conservative LTV',
-      whyTemplate: 'Growth posture with risk={risk} can trial Mantle leverage infra at small size after LP base is set',
-      step: 'Supply ETH on INIT Capital at low LTV (<40%), do not loop on first entry; use only as yield experiment',
-      allocation_hint: '3–5% of ETH, no looping',
-      risk_note: 'High'
+      strategy: 'Review',
+      title: 'Review INIT Capital docs for Mantle leverage vocabulary',
+      whyTemplate: 'risk={risk} is manageable for doc review — learn the words before any future study',
+      step: 'Review INIT Capital risk pages, LTV glossary, and liquidation explainers',
+      research_prompt: 'Learn terms only; do not plan positions from this omikuji'
     }
   ],
-  'Whale Compounder': [
+  'Deep Wallet Scholar': [
     {
       protocol: PROTOCOLS.meth,
-      strategy: 'Core LST',
-      title: 'Anchor portfolio with mETH as Mantle LST core',
-      whyTemplate: 'net_worth_usd={net_worth} supports a core mETH sleeve for long-horizon Mantle alignment',
-      step: 'Move core ETH exposure to mETH, treat as hold+compound base layer before satellite DeFi positions',
-      allocation_hint: '30–40% of ETH holdings',
-      risk_note: 'Medium'
+      strategy: 'Learn',
+      title: 'Learn mETH as Mantle LST chapter one',
+      whyTemplate: 'Large-wallet readings often start with how Mantle explains long-horizon ETH products',
+      step: 'Study mETH docs, FAQs, and how Mantle frames restaking risk',
+      research_prompt: 'Summarize in your own notes — no sizing, no execution'
     },
     {
       protocol: PROTOCOLS.agni,
-      strategy: 'Concentrated LP',
-      title: 'Run Agni MNT/ETH concentrated LP for fee capture',
-      whyTemplate: 'Whale-like capital can absorb IL risk; concentrated LP on Mantle DEX captures swap volume',
-      step: 'Deploy balanced MNT/ETH into Agni concentrated range; rebalance when price exits range',
-      allocation_hint: '10–15% of Mantle sleeve',
-      risk_note: 'High'
+      strategy: 'Compare',
+      title: 'Compare Agni concentrated LP docs with standard pool guides',
+      whyTemplate: 'Advanced readers can compare how concentrated liquidity is explained on Mantle',
+      step: 'Compare Agni concentrated LP docs against their standard pool guides',
+      research_prompt: 'Focus on range, IL, and fee language — not deployment'
     },
     {
       protocol: PROTOCOLS.lendle,
-      strategy: 'Stable Carry',
-      title: 'Park stable reserves on Lendle while DeFi sleeves run',
-      whyTemplate: 'Large wallets need a stable yield floor; Lendle supply offsets risk from volatile LP sleeves',
-      step: 'Supply excess USDC/USDT on Lendle; keep 3-month liquidity reserve outside DeFi',
-      allocation_hint: '20% of stable reserves',
-      risk_note: 'Low'
+      strategy: 'Review',
+      title: 'Review Lendle reserve and oracle documentation',
+      whyTemplate: 'Scholar path balances volatile reading with money-market fundamentals',
+      step: 'Review Lendle reserve factors, oracle notes, and market pause policies',
+      research_prompt: 'Read safety sections and incident response pages if published'
     }
   ],
-  'Risk-Aware Rebalancer': [
+  'Careful Risk Observer': [
     {
       protocol: PROTOCOLS.lendle,
-      strategy: 'Safe Supply',
-      title: 'Rebuild Mantle exposure via Lendle USDC supply only',
-      whyTemplate: 'risk={risk} with spam exposure — start with supply-only lending before any LP or leverage',
-      step: 'Revoke risky approvals first, then supply USDC on Lendle with borrowing disabled',
-      allocation_hint: '5–8% of stables',
-      risk_note: 'Low'
+      strategy: 'Review',
+      title: 'Review Lendle safety docs after reading risk omens',
+      whyTemplate: 'risk={risk} with spam exposure — start with supply-market safety text only',
+      step: 'Review Lendle docs, risk omens on this card, and approval hygiene guides together',
+      research_prompt: 'Learn how supply markets describe pauses, oracles, and user safety'
     },
     {
       protocol: PROTOCOLS.merchantMoe,
-      strategy: 'Measured Entry',
-      title: 'Single-sided USDC→MNT swap then hold (no LP yet)',
-      whyTemplate: 'After hygiene reset, a measured MNT position signals Mantle participation without IL risk',
-      step: 'Swap a single USDC tranche to MNT on Merchant Moe; hold MNT 2 weeks before considering LP',
-      allocation_hint: '3–5% one-time',
-      risk_note: 'Medium'
+      strategy: 'Observe',
+      title: 'Observe Merchant Moe docs without trading prompts',
+      whyTemplate: 'After risk omens, observation beats action — map the DEX in read-only mode',
+      step: 'Observe Merchant Moe documentation and pair pages; ignore any urge to connect a wallet today',
+      research_prompt: 'Note ecosystem layout only — no routes, no sizes'
     },
     {
       protocol: PROTOCOLS.agni,
-      strategy: 'Stable LP (delayed)',
-      title: 'Enter Agni USDC/USDT only after 14-day clean signing period',
-      whyTemplate: 'Stable LP is the first yield step after risk symptoms cool down; avoids volatile IL while rebuilding',
-      step: 'Wait 14 days with no suspicious token interactions, then add USDC/USDT LP on Agni Finance',
-      allocation_hint: '5–10% of stables after cooldown',
-      risk_note: 'Medium'
+      strategy: 'Compare',
+      title: 'Compare Agni stable-pool docs with Mantle security primers',
+      whyTemplate: 'Stable docs are gentler reading while risk symptoms are elevated',
+      step: 'Compare Agni USDC/USDT docs with Mantle wallet-safety primers from official sources',
+      research_prompt: 'Review Lendle, Merchant Moe, and Agni docs together — study only'
     }
   ]
 };
 
-/**
- * Build exactly 3 proactive Mantle DeFi actions tuned to wallet signals.
- */
 export function buildAgentPlan(
   observed: WalletObserved,
   inferred: WalletInferred,
   security: SecurityCheckup
 ): AgentPlan {
   const agent_posture = detectPosture(observed, inferred, security);
-  const templates = PLAYBOOKS[agent_posture];
-  const actions = templates.map((t) => personalize(t, observed, security));
+  const actions = PLAYBOOKS[agent_posture].map((t) => personalize(t, observed, security));
 
   const mantleOnChain = observed.chains?.includes('mantle') ?? false;
   const mantle_note = mantleOnChain
-    ? `Agent posture: ${agent_posture}. Mantle onchain activity detected — strategies target live Mantle positions.`
-    : `Agent posture: ${agent_posture}. Mantle positions not visible in Surf yet — strategies assume Mantle bridge + deploy path.`;
+    ? `Lucky research path: ${agent_posture}. Mantle activity was observed — these are learning prompts, not trade instructions.`
+    : `Lucky research path: ${agent_posture}. Mantle activity may be off-Surf — use docs and observation only.`;
 
   return { actions, agent_posture, mantle_note };
 }

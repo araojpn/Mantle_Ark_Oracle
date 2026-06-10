@@ -90,23 +90,15 @@ Response fields used:
 | Risk | `.security.level`, `.security.diagnosis_name`, `.security.symptoms`, `.security.prescription` |
 | Signals | `.observed.*`, `.inferred.archetype`, `.evidence` |
 | Share | `.share_url` |
-| Agent plan | `.agent_plan.agent_posture`, `.agent_plan.actions[]` (strategy, allocation_hint) |
+| Research path | `.agent_plan.agent_posture`, `.agent_plan.actions[]` (strategy, research_prompt) |
 
-### Step 4 — Build Mantle DeFi actions
+### Step 4 — Present Mantle DeFi lucky research paths
 
-Apply rules from `references/output-format.md`. Always output **exactly 3** actions.
+Use `agent_plan` from the API. Always output **exactly 3** learning paths.
 
-Quick reference:
+Strategies must be: **Explore, Learn, Observe, Review, Compare** — never swap, LP, allocation, or % sizing.
 
-| Signal | Action |
-|--------|--------|
-| `security.level` ≥ High | Wallet hygiene first (revoke approvals, ignore spam tokens) |
-| `defi_protocol_count` < 2 | Merchant Moe: small USDC→MNT swap |
-| `stablecoin_ratio` ≥ 0.5 | Agni Finance: USDC/USDT LP |
-| `net_worth_usd` ≥ 10000 + low/medium risk | mETH staking |
-| Mantle data unavailable | Mantle Bridge: small test transfer |
-
-Each action must name a protocol in brackets: `[Merchant Moe]`, `[Agni Finance]`, `[mETH]`, `[Mantle Bridge]`, or `[Wallet Hygiene]`.
+Each path names a protocol: `[Merchant Moe]`, `[Agni Finance]`, `[Lendle]`, `[mETH]`, or `[INIT Capital]`.
 
 ### Step 5 — Render output
 
@@ -141,29 +133,31 @@ The script prints the strict format to stdout and raw JSON (with Surf context) t
 - Wallet Spirit: A capital-aware active Airdrop Fox with a defensive and liquidity-aware posture.
 
 ## リスク評価 / Risk Assessment
-- Level: Critical
-- Diagnosis: Critical Airdrop Infection
+- Security Omen: Critical
+- Risk Omen: Suspicious Airdrop Rash
 - Symptoms:
   - Spam-like token or NFT names were detected.
 - Prescription:
   - Do not interact with unknown tokens or NFTs.
   - Review token approvals before signing new transactions.
 
-## Mantle DeFi アクション提案 / Mantle DeFi Action Plan
-1. [Wallet Hygiene] Revoke unused token approvals
-   - Why: Critical risk level with spam-token exposure
-   - Step: Audit approvals; ignore unknown inbound tokens
-   - Risk note: Low
+## Mantle DeFi Lucky Research Path / 縁起研究ルート
+- Posture: Careful Risk Observer
 
-2. [Merchant Moe] Small USDC→MNT exploratory swap
-   - Why: Limited DeFi protocol exposure (count=4 but Mantle entry recommended)
-   - Step: Bridge test USDC to Mantle, swap on Merchant Moe
-   - Risk note: Medium
+1. [Lendle] Review — Review Lendle safety docs after reading risk omens
+   - Why: risk=Critical — start with supply-market safety text only
+   - Learn: Review Lendle docs and approval hygiene guides. Do not execute swaps from this omikuji.
+   - Research: Learn how supply markets describe pauses and user safety
 
-3. [Agni Finance] USDC/USDT stable LP
-   - Why: stablecoin_ratio=0.67 fits defensive LP profile
-   - Step: Add small liquidity to USDC/USDT pool on Agni Finance
-   - Risk note: Medium
+2. [Merchant Moe] Observe — Observe Merchant Moe docs without trading prompts
+   - Why: After risk omens, observation beats action
+   - Learn: Browse Merchant Moe documentation in read-only mode. Do not execute swaps from this omikuji.
+   - Research: Note ecosystem layout only — no routes, no sizes
+
+3. [Agni Finance] Compare — Compare Agni stable-pool docs with Mantle security primers
+   - Why: Stable docs are gentler reading while risk symptoms are elevated
+   - Learn: Compare Agni USDC/USDT docs with wallet-safety primers. Do not execute swaps from this omikuji.
+   - Research: Review Lendle, Merchant Moe, and Agni docs together — study only
 
 ## エージェント証跡 / Agent Evidence
 - High transaction count suggests active onchain behavior.
@@ -173,7 +167,7 @@ The script prints the strict format to stdout and raw JSON (with Surf context) t
 - Card: https://mantle-ark-oracle.vercel.app/omikuji?addr=0x...
 - Data source: surfai
 
-> この診断は公開オンチェーンデータのみを要約します。投資助言・価格予測・本人特定ではありません。
+> この診断は公開オンチェーンデータのみを要約します。DeFiは学習プロンプトであり、取引指示ではありません。
 ```
 
 ## Safety (never skip)

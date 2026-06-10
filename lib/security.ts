@@ -23,12 +23,12 @@ export function riskLevel(score: number): RiskLevel {
 }
 
 function levelDiagnosis(score: number, dustScore: number, approvalScore: number): string {
-  if (approvalScore >= 70) return 'Approval Fever';
-  if (score >= 81) return 'Critical Airdrop Infection';
+  if (approvalScore >= 70) return 'Approval Hygiene Omen';
+  if (score >= 81) return 'Suspicious Airdrop Rash';
   if (score >= 61) return 'Suspicious Airdrop Rash';
-  if (dustScore >= 55) return 'Dust Attack Allergy';
-  if (score >= 31) return 'Mild Spam Token Exposure';
-  return 'Clean Wallet Constitution';
+  if (dustScore >= 55) return 'Dust Attack Omen';
+  if (score >= 31) return 'Suspicious Token Omen';
+  return 'Calm Wallet Omen';
 }
 
 export function buildSecurityCheckup(o: WalletObserved): SecurityCheckup {

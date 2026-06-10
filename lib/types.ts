@@ -138,16 +138,13 @@ export type Omikuji = {
   deep_reading: string[];
 };
 
-export type AgentActionRisk = 'Low' | 'Medium' | 'High';
-
 export type AgentAction = {
   protocol: string;
   strategy: string;
   title: string;
   why: string;
   step: string;
-  allocation_hint: string;
-  risk_note: AgentActionRisk;
+  research_prompt: string;
 };
 
 export type AgentPlan = {

@@ -268,7 +268,7 @@ function buildOmikujiSections(
 
   const business = palm.wealth_line >= 70
     ? 'Steady fortune grows through patience, not display. Keep capital paths simple and avoid unnecessary contract touches.'
-    : 'Do not expect easy profit today. Improve the setup first, then let the opportunity return on better terms.';
+    : 'Do not expect quick gains today. Improve the setup first, then let the opportunity return on better terms.';
 
   const study = identity.defi_native_score >= 65
     ? 'Study one protocol deeply instead of scanning many. Clear comparison will sharpen the wallet reading.'
@@ -295,17 +295,17 @@ function buildOmikujiSections(
     : `Protection luck is stable enough for ${nextMonthRank} potential. Keep gratitude, patience, and careful signing.`;
 
   return [
-    { label: 'Wish', text: wish },
-    { label: 'Visitor', text: visitor },
-    { label: 'Lost Item', text: lostItem },
-    { label: 'Travel', text: travel },
-    { label: 'Business', text: business },
-    { label: 'Study', text: study },
-    { label: 'Conflict', text: conflict },
-    { label: 'Love', text: love },
-    { label: 'Partnership', text: partnership },
-    { label: 'Move', text: move },
-    { label: 'Protection', text: protection }
+    { label: 'Wish / 願望', text: wish },
+    { label: 'Visitor / 待人', text: visitor },
+    { label: 'Lost Item / 失物', text: lostItem },
+    { label: 'Travel / 旅行', text: travel },
+    { label: 'Business / 商売', text: business },
+    { label: 'Study / 学問', text: study },
+    { label: 'Conflict / 争事', text: conflict },
+    { label: 'Love / 恋愛', text: love },
+    { label: 'Partnership / 縁談', text: partnership },
+    { label: 'Move / 転居', text: move },
+    { label: 'Protection / 厄除', text: protection }
   ];
 }
 

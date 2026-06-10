@@ -18,59 +18,22 @@ const RESPONSE_CODE = `{
     "rank": "Middle Blessing",
     "rank_en": "Middle Blessing",
     "number": "OMI-4821",
-    "fortune_title": "Middle Blessing of the Adventure Line",
-    "wallet_spirit": "A growing active Explorer with a balanced and exploratory posture.",
-    "this_month": "...",
-    "next_month": "...",
-    "blessing": "...",
-    "caution": "...",
-    "lucky_action": "...",
     "sections": [
-      { "label": "Wish", "text": "..." },
-      { "label": "Business", "text": "..." },
-      { "label": "Health", "text": "..." }
-    ],
-    "ritual_steps": ["..."],
-    "deep_reading": ["..."]
+      { "label": "Wish / 願望", "text": "..." },
+      { "label": "Business / 商売", "text": "..." }
+    ]
   },
-  "numerology": {
-    "wallet_number": 5,
-    "type": "Explorer",
-    "source": "wallet_address_hex"
-  },
-  "five_elements": { "wood": "Strong", "fire": "Medium" },
-  "palm": { "wealth_line": 42, "adventure_line": 81 },
-  "omens": { "suspicious_token_exposure": "High" },
   "agent_plan": {
-    "agent_posture": "Risk-Aware Rebalancer",
-    "mantle_note": "Agent posture: Risk-Aware Rebalancer. Mantle positions not visible in Surf yet.",
+    "agent_posture": "Careful Risk Observer",
+    "mantle_note": "Lucky research path — learning prompts only, not trade instructions.",
     "actions": [
       {
         "protocol": "Lendle",
-        "strategy": "Safe Supply",
-        "title": "Rebuild Mantle exposure via Lendle USDC supply only",
-        "why": "risk=Critical — supply-only lending before LP",
-        "step": "After revoking stale approvals, supply USDC on Lendle",
-        "allocation_hint": "5–8% of stables",
-        "risk_note": "Low"
-      },
-      {
-        "protocol": "Merchant Moe",
-        "strategy": "Measured Entry",
-        "title": "Single-sided USDC→MNT swap then hold",
-        "why": "Measured MNT position without IL risk",
-        "step": "Swap one USDC tranche to MNT on Merchant Moe",
-        "allocation_hint": "3–5% one-time",
-        "risk_note": "Medium"
-      },
-      {
-        "protocol": "Agni Finance",
-        "strategy": "Stable LP (delayed)",
-        "title": "Enter Agni USDC/USDT after 14-day clean period",
-        "why": "Stable LP after risk symptoms cool down",
-        "step": "Wait 14 days, then add USDC/USDT LP on Agni",
-        "allocation_hint": "5–10% of stables",
-        "risk_note": "Medium"
+        "strategy": "Review",
+        "title": "Review Lendle safety docs after reading risk omens",
+        "why": "risk=Critical — start with supply-market safety text only",
+        "step": "Review Lendle docs and approval hygiene guides. Do not execute swaps from this omikuji.",
+        "research_prompt": "Learn how supply markets describe pauses and user safety"
       }
     ]
   }
@@ -92,15 +55,15 @@ export default function AgentGuidePage() {
         <p className="text-xs uppercase tracking-[0.35em] text-amber-200">Agent Guide</p>
         <h1 className="mt-3 text-4xl font-black text-white sm:text-6xl">Mantle Ark Omikuji Capability</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-          Mantle Ark Omikuji is an AI agent that analyzes a public wallet with SurfAI, judges risk, draws a Japanese omikuji fortune,
-          and proposes three concrete Mantle DeFi actions (Merchant Moe, Agni Finance, mETH, Mantle Bridge).
+          Mantle Ark Omikuji is an AI omikuji agent that analyzes a public wallet with SurfAI, reads risk omens,
+          draws a Japanese fortune, and returns Mantle DeFi <strong>lucky research paths</strong> — learning prompts only.
         </p>
 
         <div className="mt-6 rounded-3xl border border-amber-300/20 bg-amber-400/10 p-5">
-          <h2 className="text-xl font-black text-amber-100">Agent pipeline</h2>
-          <p className="mt-2 text-slate-300">SurfAI Analyze → Risk Judge → Omikuji Draw → Mantle DeFi Propose</p>
+          <h2 className="text-xl font-black text-amber-100">Omikuji flow</h2>
+          <p className="mt-2 text-slate-300">SurfAI Analyze → Risk Omens → Omikuji Draw → Mantle DeFi Research</p>
           <p className="mt-2 text-sm text-slate-400">
-            Custom Surf Skill: <code className="text-amber-200">.grok/skills/mantle-ark-omikuji/SKILL.md</code> — run with <code className="text-amber-200">/mantle-ark-omikuji</code>
+            DeFi suggestions are learning prompts, not execution instructions. No swaps, LP, allocations, buying, or selling.
           </p>
         </div>
 
@@ -113,8 +76,9 @@ export default function AgentGuidePage() {
           <ul className="mt-3 space-y-2 text-slate-300">
             <li>• Public wallet signals only.</li>
             <li>• No real-world owner identification.</li>
+            <li>• Risk omens use soft language — not accusations.</li>
+            <li>• DeFi paths are Explore / Learn / Observe / Review / Compare only.</li>
             <li>• No financial advice or price prediction.</li>
-            <li>• Bot-like, suspicious-token, and hack-exposure fields are risk omens, not accusations.</li>
           </ul>
         </div>
       </section>

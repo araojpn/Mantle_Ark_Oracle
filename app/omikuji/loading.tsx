@@ -7,7 +7,7 @@ const STEPS = [
   { id: 1, label: 'SurfAI Analyze', detail: 'Reading wallet transfers, tokens, and DeFi protocols…' },
   { id: 2, label: 'Risk Judge', detail: 'Scoring suspicious tokens, approvals, and hack exposure…' },
   { id: 3, label: 'Omikuji Draw', detail: 'Mapping palm lines to fortune rank and wallet number…' },
-  { id: 4, label: 'Mantle DeFi Propose', detail: 'Building Agni LP, Merchant Moe, Lendle, and mETH strategies…' }
+  { id: 4, label: 'Mantle DeFi Research', detail: 'Gathering Lendle, Merchant Moe, Agni, and mETH learning paths…' }
 ] as const;
 
 export default function OmikujiLoading() {
@@ -26,7 +26,7 @@ export default function OmikujiLoading() {
       <section className="mx-auto w-full max-w-3xl px-5 pt-8">
         <div className="mb-4 rounded-2xl border border-amber-300/25 bg-amber-400/10 px-4 py-3">
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">AI Agent Running</p>
-          <p className="mt-1 text-sm text-amber-50">Analyze → Judge → Propose</p>
+          <p className="mt-1 text-sm text-amber-50">Analyze → Risk Omens → Research</p>
         </div>
 
         <div className="bg-[#fffdf7] p-3 text-[#18110f] shadow-2xl sm:p-5">

@@ -3,15 +3,17 @@
 When this skill completes a wallet diagnosis, **always** render the final answer in this exact structure.
 Do not skip sections. Do not reorder sections. Use the user's language for prose (Japanese default if unclear).
 
+**Safety:** DeFi suggestions are learning prompts only. Never output swap, LP, allocation, buy, or sell instructions.
+
 ---
 
 ## おみくじ結果 / Omikuji Result
 
 | Field | Required | Rule |
 |-------|----------|------|
-| 吉凶 (JP) | Yes | Map from `omikuji.rank` (see rank table below) |
-| Rank (EN) | Yes | `omikuji.rank_en` |
-| 一言 | Yes | One sentence, max 80 chars. Prefer `omikuji.golden_words` or compress `omikuji.blessing` |
+| 御神籤 (JP) | Yes | Map from `omikuji.rank` — display Japanese rank prominently |
+| Rank (EN) | Yes | `omikuji.rank_en` as supplement |
+| 一言 | Yes | `omikuji.golden_words` — full text, do not truncate |
 | Omikuji No. | Yes | `omikuji.number` |
 | Wallet Spirit | Yes | `omikuji.wallet_spirit` |
 
@@ -33,74 +35,50 @@ Do not skip sections. Do not reorder sections. Use the user's language for prose
 
 | Field | Required | Source |
 |-------|----------|--------|
-| Level | Yes | `security.level` (Low / Medium / High / Critical) |
-| Diagnosis | Yes | `security.diagnosis_name` |
+| Security Omen | Yes | `Security Omen: {security.level}` |
+| Risk Omen | Yes | `Risk Omen: {security.diagnosis_name}` — never use "Infection" |
 | Top symptoms | Yes | First 3 items from `security.symptoms` |
 | Prescription | Yes | First 2 items from `security.prescription` |
-| Omens | Optional | `omens.*` if space allows |
+
+Use soft omen language: Bot-like, Hack Exposure, Suspicious Token Exposure — never accuse.
 
 ---
 
-## Mantle DeFi アクション提案 / Mantle DeFi Action Plan
+## Mantle DeFi Lucky Research Path / 縁起研究ルート
 
-Provide **exactly 3** numbered actions. Each action MUST use this sub-structure:
+Provide **exactly 3** numbered learning paths from `agent_plan.actions`. Each path MUST use:
 
 ```
-N. [Protocol] Action title
-   - Why: one sentence tied to observed wallet signals
-   - Step: one concrete onchain step (swap, LP, stake, or hygiene)
-   - Risk note: Low / Medium / High
+N. [Protocol] Strategy — Title
+   - Why: one sentence tied to wallet signals
+   - Learn: observation / doc-review step (Explore, Learn, Observe, Review, Compare)
+   - Research: what to read or compare
 ```
 
-### Allowed protocols (use these names exactly)
+**Forbidden in output:** Allocation, Swap, hold, LPに入れる, %配分, stake now, bridge funds.
 
-| Protocol | Typical use |
-|----------|-------------|
-| Merchant Moe | Mantle-native DEX entry (e.g. USDC → MNT swap) |
-| Agni Finance | Stable or volatile LP on Mantle |
-| mETH | Long-hold LST staking on Mantle |
-| Mantle Bridge | Move assets from L2/L1 into Mantle ecosystem |
+**Required footer on Learn line:** "Do not execute swaps from this omikuji."
 
-### Selection rules (apply in order, pick 3 distinct protocols where possible)
+### Allowed protocols
 
-1. **security.level** is `High` or `Critical`
-   → Action 1 MUST be wallet hygiene (revoke approvals, avoid unknown tokens)
-   → DeFi actions must be conservative (observe only, or Mantle Bridge with small test amount)
-
-2. **observed.defi_protocol_count < 2**
-   → Include Merchant Moe: small USDC→MNT swap to enter Mantle ecosystem
-
-3. **observed.stablecoin_ratio >= 0.5**
-   → Include Agni Finance: USDC/USDT stable LP (low-volatility profile)
-
-4. **observed.net_worth_usd >= 10000** AND **security.level** is `Low` or `Medium`
-   → Include mETH: consider staking a portion of ETH holdings
-
-5. **inferred.archetype** is `DeFi Owl` or `Diamond Dragon`
-   → Prefer Agni Finance or mETH over Merchant Moe swap
-
-6. **inferred.archetype** is `Airdrop Fox` or `Meme Ape`
-   → Lead with security caution; Merchant Moe only as small exploratory swap
-
-7. If Mantle chain data is unavailable in Surf (common), state:
-   → "Mantle onchain activity not yet visible in Surf; actions are ecosystem-entry recommendations."
+Merchant Moe · Agni Finance · Lendle · mETH · INIT Capital
 
 ---
 
 ## エージェント証跡 / Agent Evidence
 
-Bullet list, max 5 items, from `evidence` array in API response.
+Bullet list, max 5 items, from `evidence` array.
 
 ---
 
 ## 共有リンク / Share
 
-- Card URL: `share_url` from API response
-- Data source: `observed.source` (`surfai` or `mock-fallback`)
+- Card URL: `share_url` (`/omikuji?addr=...`)
+- Data source: `observed.source`
 
 ---
 
 ## Safety footer (always last line)
 
-> この診断は公開オンチェーンデータのみを要約します。投資助言・価格予測・本人特定ではありません。
-> This omikuji summarizes public onchain signals only. Not financial advice.
+> この診断は公開オンチェーンデータのみを要約します。DeFiは学習プロンプトであり、取引指示ではありません。
+> DeFi suggestions are learning prompts, not execution instructions.

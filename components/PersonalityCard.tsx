@@ -50,10 +50,8 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
   }
 
   function shareOnX() {
-    const top = agent_plan.actions[0];
-    const text = top
-      ? `My omikuji: ${RANK_JP[omikuji.rank] ?? omikuji.rank}. Agent posture: ${agent_plan.agent_posture}. Top pick: ${top.protocol} — ${top.strategy}. #MantleAIHackathon`
-      : `My AI omikuji is ${omikuji.rank}. #MantleAIHackathon`;
+    const rankJp = RANK_JP[omikuji.rank] ?? omikuji.rank;
+    const text = `御神籤：${rankJp} — Mantle Ark Omikuji ${omikuji.number}. Lucky research, not trade advice. #MantleAIHackathon`;
     const url = encodeURIComponent(window.location.href);
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`, '_blank');
   }
@@ -61,88 +59,92 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
   return (
     <div className="mx-auto w-full max-w-4xl">
       <div className="mb-4 rounded-2xl border border-amber-300/25 bg-amber-400/10 px-4 py-3">
-        <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">AI Agent Pipeline</p>
+        <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">AI Omikuji Flow</p>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-50 sm:text-sm">
           <AgentStep done label="SurfAI Analyze" />
           <span className="text-amber-300/60">→</span>
-          <AgentStep done label="Risk Judge" />
+          <AgentStep done label="Risk Omens" />
           <span className="text-amber-300/60">→</span>
-          <AgentStep done label="Mantle DeFi Propose" />
+          <AgentStep done label="Mantle DeFi Research" />
         </div>
       </div>
 
       <div ref={cardRef} className="bg-[#fffdf7] p-3 text-[#18110f] shadow-2xl sm:p-5">
         <div className="border-x border-dashed border-[#d90000]/70 px-3 py-1 sm:px-5">
           <div className="border border-[#d90000] px-4 py-6 sm:px-7 sm:py-8">
-            {/* Hero — rank + one-liner */}
             <header className="rounded-xl border border-[#d90000]/40 bg-gradient-to-b from-[#fff5f0] to-[#fffdf7] px-4 py-6 text-center sm:px-6">
               <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#9f0000]">Mantle Ark Omikuji</p>
-              <div className="mt-4 flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-4">
-                <h1 className={`font-serif font-black leading-none text-[#d90000] ${rankClass(omikuji.rank)}`}>
-                  {RANK_JP[omikuji.rank] ?? omikuji.rank}
-                </h1>
-                <span className="hidden text-2xl text-[#d90000]/40 sm:inline">|</span>
-                <p className="font-serif text-xl font-bold text-[#9f0000] sm:text-2xl">{omikuji.rank}</p>
-              </div>
+              <p className="mt-3 text-sm font-bold tracking-[0.22em] text-[#9f0000]">御神籤</p>
+              <h1 className={`mt-2 font-serif font-black leading-none text-[#d90000] ${rankClass(omikuji.rank)}`}>
+                {RANK_JP[omikuji.rank] ?? omikuji.rank}
+              </h1>
+              <p className="mt-2 font-serif text-base text-[#6f5a50] sm:text-lg">{omikuji.rank}</p>
               <p className="mt-4 text-base font-semibold italic leading-relaxed text-[#5c4b43] sm:text-lg">
                 {omikuji.golden_words}
               </p>
               <p className="mt-3 text-xs font-semibold tracking-[0.18em] text-[#9f0000]">
-                {omikuji.number} · Wallet {numerology.wallet_number} {numerology.type}
+                {omikuji.number} · Wallet Number / 番号 {numerology.wallet_number} {numerology.type}
               </p>
             </header>
 
-            {/* Agent Plan — primary hackathon section */}
             <section className="mt-6 rounded-xl border-2 border-[#d90000] bg-[#fff9f4] p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-black uppercase tracking-[0.24em] text-[#9f0000]">
-                  Mantle DeFi Agent Plan
+                <h2 className="text-sm font-black uppercase tracking-[0.2em] text-[#9f0000]">
+                  Mantle DeFi Lucky Research Path
                 </h2>
                 <span className="rounded-full bg-[#d90000] px-3 py-1 text-xs font-bold text-white">
                   {agent_plan.agent_posture}
                 </span>
               </div>
+              <p className="mt-2 text-xs leading-6 text-[#6f5a50]">
+                Learning prompts only — Explore, Learn, Observe, Review, Compare. Not execution instructions.
+              </p>
               {agent_plan.mantle_note ? (
-                <p className="mt-3 text-xs leading-6 text-[#6f5a50]">{agent_plan.mantle_note}</p>
+                <p className="mt-2 text-xs leading-6 text-[#6f5a50]">{agent_plan.mantle_note}</p>
               ) : null}
               <ol className="mt-4 list-none space-y-3">
                 {agent_plan.actions.map((action, index) => (
-                  <AgentActionItem key={`${action.protocol}-${action.strategy}`} index={index + 1} action={action} />
+                  <ResearchPathItem key={`${action.protocol}-${action.strategy}`} index={index + 1} action={action} />
                 ))}
               </ol>
             </section>
 
-            {/* Fortune summary — compact, not wall of text */}
-            <section className="mt-6 grid gap-3 sm:grid-cols-3">
-              <SummaryCard label="This Month" text={shorten(omikuji.this_month, 120)} />
-              <SummaryCard label="Blessing" text={shorten(omikuji.blessing, 120)} />
-              <SummaryCard label="Caution" text={shorten(omikuji.caution, 120)} accent />
-            </section>
-
-            {/* Omikuji sections — 2-column grid */}
             <section className="mt-6">
               <h2 className="mb-3 text-center text-xs font-black uppercase tracking-[0.28em] text-[#9f0000]">
-                Paper Fortune Sections
+                Monthly Fortune / 月運
               </h2>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <SummaryCard label="This Month / 今月" text={omikuji.this_month} />
+                <SummaryCard label="Next Month / 来月" text={omikuji.next_month} />
+                <SummaryCard label="Blessing / 吉文" text={omikuji.blessing} />
+                <SummaryCard label="Caution / 注意" text={omikuji.caution} accent />
+              </div>
+            </section>
+
+            <section className="mt-6">
+              <h2 className="mb-3 text-center text-xs font-black uppercase tracking-[0.28em] text-[#9f0000]">
+                Paper Fortune / おみくじ
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-2">
                 {omikuji.sections.map((section) => (
-                  <div key={section.label} className="rounded-lg border border-[#d90000]/15 bg-white px-3 py-2.5">
-                    <p className="text-xs font-black uppercase tracking-wide text-[#9f0000]">{section.label}</p>
-                    <p className="mt-1 text-sm leading-6 text-[#3d302a]">{section.text}</p>
+                  <div key={section.label} className="rounded-lg border border-[#d90000]/15 bg-white px-3 py-3">
+                    <p className="text-xs font-black tracking-wide text-[#9f0000]">{section.label}</p>
+                    <p className="mt-2 text-sm leading-7 text-[#3d302a]">{section.text}</p>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* Palm + Risk — side by side */}
             <div className="mt-6 grid gap-4 lg:grid-cols-2">
               <section className="rounded-xl border border-[#d90000]/20 p-4">
-                <h2 className="text-center text-xs font-black uppercase tracking-[0.28em] text-[#9f0000]">Palm Reading</h2>
+                <h2 className="text-center text-xs font-black uppercase tracking-[0.28em] text-[#9f0000]">
+                  Palm Reading / 手相
+                </h2>
                 <div className="mt-3 grid gap-x-3 gap-y-2 text-sm sm:grid-cols-2">
                   <ReadingItem label="Pattern" value={inferred.archetype} />
                   <ReadingItem label="Element" value={five_elements.message.split(' ')[0]} />
                   <ReadingItem label="Source" value={observed.source || 'unknown'} />
-                  <ReadingItem label="Spirit" value={shorten(omikuji.wallet_spirit, 28)} />
+                  <ReadingItem label="Spirit" value={omikuji.wallet_spirit} />
                 </div>
                 <div className="mt-4 space-y-2">
                   <PalmLine label="Wealth" value={palm.wealth_line} />
@@ -152,14 +154,17 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
               </section>
 
               <section className="rounded-xl border border-[#d90000]/20 p-4">
-                <h2 className="text-center text-xs font-black uppercase tracking-[0.28em] text-[#9f0000]">Risk Omens</h2>
+                <h2 className="text-center text-xs font-black uppercase tracking-[0.28em] text-[#9f0000]">
+                  Risk Omens / 兆し
+                </h2>
                 <div className="mt-3 grid gap-2 text-sm">
-                  <ReadingItem label="Security" value={diagnosis.security.level} />
-                  <ReadingItem label="Diagnosis" value={diagnosis.security.diagnosis_name} />
-                  <ReadingItem label="Suspicious Token" value={omens.suspicious_token_exposure} />
+                  <ReadingItem label="Security Omen" value={diagnosis.security.level} />
+                  <ReadingItem label="Risk Omen" value={`${diagnosis.security.diagnosis_name}`} />
+                  <ReadingItem label="Suspicious Token Exposure" value={omens.suspicious_token_exposure} />
                   <ReadingItem label="Hack Exposure" value={omens.hack_exposure_risk} />
+                  <ReadingItem label="Bot-like Activity" value={omens.bot_like_activity} />
                 </div>
-                <ul className="mt-4 space-y-1.5 text-xs leading-5 text-[#5c4b43]">
+                <ul className="mt-4 space-y-1.5 text-xs leading-6 text-[#5c4b43]">
                   {evidence.slice(0, 4).map((item) => (
                     <li key={item} className="flex gap-2">
                       <span className="text-[#d90000]">•</span>
@@ -172,6 +177,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
 
             <footer className="mt-6 border-t border-[#d90000]/20 pt-4 text-center text-[11px] leading-5 text-[#6f5a50]">
               <p className="break-all font-mono">{wallet}</p>
+              <p className="mt-2">DeFi paths are learning prompts only. No swaps, LP, or allocations are recommended here.</p>
             </footer>
           </div>
         </div>
@@ -195,10 +201,6 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
   );
 }
 
-function shorten(text: string, max: number): string {
-  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
-}
-
 function AgentStep({ label, done }: { label: string; done?: boolean }) {
   return (
     <span
@@ -213,21 +215,14 @@ function AgentStep({ label, done }: { label: string; done?: boolean }) {
 
 function SummaryCard({ label, text, accent }: { label: string; text: string; accent?: boolean }) {
   return (
-    <div className={`rounded-lg border px-3 py-3 ${accent ? 'border-[#d90000]/30 bg-[#fff3ee]' : 'border-[#d90000]/15 bg-white'}`}>
-      <p className="text-xs font-black uppercase tracking-wide text-[#9f0000]">{label}</p>
-      <p className="mt-1.5 text-sm leading-6 text-[#3d302a]">{text}</p>
+    <div className={`rounded-lg border px-4 py-4 ${accent ? 'border-[#d90000]/30 bg-[#fff3ee]' : 'border-[#d90000]/15 bg-white'}`}>
+      <p className="text-xs font-black tracking-wide text-[#9f0000]">{label}</p>
+      <p className="mt-2 text-sm leading-7 text-[#3d302a]">{text}</p>
     </div>
   );
 }
 
-function AgentActionItem({ index, action }: { index: number; action: AgentAction }) {
-  const riskColor =
-    action.risk_note === 'Low'
-      ? 'bg-emerald-100 text-emerald-800'
-      : action.risk_note === 'Medium'
-        ? 'bg-amber-100 text-amber-800'
-        : 'bg-red-100 text-red-800';
-
+function ResearchPathItem({ index, action }: { index: number; action: AgentAction }) {
   return (
     <li className="rounded-lg border border-[#d90000]/25 bg-white p-4">
       <div className="flex flex-wrap items-start gap-2">
@@ -240,25 +235,22 @@ function AgentActionItem({ index, action }: { index: number; action: AgentAction
             <span className="rounded bg-[#f5e6dc] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#9f0000]">
               {action.strategy}
             </span>
-            <span className={`rounded px-2 py-0.5 text-[11px] font-bold ${riskColor}`}>
-              {action.risk_note} risk
-            </span>
           </div>
-          <p className="mt-1.5 text-sm font-semibold leading-6 text-[#18110f]">{action.title}</p>
+          <p className="mt-1.5 text-sm font-semibold leading-7 text-[#18110f]">{action.title}</p>
         </div>
       </div>
-      <dl className="mt-3 grid gap-1.5 text-sm leading-6 sm:grid-cols-2">
+      <dl className="mt-3 space-y-2 text-sm leading-7">
         <div>
-          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">Why</dt>
+          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">Why / 理由</dt>
           <dd className="text-[#5c4b43]">{action.why}</dd>
         </div>
         <div>
-          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">Allocation</dt>
-          <dd className="font-semibold text-[#18110f]">{action.allocation_hint}</dd>
-        </div>
-        <div className="sm:col-span-2">
-          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">Step</dt>
+          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">Learn / 学び方</dt>
           <dd className="text-[#5c4b43]">{action.step}</dd>
+        </div>
+        <div>
+          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">Research / 調べること</dt>
+          <dd className="text-[#5c4b43]">{action.research_prompt}</dd>
         </div>
       </dl>
     </li>

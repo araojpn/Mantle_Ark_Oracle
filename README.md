@@ -39,11 +39,16 @@ Users only paste a wallet address. When `SURF_API_KEY` is configured, the server
 
 1. **Analyze** — SurfAI reads wallet transfers, tokens, DeFi protocols, and risk labels
 2. **Judge** — Security checkup scores suspicious tokens, approvals, and hack exposure
-3. **Propose** — `agent_plan` returns exactly 3 posture-tuned Mantle DeFi strategies with pool names, allocation hints, and risk labels
+3. **Research** — `agent_plan` returns exactly 3 Mantle DeFi **learning prompts** (Explore, Learn, Observe, Review, Compare)
 
-**Mantle ecosystem fit:** Merchant Moe (DEX/LP), Agni Finance (stable & volatile farms), Lendle (lending supply), mETH (LST yield), INIT Capital (conservative leverage trial).
+**Safety (important for judges):**
 
-**Agent postures:** DeFi Native Yield · Stable Yield Allocator · Growth Explorer · Whale Compounder · Risk-Aware Rebalancer
+* DeFi suggestions are learning prompts, not execution instructions.
+* This app does not recommend swaps, LP positions, allocations, buying, or selling.
+
+**Mantle ecosystem fit:** Merchant Moe, Agni Finance, Lendle, mETH, and INIT Capital appear as **doc-study paths only**.
+
+**Research postures:** Curious DeFi Reader · Stable Flow Observer · Ecosystem Explorer · Deep Wallet Scholar · Careful Risk Observer
 
 ---
 
@@ -568,17 +573,16 @@ Trimmed response example:
     "hack_exposure_risk": "Medium"
   },
   "agent_plan": {
-    "agent_posture": "DeFi Native Yield",
-    "mantle_note": "Agent posture: DeFi Native Yield. Mantle positions not visible in Surf yet — strategies assume Mantle bridge + deploy path.",
+    "agent_posture": "Curious DeFi Reader",
+    "mantle_note": "Lucky research path: Curious DeFi Reader. Learning prompts only.",
     "actions": [
       {
         "protocol": "Agni Finance",
-        "strategy": "Volatile LP",
-        "title": "Deploy into Agni MNT/ETH pool for swap-fee yield",
-        "why": "defi_protocol_count=4 signals protocol literacy",
-        "step": "Bridge to Mantle, add balanced MNT+ETH liquidity on Agni Finance MNT/ETH pool",
-        "allocation_hint": "10–15% of Mantle allocation",
-        "risk_note": "Medium"
+        "strategy": "Explore",
+        "title": "Explore how Agni Finance explains Mantle liquidity pools",
+        "why": "defi_protocol_count=4 suggests doc reading fits this wallet",
+        "step": "Read Agni Finance docs on pool types and risk labels. Do not execute swaps, LP, allocations, or trades from this omikuji.",
+        "research_prompt": "Compare pool docs, fee flow diagrams, and official FAQ pages"
       }
     ]
   },
@@ -808,6 +812,10 @@ Next.js may require optional SWC packages during build.
 ## Safety and Privacy
 
 Mantle Ark Omikuji only summarizes public onchain signals.
+
+**DeFi suggestions are learning prompts, not execution instructions.**
+
+**This app does not recommend swaps, LP positions, allocations, buying, or selling.**
 
 It does not:
 
