@@ -7,13 +7,12 @@ const STEPS = [
   { id: 1, label: 'SurfAI Analyze', detail: 'Reading wallet transfers, tokens, and DeFi protocols…' },
   { id: 2, label: 'Risk Judge', detail: 'Scoring suspicious tokens, approvals, and hack exposure…' },
   { id: 3, label: 'Omikuji Draw', detail: 'Mapping palm lines to fortune rank and wallet number…' },
-  { id: 4, label: 'Mantle DeFi Propose', detail: 'Selecting Merchant Moe, Agni Finance, mETH, or Bridge actions…' }
+  { id: 4, label: 'Mantle DeFi Propose', detail: 'Building Agni LP, Merchant Moe, Lendle, and mETH strategies…' }
 ] as const;
 
-export default function TarotLoading() {
+export default function OmikujiLoading() {
   const [activeStep, setActiveStep] = useState(0);
 
-  // Cycle through agent steps while Next.js loads the server page.
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % STEPS.length);

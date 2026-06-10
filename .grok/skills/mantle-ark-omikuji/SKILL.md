@@ -90,7 +90,7 @@ Response fields used:
 | Risk | `.security.level`, `.security.diagnosis_name`, `.security.symptoms`, `.security.prescription` |
 | Signals | `.observed.*`, `.inferred.archetype`, `.evidence` |
 | Share | `.share_url` |
-| Agent plan | `.agent_plan.actions[]`, `.agent_plan.mantle_note` |
+| Agent plan | `.agent_plan.agent_posture`, `.agent_plan.actions[]` (strategy, allocation_hint) |
 
 ### Step 4 — Build Mantle DeFi actions
 
@@ -170,7 +170,7 @@ The script prints the strict format to stdout and raw JSON (with Surf context) t
 - Multi-chain activity suggests exploration across ecosystems.
 
 ## 共有リンク / Share
-- Card: https://mantle-ark-oracle.vercel.app/tarot?addr=0x...
+- Card: https://mantle-ark-oracle.vercel.app/omikuji?addr=0x...
 - Data source: surfai
 
 > この診断は公開オンチェーンデータのみを要約します。投資助言・価格予測・本人特定ではありません。

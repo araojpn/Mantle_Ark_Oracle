@@ -20,7 +20,7 @@ export function WalletInput() {
     }
     setIsDrawing(true);
     startTransition(() => {
-      router.push(`/tarot?addr=${encodeURIComponent(value)}`);
+      router.push(`/omikuji?addr=${encodeURIComponent(value)}`);
     });
   }
 

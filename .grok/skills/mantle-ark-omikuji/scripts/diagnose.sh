@@ -76,10 +76,12 @@ if [[ -n "$MANTLE_NOTE" ]]; then
   echo "_${MANTLE_NOTE}_"
   echo ""
 fi
+echo "- Posture: $(echo "$DIAGNOSIS" | jq -r '.agent_plan.agent_posture')"
+echo ""
 echo "$DIAGNOSIS" | jq -r '
   .agent_plan.actions
   | to_entries[]
-  | "\(.key + 1). [\(.value.protocol)] \(.value.title)\n   - Why: \(.value.why)\n   - Step: \(.value.step)\n   - Risk note: \(.value.risk_note)\n"
+  | "\(.key + 1). [\(.value.protocol)] \(.value.strategy) — \(.value.title)\n   - Why: \(.value.why)\n   - Allocation: \(.value.allocation_hint)\n   - Step: \(.value.step)\n   - Risk: \(.value.risk_note)\n"
 '
 echo "## エージェント証跡 / Agent Evidence"
 echo "$DIAGNOSIS" | jq -r '.evidence[:5][]' | sed 's/^/- /'

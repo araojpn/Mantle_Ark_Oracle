@@ -24,7 +24,7 @@ Users only paste a wallet address. When `SURF_API_KEY` is configured, the server
 | What | URL / command |
 |------|---------------|
 | Live app | https://mantle-ark-oracle.vercel.app |
-| Example card | https://mantle-ark-oracle.vercel.app/tarot?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2 |
+| Example card | https://mantle-ark-oracle.vercel.app/omikuji?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2 |
 | Agent API | `POST /api/capability/read-wallet` |
 | Agent guide | https://mantle-ark-oracle.vercel.app/agent-guide |
 | Surf Skill | `.grok/skills/mantle-ark-omikuji/SKILL.md` — `/mantle-ark-omikuji` |
@@ -39,9 +39,11 @@ Users only paste a wallet address. When `SURF_API_KEY` is configured, the server
 
 1. **Analyze** — SurfAI reads wallet transfers, tokens, DeFi protocols, and risk labels
 2. **Judge** — Security checkup scores suspicious tokens, approvals, and hack exposure
-3. **Propose** — `agent_plan` returns exactly 3 Mantle-ecosystem actions with Why / Step / Risk
+3. **Propose** — `agent_plan` returns exactly 3 posture-tuned Mantle DeFi strategies with pool names, allocation hints, and risk labels
 
-**Mantle ecosystem fit:** Merchant Moe (DEX entry), Agni Finance (LP), mETH (staking), Mantle Bridge (onboarding).
+**Mantle ecosystem fit:** Merchant Moe (DEX/LP), Agni Finance (stable & volatile farms), Lendle (lending supply), mETH (LST yield), INIT Capital (conservative leverage trial).
+
+**Agent postures:** DeFi Native Yield · Stable Yield Allocator · Growth Explorer · Whale Compounder · Risk-Aware Rebalancer
 
 ---
 
@@ -56,7 +58,7 @@ https://mantle-ark-oracle.vercel.app
 Example Fortune Card:
 
 ```txt
-https://mantle-ark-oracle.vercel.app/tarot?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2
+https://mantle-ark-oracle.vercel.app/omikuji?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2
 ```
 
 Compatibility Omikuji:
@@ -566,32 +568,21 @@ Trimmed response example:
     "hack_exposure_risk": "Medium"
   },
   "agent_plan": {
-    "mantle_note": "Mantle onchain activity not yet visible in Surf; actions are ecosystem-entry recommendations.",
+    "agent_posture": "DeFi Native Yield",
+    "mantle_note": "Agent posture: DeFi Native Yield. Mantle positions not visible in Surf yet — strategies assume Mantle bridge + deploy path.",
     "actions": [
       {
-        "protocol": "Wallet Hygiene",
-        "title": "Revoke unused token approvals",
-        "why": "security.level is Critical",
-        "step": "Review approvals; ignore spam tokens",
-        "risk_note": "Low"
-      },
-      {
         "protocol": "Agni Finance",
-        "title": "Provide USDC/USDT stable liquidity",
-        "why": "stablecoin_ratio >= 0.5",
-        "step": "Add small LP on Agni Finance",
+        "strategy": "Volatile LP",
+        "title": "Deploy into Agni MNT/ETH pool for swap-fee yield",
+        "why": "defi_protocol_count=4 signals protocol literacy",
+        "step": "Bridge to Mantle, add balanced MNT+ETH liquidity on Agni Finance MNT/ETH pool",
+        "allocation_hint": "10–15% of Mantle allocation",
         "risk_note": "Medium"
-      },
-      {
-        "protocol": "Mantle Bridge",
-        "title": "Move a test allocation into Mantle",
-        "why": "Enable Mantle ecosystem access",
-        "step": "Bridge a small USDC test amount",
-        "risk_note": "Low"
       }
     ]
   },
-  "share_url": "https://mantle-ark-oracle.vercel.app/tarot?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2"
+  "share_url": "https://mantle-ark-oracle.vercel.app/omikuji?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2"
 }
 ```
 
@@ -702,7 +693,7 @@ Response example:
 Home page. Enter wallet address.
 
 ```txt
-/tarot?addr=0x...
+/omikuji?addr=0x...
 ```
 
 Main omikuji card page.

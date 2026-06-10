@@ -155,7 +155,7 @@ export function diagnoseWallet(wallet: string, observed: WalletObserved): Wallet
     omens,
     evidence: buildEvidence(observed, security, identity),
     agent_plan,
-    share_url: `${APP_URL}/tarot?addr=${encoded}`,
+    share_url: `${APP_URL}/omikuji?addr=${encoded}`,
     safety: { disclaimer: SAFETY_DISCLAIMER }
   };
 }

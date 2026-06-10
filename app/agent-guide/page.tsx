@@ -42,28 +42,35 @@ const RESPONSE_CODE = `{
   "palm": { "wealth_line": 42, "adventure_line": 81 },
   "omens": { "suspicious_token_exposure": "High" },
   "agent_plan": {
-    "mantle_note": "Mantle onchain activity not yet visible in Surf; actions are ecosystem-entry recommendations.",
+    "agent_posture": "Risk-Aware Rebalancer",
+    "mantle_note": "Agent posture: Risk-Aware Rebalancer. Mantle positions not visible in Surf yet.",
     "actions": [
       {
-        "protocol": "Wallet Hygiene",
-        "title": "Revoke unused token approvals",
-        "why": "security.level is Critical",
-        "step": "Review approvals; ignore spam tokens",
+        "protocol": "Lendle",
+        "strategy": "Safe Supply",
+        "title": "Rebuild Mantle exposure via Lendle USDC supply only",
+        "why": "risk=Critical — supply-only lending before LP",
+        "step": "After revoking stale approvals, supply USDC on Lendle",
+        "allocation_hint": "5–8% of stables",
         "risk_note": "Low"
       },
       {
-        "protocol": "Agni Finance",
-        "title": "Provide USDC/USDT stable liquidity",
-        "why": "stablecoin_ratio >= 0.5",
-        "step": "Add small LP on Agni Finance",
+        "protocol": "Merchant Moe",
+        "strategy": "Measured Entry",
+        "title": "Single-sided USDC→MNT swap then hold",
+        "why": "Measured MNT position without IL risk",
+        "step": "Swap one USDC tranche to MNT on Merchant Moe",
+        "allocation_hint": "3–5% one-time",
         "risk_note": "Medium"
       },
       {
-        "protocol": "Mantle Bridge",
-        "title": "Move a test allocation into Mantle",
-        "why": "Enable Mantle ecosystem access",
-        "step": "Bridge a small USDC test amount",
-        "risk_note": "Low"
+        "protocol": "Agni Finance",
+        "strategy": "Stable LP (delayed)",
+        "title": "Enter Agni USDC/USDT after 14-day clean period",
+        "why": "Stable LP after risk symptoms cool down",
+        "step": "Wait 14 days, then add USDC/USDT LP on Agni",
+        "allocation_hint": "5–10% of stables",
+        "risk_note": "Medium"
       }
     ]
   }

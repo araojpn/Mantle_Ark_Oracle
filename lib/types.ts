@@ -142,14 +142,17 @@ export type AgentActionRisk = 'Low' | 'Medium' | 'High';
 
 export type AgentAction = {
   protocol: string;
+  strategy: string;
   title: string;
   why: string;
   step: string;
+  allocation_hint: string;
   risk_note: AgentActionRisk;
 };
 
 export type AgentPlan = {
   actions: AgentAction[];
+  agent_posture: string;
   mantle_note?: string;
 };
 
