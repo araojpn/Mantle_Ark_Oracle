@@ -379,15 +379,13 @@ Agent posture: Curious DeFi Reader
 
 ### Home page UX (no manual required)
 
-The landing page is English-first (Japanese available via header toggle) and self-explanatory:
+The landing page is English-only and self-explanatory:
 
 * **Single input** — paste `0x...` and submit; wallet connection is not used
 * **Address copy help** — MetaMask, block explorer, and other wallet copy paths
 * **3-step explainer** — paste → AI reads onchain palm lines → omikuji card
 * **FAQ** — no connection, read-only data, not investment advice, deterministic results
 * **Demo link** — try a sample address before using your own
-* **Language toggle** — default UI is English; switch to Japanese (日本語) in the header; preference is saved in `localStorage`
-
 Old `/compatibility` URLs redirect permanently to `/`.
 
 ---
@@ -634,7 +632,7 @@ Response example:
 /
 ```
 
-Home page. English-first landing with paste-only wallet input, copy help, FAQ, demo link, and JA/EN toggle.
+Home page. English landing with paste-only wallet input, copy help, FAQ, and demo link.
 
 ```txt
 /omikuji?addr=0x...
@@ -830,7 +828,7 @@ Mantle Ark Omikuji reads wallet transactions like onchain palm lines and turns p
 Already implemented in the MVP:
 
 * Wallet omikuji card
-* English-first home page with JA/EN toggle (paste address only)
+* English-only home page (paste address only)
 * Server-side SurfAI adapter
 * Deterministic mock fallback
 * Mantle DeFi lucky research paths (`agent_plan`)

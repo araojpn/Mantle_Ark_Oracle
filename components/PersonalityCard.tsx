@@ -2,19 +2,11 @@
 
 import html2canvas from 'html2canvas';
 import { useRef, useState } from 'react';
-import { useLanguage } from '@/components/LanguageProvider';
-import { formatBilingualLabel } from '@/lib/i18n';
 import type { AgentAction, WalletDiagnosis } from '@/lib/types';
 
-const RANK_JP: Record<string, string> = {
-  'Great Blessing': '大吉',
-  'Blessing': '吉',
-  'Middle Blessing': '中吉',
-  'Small Blessing': '小吉',
-  'Future Blessing': '末吉',
-  'Caution': '凶',
-  'Great Caution': '大凶'
-};
+function englishSectionLabel(label: string): string {
+  return label.includes(' / ') ? label.split(' / ')[0].trim() : label;
+}
 
 function rankClass(rank: string): string {
   return rank.length > 13 ? 'text-4xl sm:text-6xl' : 'text-5xl sm:text-7xl';
@@ -23,8 +15,6 @@ function rankClass(rank: string): string {
 export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isSaving, setIsSaving] = useState(false);
-  const { locale, dict } = useLanguage();
-  const t = dict.card;
   const {
     wallet,
     observed,
@@ -37,10 +27,6 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
     evidence,
     agent_plan
   } = diagnosis;
-
-  const rankJp = RANK_JP[omikuji.rank] ?? omikuji.rank;
-  const rankPrimary = locale === 'ja' ? rankJp : omikuji.rank;
-  const rankSecondary = locale === 'ja' ? omikuji.rank : rankJp;
 
   async function downloadCard() {
     if (!cardRef.current || isSaving) return;
@@ -57,7 +43,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
   }
 
   function shareOnX() {
-    const text = t.shareTweet(rankJp, omikuji.number);
+    const text = `Omikuji: ${omikuji.rank} — Mantle Ark Omikuji ${omikuji.number}. Lucky research, not trade advice. #MantleAIHackathon`;
     const url = encodeURIComponent(window.location.href);
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`, '_blank');
   }
@@ -65,14 +51,13 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
   return (
     <div className="mx-auto w-full max-w-4xl">
       <div className="mb-4 rounded-2xl border border-amber-300/25 bg-amber-400/10 px-4 py-3">
-        <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">{t.flowTitle}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">AI Omikuji Flow</p>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-50 sm:text-sm">
-          {t.flowSteps.map((label, index) => (
-            <span key={label} className="flex items-center gap-2">
-              {index > 0 ? <span className="text-amber-300/60">→</span> : null}
-              <AgentStep done label={label} />
-            </span>
-          ))}
+          <AgentStep done label="SurfAI Analyze" />
+          <span className="text-amber-300/60">→</span>
+          <AgentStep done label="Risk Omens" />
+          <span className="text-amber-300/60">→</span>
+          <AgentStep done label="Mantle DeFi Research" />
         </div>
       </div>
 
@@ -81,65 +66,61 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
           <div className="border border-[#d90000] px-4 py-6 sm:px-7 sm:py-8">
             <header className="rounded-xl border border-[#d90000]/40 bg-gradient-to-b from-[#fff5f0] to-[#fffdf7] px-4 py-6 text-center sm:px-6">
               <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#9f0000]">Mantle Ark Omikuji</p>
-              <p className="mt-3 text-sm font-bold tracking-[0.22em] text-[#9f0000]">{t.omikujiLabel}</p>
-              <h1 className={`mt-2 font-serif font-black leading-none text-[#d90000] ${rankClass(rankPrimary)}`}>
-                {rankPrimary}
+              <p className="mt-3 text-sm font-bold tracking-[0.22em] text-[#9f0000]">Omikuji</p>
+              <h1 className={`mt-2 font-serif font-black leading-none text-[#d90000] ${rankClass(omikuji.rank)}`}>
+                {omikuji.rank}
               </h1>
-              <p className="mt-2 font-serif text-base text-[#6f5a50] sm:text-lg">{rankSecondary}</p>
               <p className="mt-4 text-base font-semibold italic leading-relaxed text-[#5c4b43] sm:text-lg">
                 {omikuji.golden_words}
               </p>
               <p className="mt-3 text-xs font-semibold tracking-[0.18em] text-[#9f0000]">
-                {omikuji.number} · {t.walletNumber} {numerology.wallet_number} {numerology.type}
+                {omikuji.number} · Wallet No. {numerology.wallet_number} {numerology.type}
               </p>
             </header>
 
             <section className="mt-6 rounded-xl border-2 border-[#d90000] bg-[#fff9f4] p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-black uppercase tracking-[0.2em] text-[#9f0000]">
-                  {t.researchTitle}
+                  Mantle DeFi Lucky Research Path
                 </h2>
                 <span className="rounded-full bg-[#d90000] px-3 py-1 text-xs font-bold text-white">
                   {agent_plan.agent_posture}
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-6 text-[#6f5a50]">{t.researchNote}</p>
+              <p className="mt-2 text-xs leading-6 text-[#6f5a50]">
+                Learning prompts only — Explore, Learn, Observe, Review, Compare. Not execution instructions.
+              </p>
               {agent_plan.mantle_note ? (
                 <p className="mt-2 text-xs leading-6 text-[#6f5a50]">{agent_plan.mantle_note}</p>
               ) : null}
               <ol className="mt-4 list-none space-y-3">
                 {agent_plan.actions.map((action, index) => (
-                  <ResearchPathItem
-                    key={`${action.protocol}-${action.strategy}`}
-                    index={index + 1}
-                    action={action}
-                    labels={{ why: t.why, learn: t.learn, research: t.research }}
-                  />
+                  <ResearchPathItem key={`${action.protocol}-${action.strategy}`} index={index + 1} action={action} />
                 ))}
               </ol>
             </section>
 
             <section className="mt-6">
               <h2 className="mb-3 text-center text-xs font-black uppercase tracking-[0.28em] text-[#9f0000]">
-                {t.monthlyTitle}
+                Monthly Fortune
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
-                <SummaryCard label={t.thisMonth} text={omikuji.this_month} />
-                <SummaryCard label={t.nextMonth} text={omikuji.next_month} />
-                <SummaryCard label={t.blessing} text={omikuji.blessing} />
-                <SummaryCard label={t.caution} text={omikuji.caution} accent />
+                <SummaryCard label="This month" text={omikuji.this_month} />
+                <SummaryCard label="Next month" text={omikuji.next_month} />
+                <SummaryCard label="Blessing" text={omikuji.blessing} />
+                <SummaryCard label="Caution" text={omikuji.caution} accent />
               </div>
             </section>
 
             <section className="mt-6">
               <h2 className="mb-3 text-center text-xs font-black uppercase tracking-[0.28em] text-[#9f0000]">
-                {t.paperTitle}
+                Paper Fortune
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {omikuji.sections.map((section) => (
                   <div key={section.label} className="rounded-lg border border-[#d90000]/15 bg-white px-3 py-3">
                     <p className="text-xs font-black tracking-wide text-[#9f0000]">
-                      {formatBilingualLabel(section.label, locale)}
+                      {englishSectionLabel(section.label)}
                     </p>
                     <p className="mt-2 text-sm leading-7 text-[#3d302a]">{section.text}</p>
                   </div>
@@ -150,31 +131,31 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
             <div className="mt-6 grid gap-4 lg:grid-cols-2">
               <section className="rounded-xl border border-[#d90000]/20 p-4">
                 <h2 className="text-center text-xs font-black uppercase tracking-[0.28em] text-[#9f0000]">
-                  {t.palmTitle}
+                  Palm Reading
                 </h2>
                 <div className="mt-3 grid gap-x-3 gap-y-2 text-sm sm:grid-cols-2">
-                  <ReadingItem label={t.pattern} value={inferred.archetype} />
-                  <ReadingItem label={t.element} value={five_elements.message.split(' ')[0]} />
-                  <ReadingItem label={t.source} value={observed.source || 'unknown'} />
-                  <ReadingItem label={t.spirit} value={omikuji.wallet_spirit} />
+                  <ReadingItem label="Pattern" value={inferred.archetype} />
+                  <ReadingItem label="Element" value={five_elements.message.split(' ')[0]} />
+                  <ReadingItem label="Source" value={observed.source || 'unknown'} />
+                  <ReadingItem label="Spirit" value={omikuji.wallet_spirit} />
                 </div>
                 <div className="mt-4 space-y-2">
-                  <PalmLine label={t.wealth} value={palm.wealth_line} />
-                  <PalmLine label={t.defiWisdom} value={palm.defi_wisdom_line} />
-                  <PalmLine label={t.misfortune} value={palm.misfortune_line} />
+                  <PalmLine label="Wealth" value={palm.wealth_line} />
+                  <PalmLine label="DeFi Wisdom" value={palm.defi_wisdom_line} />
+                  <PalmLine label="Misfortune" value={palm.misfortune_line} />
                 </div>
               </section>
 
               <section className="rounded-xl border border-[#d90000]/20 p-4">
                 <h2 className="text-center text-xs font-black uppercase tracking-[0.28em] text-[#9f0000]">
-                  {t.riskTitle}
+                  Risk Omens
                 </h2>
                 <div className="mt-3 grid gap-2 text-sm">
-                  <ReadingItem label={t.securityOmen} value={diagnosis.security.level} />
-                  <ReadingItem label={t.riskOmen} value={`${diagnosis.security.diagnosis_name}`} />
-                  <ReadingItem label={t.suspiciousToken} value={omens.suspicious_token_exposure} />
-                  <ReadingItem label={t.hackExposure} value={omens.hack_exposure_risk} />
-                  <ReadingItem label={t.botLike} value={omens.bot_like_activity} />
+                  <ReadingItem label="Security Omen" value={diagnosis.security.level} />
+                  <ReadingItem label="Risk Omen" value={`${diagnosis.security.diagnosis_name}`} />
+                  <ReadingItem label="Suspicious Token Exposure" value={omens.suspicious_token_exposure} />
+                  <ReadingItem label="Hack Exposure" value={omens.hack_exposure_risk} />
+                  <ReadingItem label="Bot-like Activity" value={omens.bot_like_activity} />
                 </div>
                 <ul className="mt-4 space-y-1.5 text-xs leading-6 text-[#5c4b43]">
                   {evidence.slice(0, 4).map((item) => (
@@ -189,7 +170,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
 
             <footer className="mt-6 border-t border-[#d90000]/20 pt-4 text-center text-[11px] leading-5 text-[#6f5a50]">
               <p className="break-all font-mono">{wallet}</p>
-              <p className="mt-2">{t.footerNote}</p>
+              <p className="mt-2">DeFi paths are learning prompts only. No swaps, LP, or allocations recommended.</p>
             </footer>
           </div>
         </div>
@@ -197,18 +178,21 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <button onClick={shareOnX} className="rounded-lg bg-[#d90000] px-5 py-3 font-bold text-white hover:bg-[#b80000]">
-          {t.shareX}
+          Share on X
         </button>
         <button
           onClick={downloadCard}
           disabled={isSaving}
           className="rounded-lg border border-white/20 px-5 py-3 font-bold text-white hover:bg-white/10 disabled:cursor-wait disabled:opacity-60"
         >
-          {isSaving ? t.savingPng : t.savePng}
+          {isSaving ? 'Saving PNG…' : 'Save Fortune Card (PNG)'}
         </button>
       </div>
 
-      <p className="mt-4 text-xs text-slate-400">{t.disclaimer}</p>
+      <p className="mt-4 text-xs text-slate-400">
+        This omikuji summarizes public onchain signals only. It does not identify owners, accuse wallets, predict
+        prices, or provide financial advice.
+      </p>
     </div>
   );
 }
@@ -234,15 +218,7 @@ function SummaryCard({ label, text, accent }: { label: string; text: string; acc
   );
 }
 
-function ResearchPathItem({
-  index,
-  action,
-  labels
-}: {
-  index: number;
-  action: AgentAction;
-  labels: { why: string; learn: string; research: string };
-}) {
+function ResearchPathItem({ index, action }: { index: number; action: AgentAction }) {
   return (
     <li className="rounded-lg border border-[#d90000]/25 bg-white p-4">
       <div className="flex flex-wrap items-start gap-2">
@@ -261,15 +237,15 @@ function ResearchPathItem({
       </div>
       <dl className="mt-3 space-y-2 text-sm leading-7">
         <div>
-          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">{labels.why}</dt>
+          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">Why</dt>
           <dd className="text-[#5c4b43]">{action.why}</dd>
         </div>
         <div>
-          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">{labels.learn}</dt>
+          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">Learn</dt>
           <dd className="text-[#5c4b43]">{action.step}</dd>
         </div>
         <div>
-          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">{labels.research}</dt>
+          <dt className="text-xs font-bold uppercase tracking-wide text-[#9f0000]">Research</dt>
           <dd className="text-[#5c4b43]">{action.research_prompt}</dd>
         </div>
       </dl>
