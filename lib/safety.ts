@@ -6,5 +6,21 @@ export function isLikelyAddress(value: string): boolean {
 }
 
 export function normalizeAddress(value: string): string {
-  return value.trim();
+  return value.trim().toLowerCase();
+}
+
+const CHAIN_NAME_RE = /^[a-z0-9_-]{1,32}$/;
+
+export function isAllowedChainName(value: string): boolean {
+  return CHAIN_NAME_RE.test(value.trim());
+}
+
+export function parseAllowedChains(raw: string | undefined, fallback: readonly string[]): string[] {
+  const source = raw ? raw.split(',') : [...fallback];
+  const unique = new Set<string>();
+  for (const item of source) {
+    const chain = item.trim().toLowerCase();
+    if (isAllowedChainName(chain)) unique.add(chain);
+  }
+  return unique.size > 0 ? [...unique] : [...fallback];
 }

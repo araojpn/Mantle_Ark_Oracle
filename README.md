@@ -787,6 +787,14 @@ This person owns this address.
 Buy this token.
 ```
 
+### API and deployment security
+
+* `SURF_API_KEY` is server-side only — never use `NEXT_PUBLIC_` for Surf credentials.
+* API routes accept JSON only, with a small body size limit and strict `0x` wallet validation.
+* `SURF_CHAINS` values are sanitized to safe chain-name tokens before outbound Surf requests.
+* Security headers are set globally (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`).
+* The app reads public wallet data only; it never requests private keys, signatures, or wallet connections.
+
 ---
 
 ## Hackathon Positioning

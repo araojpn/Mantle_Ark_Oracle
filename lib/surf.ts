@@ -1,4 +1,5 @@
 import { getMockObserved } from './mockWallet';
+import { parseAllowedChains } from './safety';
 import { detectSpamName } from './security';
 import type { WalletObserved } from './types';
 
@@ -40,9 +41,7 @@ function fallback(wallet: string): WalletObserved {
 }
 
 function getChains(): string[] {
-  const raw = process.env.SURF_CHAINS;
-  if (!raw) return [...DEFAULT_CHAINS];
-  return raw.split(',').map((v) => v.trim()).filter(Boolean);
+  return parseAllowedChains(process.env.SURF_CHAINS, DEFAULT_CHAINS);
 }
 
 function headers(apiKey: string): HeadersInit {
