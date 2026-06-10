@@ -179,6 +179,7 @@ export type CompatibilityResult = {
   rank: FortuneRank;
   rank_en: string;
   relationship: string;
+  pair_type: string;
   pair_diagnosis: string;
   summary: string;
   resonance_line: string;

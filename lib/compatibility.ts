@@ -77,6 +77,7 @@ export async function compareWallets(walletA: string, walletB: string): Promise<
     rank,
     rank_en: fortuneRankEn(rank),
     relationship: rel,
+    pair_type: `${a.numerology.type} × ${b.numerology.type}`,
     pair_diagnosis: pair,
     summary: sanitizeText(
       `${pair}: ${rel}. The pair luck is ${rank}. This reading compares risk rhythm, activity, token breadth, DeFi wisdom, and protection lines — entertainment only, not investment advice.`

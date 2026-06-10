@@ -600,7 +600,7 @@ Request:
 }
 ```
 
-Response includes pair rank, resonance/conflict lines, monthly fortune, evidence, and safety disclaimer.
+Response includes pair rank (大吉–大凶), pair type (e.g. Explorer × Guardian), resonance/conflict lines, golden words, monthly fortune, evidence, and safety disclaimer.
 
 ---
 

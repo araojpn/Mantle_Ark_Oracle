@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import type { CompatibilityResult as CompatibilityResultType } from '@/lib/types';
 import { CompatibilityResult } from './CompatibilityResult';
 
@@ -38,20 +38,40 @@ export function CompatibilityForm() {
     }
   }
 
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'Enter') submit();
+  }
+
   return (
     <div className="mx-auto w-full max-w-4xl">
-      <div className="rounded-3xl border border-white/10 bg-white/10 p-5 shadow-glow backdrop-blur">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Input label="Wallet A" value={walletA} setValue={setWalletA} placeholder={SAMPLE_A} />
-          <Input label="Wallet B" value={walletB} setValue={setWalletB} placeholder={SAMPLE_B} />
+      <div className="rounded-2xl border border-[#d90000]/30 bg-[#fffdf7]/10 p-5 shadow-glow backdrop-blur">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-200">Step 1 — Paste two addresses</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <Input
+            label="Wallet A"
+            value={walletA}
+            setValue={setWalletA}
+            placeholder={SAMPLE_A}
+            onKeyDown={onKeyDown}
+          />
+          <Input
+            label="Wallet B"
+            value={walletB}
+            setValue={setWalletB}
+            placeholder={SAMPLE_B}
+            onKeyDown={onKeyDown}
+          />
         </div>
+        <p className="mt-3 text-xs leading-6 text-slate-400">
+          Leave blank to use demo addresses. Press Enter or click the button to draw.
+        </p>
         {error ? <p className="mt-3 text-sm text-rose-300">{error}</p> : null}
         <button
           onClick={submit}
           disabled={loading}
-          className="mt-4 rounded-2xl bg-cyan-400 px-6 py-3 font-black text-slate-950 transition hover:bg-cyan-300 disabled:opacity-60"
+          className="mt-4 rounded-xl bg-[#d90000] px-6 py-3 font-black text-white transition hover:bg-[#b80000] disabled:opacity-60"
         >
-          {loading ? 'Drawing…' : 'Draw Pair Omikuji'}
+          {loading ? 'Drawing…' : 'Draw Pair Omikuji / 相性おみくじを引く'}
         </button>
       </div>
 
@@ -64,12 +84,14 @@ function Input({
   label,
   value,
   setValue,
-  placeholder
+  placeholder,
+  onKeyDown
 }: {
   label: string;
   value: string;
   setValue: (v: string) => void;
   placeholder: string;
+  onKeyDown?: (event: React.KeyboardEvent) => void;
 }) {
   return (
     <label className="block">
@@ -77,8 +99,9 @@ function Input({
       <input
         value={value}
         onChange={(e) => setValue(e.target.value)}
+        onKeyDown={onKeyDown}
         placeholder={placeholder}
-        className="mt-2 min-h-12 w-full rounded-2xl border border-white/10 bg-black/30 px-4 text-white outline-none placeholder:text-slate-500 focus:border-cyan-300"
+        className="mt-2 min-h-12 w-full rounded-xl border border-white/10 bg-black/30 px-4 font-mono text-sm text-white outline-none placeholder:text-slate-500 focus:border-amber-300"
       />
     </label>
   );
