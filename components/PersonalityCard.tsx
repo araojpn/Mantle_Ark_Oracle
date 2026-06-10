@@ -37,7 +37,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
               <h1 className={`mt-4 font-serif font-black leading-none text-[#d90000] ${rankClass(omikuji.rank)}`}>
                 {omikuji.rank}
               </h1>
-              <p className="mt-4 text-sm font-bold tracking-[0.2em] text-[#9f0000]">AI OMIKUJI RANK</p>
+              <p className="mt-4 text-sm font-bold tracking-[0.2em] text-[#9f0000]">AI Onchain Omikuji Rank</p>
               <p className="mt-2 text-xs font-semibold text-[#5c4b43]">No. {omikuji.number}</p>
             </header>
 
@@ -55,7 +55,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
             </section>
 
             <section className="mt-7 border-t border-[#d90000]/25 pt-6">
-              <h2 className="text-center text-sm font-black uppercase tracking-[0.28em] text-[#9f0000]">Wallet Reading</h2>
+              <h2 className="text-center text-sm font-black uppercase tracking-[0.28em] text-[#9f0000]">Onchain Palm Reading</h2>
               <div className="mt-5 grid gap-x-4 gap-y-3 text-sm sm:grid-cols-2">
                 <ReadingItem label="Wallet Number" value={`${numerology.wallet_number} / ${numerology.type}`} />
                 <ReadingItem label="Pattern" value={inferred.archetype} />
@@ -76,7 +76,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
             </section>
 
             <section className="mt-7 border-t border-[#d90000]/25 pt-6">
-              <h2 className="text-center text-sm font-black uppercase tracking-[0.28em] text-[#9f0000]">Omens</h2>
+              <h2 className="text-center text-sm font-black uppercase tracking-[0.28em] text-[#9f0000]">Risk Omens</h2>
               <div className="mt-5 grid gap-x-4 gap-y-3 text-sm sm:grid-cols-2">
                 <ReadingItem label="Suspicious Token" value={omens.suspicious_token_exposure} />
                 <ReadingItem label="Dust Attack" value={omens.dust_attack_symptoms} />
@@ -86,7 +86,7 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
             </section>
 
             <section className="mt-7 border-t border-[#d90000]/25 pt-6 text-sm leading-7">
-              <h2 className="text-center text-sm font-black uppercase tracking-[0.28em] text-[#9f0000]">Notes</h2>
+              <h2 className="text-center text-sm font-black uppercase tracking-[0.28em] text-[#9f0000]">Observed Onchain Signs</h2>
               <ul className="mt-4 space-y-2">
                 {evidence.map((item) => <li key={item}>- {item}</li>)}
               </ul>

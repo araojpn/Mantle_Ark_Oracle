@@ -24,7 +24,7 @@ export default function TarotLoading() {
               <div className="mt-7 space-y-3 border-t border-[#d90000]/25 pt-6 text-[15px] leading-8 sm:text-base">
                 <p><span className="font-black">[Wish]</span> The answer is being prepared.</p>
                 <p><span className="font-black">[Business]</span> SurfAI wallet signals are loading.</p>
-                <p><span className="font-black">[Health]</span> Safety omens are being checked.</p>
+                <p><span className="font-black">[Protection]</span> Safety omens are being checked.</p>
               </div>
             </div>
           </div>

@@ -110,17 +110,23 @@ The card includes:
 * Golden words
 * Omikuji number
 
-Fortune ranks:
+Fortune rank order:
 
-| Rank            | Meaning            |
-| --------------- | ------------------ |
-| Great Blessing  | Very good          |
-| Middle Blessing | Good               |
-| Small Blessing  | Moderately good    |
-| Blessing        | Normal good        |
-| Future Blessing | Future improvement |
-| Curse           | Caution            |
-| Great Curse     | Rare warning       |
+```txt
+大吉 > 吉 > 中吉 > 小吉 > 末吉 > 凶 > 大凶
+```
+
+Some shrines and temples use different ordering, especially for the position of 吉. This app uses one common shrine-style order. 吉 is treated as a strong positive fortune, while 末吉 means fortune may open later.
+
+| Japanese | Rank | Meaning |
+| -------- | ---- | ------- |
+| 大吉 | Great Blessing | Very strong fortune |
+| 吉 | Blessing | Good fortune |
+| 中吉 | Middle Blessing | Moderate-good fortune |
+| 小吉 | Small Blessing | Small but positive fortune |
+| 末吉 | Future Blessing | Fortune opens later |
+| 凶 | Caution | Caution period |
+| 大凶 | Great Caution | Rare strong warning |
 
 ---
 
@@ -316,7 +322,7 @@ The compatibility card includes:
 Example:
 
 ```txt
-Pair Rank: Great Blessing
+Pair Rank: 大吉 / Great Blessing
 Pair Type: Explorer x Guardian
 
 Resonance Line:
@@ -457,7 +463,7 @@ Trimmed response example:
     "source": "surfai"
   },
   "omikuji": {
-    "rank": "Middle Blessing",
+    "rank": "中吉",
     "rank_en": "Middle Blessing",
     "number": "OMI-4821",
     "fortune_title": "Middle Blessing of the Adventure Line",
@@ -485,7 +491,7 @@ Trimmed response example:
       },
       {
         "label": "Health",
-        "text": "Wallet health is stable enough for Middle Blessing potential. Keep gratitude, patience, and careful signing."
+        "text": "Protection luck is stable enough for Middle Blessing potential. Keep gratitude, patience, and careful signing."
       }
     ],
     "ritual_steps": [
@@ -559,17 +565,17 @@ Trimmed response example:
   "wallet_a": {
     "wallet": "0x1111111111111111111111111111111111111111",
     "observed": { "source": "surfai" },
-    "omikuji": { "rank": "Middle Blessing" },
+    "omikuji": { "rank": "中吉" },
     "inferred": { "archetype": "Airdrop Fox" }
   },
   "wallet_b": {
     "wallet": "0x2222222222222222222222222222222222222222",
     "observed": { "source": "surfai" },
-    "omikuji": { "rank": "Blessing" },
+    "omikuji": { "rank": "吉" },
     "inferred": { "archetype": "Stable Turtle" }
   },
   "score": 84,
-  "rank": "Great Blessing",
+  "rank": "大吉",
   "rank_en": "Great Blessing",
   "relationship": "Adventurer x Guardian",
   "pair_diagnosis": "Great Blessing Pair Omikuji",
@@ -596,7 +602,7 @@ Request:
 {
   "wallet": "0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2",
   "omikujiNumber": "OMI-4821",
-  "rank": "Middle Blessing",
+  "rank": "中吉",
   "archetype": "DeFi Owl",
   "score": 72
 }
@@ -614,7 +620,7 @@ Response example:
   "record": {
     "wallet": "0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2",
     "omikujiNumber": "OMI-4821",
-    "rank": "Middle Blessing",
+    "rank": "中吉",
     "archetype": "DeFi Owl",
     "score": 72,
     "hash": "0x...",

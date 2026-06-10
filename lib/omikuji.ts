@@ -16,12 +16,12 @@ import type {
 
 const RANK_EN: Record<FortuneRank, string> = {
   'Great Blessing': 'Great Blessing',
+  'Blessing': 'Blessing',
   'Middle Blessing': 'Middle Blessing',
   'Small Blessing': 'Small Blessing',
-  'Blessing': 'Blessing',
   'Future Blessing': 'Future Blessing',
-  'Curse': 'Curse',
-  'Great Curse': 'Great Curse'
+  'Caution': 'Caution',
+  'Great Caution': 'Great Caution'
 };
 
 function hashString(input: string): number {
@@ -60,13 +60,13 @@ function strength(score: number): ElementStrength {
 }
 
 export function rankFromScore(score: number): FortuneRank {
-  if (score >= 81) return 'Great Blessing';
-  if (score >= 66) return 'Middle Blessing';
-  if (score >= 51) return 'Small Blessing';
-  if (score >= 36) return 'Blessing';
-  if (score >= 21) return 'Future Blessing';
-  if (score >= 11) return 'Curse';
-  return 'Great Curse';
+  if (score >= 86) return 'Great Blessing';
+  if (score >= 71) return 'Blessing';
+  if (score >= 56) return 'Middle Blessing';
+  if (score >= 41) return 'Small Blessing';
+  if (score >= 26) return 'Future Blessing';
+  if (score >= 11) return 'Caution';
+  return 'Great Caution';
 }
 
 function starsScore(score: number): number {
@@ -250,7 +250,7 @@ function buildOmikujiSections(
   numerology: Numerology,
   nextMonthRank: FortuneRank
 ): OmikujiSection[] {
-  const wish = rank === 'Curse' || rank === 'Great Curse'
+  const wish = rank === 'Caution' || rank === 'Great Caution'
     ? 'Do not force the wish today. Keep it written down, protect the wallet, and wait for a cleaner opening.'
     : `The wish can move forward if you keep the ${numerology.type} pattern simple and avoid rushed signatures.`;
 
@@ -267,7 +267,7 @@ function buildOmikujiSections(
     : 'Travel should be slow and narrow. Use known routes, confirm the destination, and do not move funds in a hurry.';
 
   const business = palm.wealth_line >= 70
-    ? 'Profit can grow through patience, not display. Keep capital paths simple and avoid unnecessary contract touches.'
+    ? 'Steady fortune grows through patience, not display. Keep capital paths simple and avoid unnecessary contract touches.'
     : 'Do not expect easy profit today. Improve the setup first, then let the opportunity return on better terms.';
 
   const study = identity.defi_native_score >= 65
@@ -290,9 +290,9 @@ function buildOmikujiSections(
     ? 'Do not rush relocation of funds. Review approvals and separate risky activity before moving assets.'
     : 'Moving is acceptable if the path is simple, documented, and tested with a small amount first.';
 
-  const health = security.level === 'High' || security.level === 'Critical'
-    ? 'Wallet health needs attention. Treat suspicious exposure seriously and clean up risky permissions.'
-    : `Wallet health is stable enough for ${nextMonthRank} potential. Keep gratitude, patience, and careful signing.`;
+  const protection = security.level === 'High' || security.level === 'Critical'
+    ? 'Protection luck needs attention. Treat suspicious exposure seriously and clean up risky permissions.'
+    : `Protection luck is stable enough for ${nextMonthRank} potential. Keep gratitude, patience, and careful signing.`;
 
   return [
     { label: 'Wish', text: wish },
@@ -305,7 +305,7 @@ function buildOmikujiSections(
     { label: 'Love', text: love },
     { label: 'Partnership', text: partnership },
     { label: 'Move', text: move },
-    { label: 'Health', text: health }
+    { label: 'Protection', text: protection }
   ];
 }
 

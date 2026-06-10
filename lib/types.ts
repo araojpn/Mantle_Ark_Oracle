@@ -1,12 +1,12 @@
 export type RiskLevel = 'Low' | 'Medium' | 'High' | 'Critical';
 export type FortuneRank =
   | 'Great Blessing'
+  | 'Blessing'
   | 'Middle Blessing'
   | 'Small Blessing'
-  | 'Blessing'
   | 'Future Blessing'
-  | 'Curse'
-  | 'Great Curse';
+  | 'Caution'
+  | 'Great Caution';
 export type ElementStrength = 'Strong' | 'Medium' | 'Weak';
 
 export type WalletObserved = {
