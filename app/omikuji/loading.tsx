@@ -7,7 +7,10 @@ const STEPS = [
   { label: 'SurfAI Analyze', detail: 'Reading wallet transfers, tokens, and DeFi protocols…' },
   { label: 'Risk Judge', detail: 'Scoring suspicious tokens, approvals, and hack exposure…' },
   { label: 'Omikuji Draw', detail: 'Mapping palm lines to fortune rank and wallet number…' },
-  { label: 'Mantle DeFi Research', detail: 'Gathering Lendle, Merchant Moe, Agni, and mETH learning paths…' }
+  {
+    label: 'Mantle DeFi Research',
+    detail: 'Preparing Mantle DeFi learning prompts from public docs and wallet risk omens…'
+  }
 ] as const;
 
 export default function OmikujiLoading() {

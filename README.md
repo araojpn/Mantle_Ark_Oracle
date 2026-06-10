@@ -387,7 +387,7 @@ The landing page is English-only and self-explanatory:
 * **3-step explainer** — paste → AI reads onchain palm lines → omikuji card
 * **FAQ** — no connection, read-only data, not investment advice, deterministic results
 * **Demo link** — try a sample address before using your own
-**Compatibility omikuji:** The two-wallet `/compatibility` feature was removed to keep the hackathon demo focused on single-address paste-and-draw. `/compatibility` redirects to `/`. There is no `Pair Omikuji` link on the home page.
+**Pair omikuji:** `/compatibility` compares two public wallets for entertainment-only pair fortune. No investment advice. Header and home page link to Pair Omikuji.
 
 ---
 
@@ -587,6 +587,23 @@ Trimmed response example:
 
 ---
 
+### `POST /api/capability/compatibility`
+
+Compare two public wallets for entertainment-only pair omikuji. No investment advice.
+
+Request:
+
+```json
+{
+  "wallet_a": "0x8ba1f109551bd432803012645ac136ddd64dba72",
+  "wallet_b": "0x742d35cc6634c0532925a3b844bc454e4438f44e"
+}
+```
+
+Response includes pair rank, resonance/conflict lines, monthly fortune, evidence, and safety disclaimer.
+
+---
+
 ### `POST /api/record-fate`
 
 Mock or future Mantle verification endpoint.
@@ -650,9 +667,16 @@ Capability guide for agents, Minds, or developers.
 Redirects:
 
 ```txt
-/tarot        → /omikuji
-/compatibility → /   (removed feature; old links land on home)
+/tarot → /omikuji
 ```
+
+Pages:
+
+```txt
+/compatibility
+```
+
+Two-wallet pair omikuji (entertainment only).
 
 ---
 

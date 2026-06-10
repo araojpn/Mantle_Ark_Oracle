@@ -7,6 +7,14 @@ Content-Type: application/json
   "wallet": "0x..."
 }`;
 
+const COMPATIBILITY_CODE = `POST /api/capability/compatibility
+Content-Type: application/json
+
+{
+  "wallet_a": "0x...",
+  "wallet_b": "0x..."
+}`;
+
 const RESPONSE_CODE = `{
   "wallet": "0x...",
   "observed": {
@@ -65,7 +73,9 @@ export default function AgentGuidePage() {
 
         <div className="mt-6 rounded-3xl border border-amber-300/20 bg-amber-400/10 p-5">
           <h2 className="text-xl font-black text-amber-100">Omikuji flow</h2>
-          <p className="mt-2 text-slate-300">SurfAI Analyze → Risk Omens → Omikuji Draw → Mantle DeFi Research</p>
+          <p className="mt-2 text-slate-300">
+            SurfAI Analyze → Risk Judge → Omikuji Draw → Mantle DeFi Research
+          </p>
           <p className="mt-2 text-sm text-slate-400">
             DeFi suggestions are learning prompts, not execution instructions. This app does not recommend swaps, LP
             positions, allocations, buying, selling, or holding assets.
@@ -73,6 +83,7 @@ export default function AgentGuidePage() {
         </div>
 
         <GuideBlock title="Capability: read wallet omikuji" code={READ_WALLET_CODE} />
+        <GuideBlock title="Capability: pair omikuji (two wallets)" code={COMPATIBILITY_CODE} />
         <GuideBlock title="Response shape" code={RESPONSE_CODE} />
         <div className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-5">
           <h2 className="text-2xl font-black text-white">Safety</h2>

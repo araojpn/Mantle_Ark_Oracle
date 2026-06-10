@@ -25,7 +25,7 @@ then call the Mantle Ark Omikuji API for diagnosis logic.
 ## When to use
 
 - User pastes a wallet address and wants fortune + actions
-- Hackathon demo: "analyze → judge → propose"
+- Hackathon demo: "analyze → judge → draw → research"
 - Agent integration via `/mantle-ark-omikuji` or natural language
 
 ## Prerequisites

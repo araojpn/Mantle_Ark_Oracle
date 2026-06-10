@@ -8,7 +8,7 @@ const PROTOCOLS = {
   init: 'INIT Capital'
 } as const;
 
-const LEARN_FOOTER = 'Do not execute swaps, LP, allocations, or trades from this omikuji.';
+const LEARN_FOOTER = 'No execution from this omikuji — read docs only.';
 
 export type AgentPosture =
   | 'Curious DeFi Reader'
@@ -53,7 +53,7 @@ function personalize(template: StrategyTemplate, observed: WalletObserved, secur
       .replace('{defi_count}', String(observed.defi_protocol_count))
       .replace('{stable_ratio}', String(observed.stablecoin_ratio))
       .replace('{risk}', security.level),
-    step: `${learnPrefix}${template.step} ${LEARN_FOOTER}`,
+    step: `${learnPrefix}${template.step}. ${LEARN_FOOTER}`,
     research_prompt: template.research_prompt
   };
 }
@@ -150,10 +150,10 @@ const PLAYBOOKS: Record<AgentPosture, StrategyTemplate[]> = {
     {
       protocol: PROTOCOLS.agni,
       strategy: 'Compare',
-      title: 'Compare Agni concentrated LP docs with standard pool guides',
+      title: 'Compare Agni concentrated liquidity pool docs with standard pool guides',
       whyTemplate: 'Advanced readers can compare how concentrated liquidity is explained on Mantle',
-      step: 'Compare Agni concentrated LP docs against their standard pool guides',
-      research_prompt: 'Focus on range, IL, and fee language in docs — research first, no deployment'
+      step: 'Compare Agni concentrated liquidity docs against their standard pool guides',
+      research_prompt: 'Focus on range, impermanent-loss, and fee language in docs — research first, no execution'
     },
     {
       protocol: PROTOCOLS.lendle,

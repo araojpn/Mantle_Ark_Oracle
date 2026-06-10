@@ -2,6 +2,7 @@
 
 import html2canvas from 'html2canvas';
 import { useRef, useState } from 'react';
+import { formatRiskOmen, formatSecurityOmen } from '@/lib/copySafety';
 import type { AgentAction, WalletDiagnosis } from '@/lib/types';
 
 const RANK_JP: Record<string, string> = {
@@ -64,7 +65,9 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-50 sm:text-sm">
           <AgentStep done label="SurfAI Analyze" />
           <span className="text-amber-300/60">→</span>
-          <AgentStep done label="Risk Omens" />
+          <AgentStep done label="Risk Judge" />
+          <span className="text-amber-300/60">→</span>
+          <AgentStep done label="Omikuji Draw" />
           <span className="text-amber-300/60">→</span>
           <AgentStep done label="Mantle DeFi Research" />
         </div>
@@ -167,8 +170,8 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
                   Risk Omens / 兆し
                 </h2>
                 <div className="mt-3 grid gap-2 text-sm">
-                  <ReadingItem label="Security Omen" value={diagnosis.security.level} />
-                  <ReadingItem label="Risk Omen" value={diagnosis.security.diagnosis_name} />
+                  <OmenRow value={formatSecurityOmen(diagnosis.security.level)} />
+                  <OmenRow value={formatRiskOmen(diagnosis.security.diagnosis_name)} />
                   <ReadingItem label="Suspicious Token Exposure" value={omens.suspicious_token_exposure} />
                   <ReadingItem label="Hack Exposure" value={omens.hack_exposure_risk} />
                   <ReadingItem label="Bot-like Rhythm" value={omens.bot_like_activity} />
@@ -275,11 +278,19 @@ function ResearchPathItem({ index, action }: { index: number; action: AgentActio
   );
 }
 
+function OmenRow({ value }: { value: string }) {
+  return (
+    <div className="border-b border-[#d90000]/10 pb-1.5">
+      <p className="whitespace-pre-wrap break-words font-black leading-6 text-[#18110f]">{value}</p>
+    </div>
+  );
+}
+
 function ReadingItem({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-0.5 border-b border-[#d90000]/10 pb-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-      <span className="shrink-0 font-bold text-[#6f5a50]">{label}</span>
-      <span className="break-words font-black text-[#18110f] sm:max-w-[60%] sm:text-right">{value}</span>
+    <div className="flex flex-col gap-0.5 border-b border-[#d90000]/10 pb-1.5">
+      <span className="font-bold text-[#6f5a50]">{label}</span>
+      <span className="whitespace-pre-wrap break-words font-black text-[#18110f]">{value}</span>
     </div>
   );
 }

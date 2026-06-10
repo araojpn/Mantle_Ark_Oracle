@@ -134,6 +134,13 @@ export default function HomePage() {
           >
             View demo omikuji
           </a>
+          {' · '}
+          <a
+            href="/compatibility"
+            className="font-bold text-amber-200 underline-offset-4 hover:text-amber-100 hover:underline"
+          >
+            Try pair omikuji
+          </a>
         </p>
       </section>
     </main>

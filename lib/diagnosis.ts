@@ -1,4 +1,5 @@
 import { buildAgentPlan } from './agentActions';
+import { sanitizeAgentPlan, sanitizeText } from './copySafety';
 import { SAFETY_DISCLAIMER } from './safety';
 import { buildIdentityScan, buildSecurityCheckup, clamp } from './security';
 import { buildFiveElements, buildNumerology, buildOmens, buildOmikuji, buildPalm } from './omikuji';
@@ -139,7 +140,7 @@ export function diagnoseWallet(wallet: string, observed: WalletObserved): Wallet
   const palm = buildPalm(observed, security, identity);
   const omens = buildOmens(security, identity);
   const omikuji = buildOmikuji(wallet, observed, inferred, security, identity, palm, numerology);
-  const agent_plan = buildAgentPlan(observed, inferred, security);
+  const agent_plan = sanitizeAgentPlan(buildAgentPlan(observed, inferred, security));
   const encoded = encodeURIComponent(wallet);
 
   return {
@@ -153,7 +154,7 @@ export function diagnoseWallet(wallet: string, observed: WalletObserved): Wallet
     five_elements: fiveElements,
     palm,
     omens,
-    evidence: buildEvidence(observed, security, identity),
+    evidence: buildEvidence(observed, security, identity).map(sanitizeText),
     agent_plan,
     share_url: `${APP_URL}/omikuji?addr=${encoded}`,
     safety: { disclaimer: SAFETY_DISCLAIMER }

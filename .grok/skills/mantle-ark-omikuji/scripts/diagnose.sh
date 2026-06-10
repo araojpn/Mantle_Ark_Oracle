@@ -64,8 +64,8 @@ echo "- Omikuji No.: $(echo "$DIAGNOSIS" | jq -r '.omikuji.number')"
 echo "- Wallet Spirit: $(echo "$DIAGNOSIS" | jq -r '.omikuji.wallet_spirit')"
 echo ""
 echo "## リスク評価 / Risk Assessment"
-echo "- Level: $(echo "$DIAGNOSIS" | jq -r '.security.level')"
-echo "- Diagnosis: $(echo "$DIAGNOSIS" | jq -r '.security.diagnosis_name')"
+echo "- Security Omen: $(echo "$DIAGNOSIS" | jq -r '.security.level')"
+echo "- Risk Omen: $(echo "$DIAGNOSIS" | jq -r '.security.diagnosis_name')"
 echo "- Symptoms:"
 echo "$DIAGNOSIS" | jq -r '.security.symptoms[:3][]' | sed 's/^/  - /'
 echo "- Prescription:"
@@ -90,7 +90,7 @@ echo "## 共有リンク / Share"
 echo "- Card: $(echo "$DIAGNOSIS" | jq -r '.share_url')"
 echo "- Data source: ${SOURCE}"
 echo ""
-echo "> この診断は公開オンチェーンデータのみを要約します。投資助言・価格予測・本人特定ではありません。"
+echo "> この診断は公開オンチェーンデータのみを要約します。DeFiは学習プロンプトであり、スワップ・LP・配分・売買・保有の指示ではありません。"
 
 # Raw JSON for agent chaining (stderr so stdout stays human-readable)
 echo "$DIAGNOSIS" | jq --argjson surf "$SURF_CTX" '. + {surf_context: $surf}' >&2

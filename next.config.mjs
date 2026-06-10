@@ -22,11 +22,6 @@ const nextConfig = {
         source: '/tarot',
         destination: '/omikuji',
         permanent: true
-      },
-      {
-        source: '/compatibility',
-        destination: '/',
-        permanent: true
       }
     ];
   }

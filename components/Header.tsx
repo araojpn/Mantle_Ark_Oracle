@@ -7,7 +7,12 @@ export function Header() {
         <Link href="/" className="shrink-0 text-lg font-black tracking-tight text-white">
           Mantle Ark Omikuji
         </Link>
-        <p className="text-xs font-semibold text-slate-400">Paste address only</p>
+        <div className="flex items-center gap-4 text-xs font-semibold">
+          <Link href="/compatibility" className="text-amber-200 hover:text-amber-100">
+            Pair Omikuji
+          </Link>
+          <p className="text-slate-400">Paste address only</p>
+        </div>
       </div>
     </header>
   );
