@@ -1,3 +1,4 @@
+import { buildAgentPlan } from './agentActions';
 import { SAFETY_DISCLAIMER } from './safety';
 import { buildIdentityScan, buildSecurityCheckup, clamp } from './security';
 import { buildFiveElements, buildNumerology, buildOmens, buildOmikuji, buildPalm } from './omikuji';
@@ -138,6 +139,7 @@ export function diagnoseWallet(wallet: string, observed: WalletObserved): Wallet
   const palm = buildPalm(observed, security, identity);
   const omens = buildOmens(security, identity);
   const omikuji = buildOmikuji(wallet, observed, inferred, security, identity, palm, numerology);
+  const agent_plan = buildAgentPlan(observed, inferred, security);
   const encoded = encodeURIComponent(wallet);
 
   return {
@@ -152,6 +154,7 @@ export function diagnoseWallet(wallet: string, observed: WalletObserved): Wallet
     palm,
     omens,
     evidence: buildEvidence(observed, security, identity),
+    agent_plan,
     share_url: `${APP_URL}/tarot?addr=${encoded}`,
     safety: { disclaimer: SAFETY_DISCLAIMER }
   };

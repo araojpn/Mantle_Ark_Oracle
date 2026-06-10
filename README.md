@@ -1,12 +1,47 @@
 # Mantle Ark Omikuji
 
-**AI Omikuji & Wallet Number Reading**
+**SurfAI Wallet Agent — Omikuji Fortune + Mantle DeFi Actions**
 
-Mantle Ark Omikuji turns any public wallet into a Japanese omikuji-style AI fortune paper.
+> Built for **Mantle Turing Test Hackathon 2026**
 
-Users only paste a wallet address. When `SURF_API_KEY` is configured, the server-side SurfAI adapter reads public wallet behavior such as token holdings, transfers, DeFi usage, NFT activity, suspicious token exposure, and wallet history. If SurfAI is unavailable, the app uses deterministic mock signals so the demo still works. The app interprets those signals as an AI omikuji, wallet number, omikuji type, short paper-style fortune sections, wallet palm lines, risk omens, and compatibility fortune.
+Mantle Ark Omikuji is an AI agent that turns any public wallet into a Japanese omikuji fortune **and** three concrete Mantle DeFi action proposals.
 
-This is built for a simple, fun, shareable consumer experience.
+```txt
+Wallet address
+→ SurfAI analyze (tokens, transfers, DeFi, risk)
+→ Risk judge (security level + omens)
+→ Omikuji draw (rank, palm lines, wallet number)
+→ Mantle DeFi propose (Merchant Moe, Agni Finance, mETH, Mantle Bridge)
+→ Shareable fortune card + PNG export
+```
+
+Users only paste a wallet address. When `SURF_API_KEY` is configured, the server-side SurfAI adapter reads public wallet behavior. If SurfAI is unavailable, deterministic mock signals keep the demo working.
+
+---
+
+## Hackathon Demo (start here)
+
+| What | URL / command |
+|------|---------------|
+| Live app | https://mantle-ark-oracle.vercel.app |
+| Example card | https://mantle-ark-oracle.vercel.app/tarot?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2 |
+| Agent API | `POST /api/capability/read-wallet` |
+| Agent guide | https://mantle-ark-oracle.vercel.app/agent-guide |
+| Surf Skill | `.grok/skills/mantle-ark-omikuji/SKILL.md` — `/mantle-ark-omikuji` |
+
+**30-second agent demo (terminal):**
+
+```bash
+.grok/skills/mantle-ark-omikuji/scripts/diagnose.sh 0x8ba1f109551bd432803012645ac136ddd64dba72
+```
+
+**Why this is an agent (not just a fortune toy):**
+
+1. **Analyze** — SurfAI reads wallet transfers, tokens, DeFi protocols, and risk labels
+2. **Judge** — Security checkup scores suspicious tokens, approvals, and hack exposure
+3. **Propose** — `agent_plan` returns exactly 3 Mantle-ecosystem actions with Why / Step / Risk
+
+**Mantle ecosystem fit:** Merchant Moe (DEX entry), Agni Finance (LP), mETH (staking), Mantle Bridge (onboarding).
 
 ---
 
@@ -529,6 +564,32 @@ Trimmed response example:
     "dust_attack_symptoms": "Detected",
     "bot_like_activity": "Medium",
     "hack_exposure_risk": "Medium"
+  },
+  "agent_plan": {
+    "mantle_note": "Mantle onchain activity not yet visible in Surf; actions are ecosystem-entry recommendations.",
+    "actions": [
+      {
+        "protocol": "Wallet Hygiene",
+        "title": "Revoke unused token approvals",
+        "why": "security.level is Critical",
+        "step": "Review approvals; ignore spam tokens",
+        "risk_note": "Low"
+      },
+      {
+        "protocol": "Agni Finance",
+        "title": "Provide USDC/USDT stable liquidity",
+        "why": "stablecoin_ratio >= 0.5",
+        "step": "Add small LP on Agni Finance",
+        "risk_note": "Medium"
+      },
+      {
+        "protocol": "Mantle Bridge",
+        "title": "Move a test allocation into Mantle",
+        "why": "Enable Mantle ecosystem access",
+        "step": "Bridge a small USDC test amount",
+        "risk_note": "Low"
+      }
+    ]
   },
   "share_url": "https://mantle-ark-oracle.vercel.app/tarot?addr=0x3ea2c9bad429589c94cc4ee3786fb04f0391c3f2"
 }

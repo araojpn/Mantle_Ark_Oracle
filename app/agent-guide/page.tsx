@@ -40,7 +40,33 @@ const RESPONSE_CODE = `{
   },
   "five_elements": { "wood": "Strong", "fire": "Medium" },
   "palm": { "wealth_line": 42, "adventure_line": 81 },
-  "omens": { "suspicious_token_exposure": "High" }
+  "omens": { "suspicious_token_exposure": "High" },
+  "agent_plan": {
+    "mantle_note": "Mantle onchain activity not yet visible in Surf; actions are ecosystem-entry recommendations.",
+    "actions": [
+      {
+        "protocol": "Wallet Hygiene",
+        "title": "Revoke unused token approvals",
+        "why": "security.level is Critical",
+        "step": "Review approvals; ignore spam tokens",
+        "risk_note": "Low"
+      },
+      {
+        "protocol": "Agni Finance",
+        "title": "Provide USDC/USDT stable liquidity",
+        "why": "stablecoin_ratio >= 0.5",
+        "step": "Add small LP on Agni Finance",
+        "risk_note": "Medium"
+      },
+      {
+        "protocol": "Mantle Bridge",
+        "title": "Move a test allocation into Mantle",
+        "why": "Enable Mantle ecosystem access",
+        "step": "Bridge a small USDC test amount",
+        "risk_note": "Low"
+      }
+    ]
+  }
 }`;
 
 const COMPAT_CODE = `POST /api/capability/compatibility
@@ -59,9 +85,17 @@ export default function AgentGuidePage() {
         <p className="text-xs uppercase tracking-[0.35em] text-amber-200">Agent Guide</p>
         <h1 className="mt-3 text-4xl font-black text-white sm:text-6xl">Mantle Ark Omikuji Capability</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-          Mantle Ark Omikuji turns a public wallet address into a Japanese omikuji-style AI fortune card.
-          SurfAI wallet signals are interpreted as wallet number, omikuji type, paper-style fortune sections, palm lines, risk omens, and monthly luck.
+          Mantle Ark Omikuji is an AI agent that analyzes a public wallet with SurfAI, judges risk, draws a Japanese omikuji fortune,
+          and proposes three concrete Mantle DeFi actions (Merchant Moe, Agni Finance, mETH, Mantle Bridge).
         </p>
+
+        <div className="mt-6 rounded-3xl border border-amber-300/20 bg-amber-400/10 p-5">
+          <h2 className="text-xl font-black text-amber-100">Agent pipeline</h2>
+          <p className="mt-2 text-slate-300">SurfAI Analyze → Risk Judge → Omikuji Draw → Mantle DeFi Propose</p>
+          <p className="mt-2 text-sm text-slate-400">
+            Custom Surf Skill: <code className="text-amber-200">.grok/skills/mantle-ark-omikuji/SKILL.md</code> — run with <code className="text-amber-200">/mantle-ark-omikuji</code>
+          </p>
+        </div>
 
         <GuideBlock title="Capability: read wallet omikuji" code={READ_WALLET_CODE} />
         <GuideBlock title="Response shape" code={RESPONSE_CODE} />

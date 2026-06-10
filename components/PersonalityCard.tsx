@@ -2,7 +2,17 @@
 
 import html2canvas from 'html2canvas';
 import { useRef } from 'react';
-import type { WalletDiagnosis } from '@/lib/types';
+import type { AgentAction, WalletDiagnosis } from '@/lib/types';
+
+const RANK_JP: Record<string, string> = {
+  'Great Blessing': '大吉',
+  'Blessing': '吉',
+  'Middle Blessing': '中吉',
+  'Small Blessing': '小吉',
+  'Future Blessing': '末吉',
+  'Caution': '凶',
+  'Great Caution': '大凶'
+};
 
 function rankClass(rank: string): string {
   return rank.length > 13 ? 'text-4xl sm:text-6xl' : 'text-5xl sm:text-7xl';
@@ -10,7 +20,19 @@ function rankClass(rank: string): string {
 
 export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const { wallet, observed, inferred, omikuji, numerology, five_elements, palm, omens, evidence, safety } = diagnosis;
+  const {
+    wallet,
+    observed,
+    inferred,
+    omikuji,
+    numerology,
+    five_elements,
+    palm,
+    omens,
+    evidence,
+    agent_plan,
+    safety
+  } = diagnosis;
 
   async function downloadCard() {
     if (!cardRef.current) return;
@@ -22,13 +44,26 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
   }
 
   function shareOnX() {
-    const text = `My AI omikuji is ${omikuji.rank} — ${omikuji.number}. Wallet Number ${numerology.wallet_number}, ${numerology.type}. #MantleAIHackathon`;
+    const topAction = agent_plan.actions[0]?.protocol ?? 'Mantle DeFi';
+    const text = `My AI omikuji is ${omikuji.rank} (${RANK_JP[omikuji.rank] ?? omikuji.rank}). Agent suggests ${topAction}. #MantleAIHackathon`;
     const url = encodeURIComponent(window.location.href);
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`, '_blank');
   }
 
   return (
     <div className="mx-auto w-full max-w-3xl">
+      {/* Agent pipeline badge — outside card, demo flair */}
+      <div className="mb-4 rounded-2xl border border-amber-300/25 bg-amber-400/10 px-4 py-3">
+        <p className="text-xs font-bold uppercase tracking-[0.28em] text-amber-200">AI Agent Pipeline</p>
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-50 sm:text-sm">
+          <AgentStep done label="1. SurfAI Analyze" />
+          <span className="text-amber-300/60">→</span>
+          <AgentStep done label="2. Risk Judge" />
+          <span className="text-amber-300/60">→</span>
+          <AgentStep done label="3. Mantle DeFi Propose" />
+        </div>
+      </div>
+
       <div ref={cardRef} className="bg-[#fffdf7] p-3 text-[#18110f] shadow-2xl sm:p-5">
         <div className="border-x border-dashed border-[#d90000]/70 px-4 py-1 sm:px-5">
           <div className="border border-[#d90000] px-4 py-7 sm:px-7">
@@ -37,21 +72,39 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
               <h1 className={`mt-4 font-serif font-black leading-none text-[#d90000] ${rankClass(omikuji.rank)}`}>
                 {omikuji.rank}
               </h1>
+              <p className="mt-2 font-serif text-2xl font-black text-[#9f0000] sm:text-3xl">
+                {RANK_JP[omikuji.rank] ?? omikuji.rank}
+              </p>
               <p className="mt-4 text-sm font-bold tracking-[0.2em] text-[#9f0000]">AI Onchain Omikuji Rank</p>
               <p className="mt-2 text-xs font-semibold text-[#5c4b43]">No. {omikuji.number}</p>
             </header>
 
             <section className="mt-7 space-y-3 text-[15px] leading-8 sm:text-base">
+              <p className="font-semibold italic text-[#9f0000]">{omikuji.golden_words}</p>
               <p>{omikuji.this_month}</p>
               <p>{omikuji.caution}</p>
               <p>{omikuji.blessing}</p>
-              <p>{omikuji.golden_words}</p>
             </section>
 
             <section className="mt-7 space-y-3 border-t border-[#d90000]/25 pt-6 text-[15px] leading-8 sm:text-base">
               {omikuji.sections.map((section) => (
                 <OmikujiLine key={section.label} label={section.label} text={section.text} />
               ))}
+            </section>
+
+            {/* Agent Plan — included in PNG export */}
+            <section className="mt-7 border-t border-[#d90000]/25 pt-6">
+              <h2 className="text-center text-sm font-black uppercase tracking-[0.28em] text-[#9f0000]">
+                Agent Plan — Mantle DeFi Actions
+              </h2>
+              {agent_plan.mantle_note ? (
+                <p className="mt-3 text-center text-xs leading-6 text-[#6f5a50]">{agent_plan.mantle_note}</p>
+              ) : null}
+              <ol className="mt-5 space-y-4">
+                {agent_plan.actions.map((action, index) => (
+                  <AgentActionItem key={`${action.protocol}-${index}`} index={index + 1} action={action} />
+                ))}
+              </ol>
             </section>
 
             <section className="mt-7 border-t border-[#d90000]/25 pt-6">
@@ -78,6 +131,8 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
             <section className="mt-7 border-t border-[#d90000]/25 pt-6">
               <h2 className="text-center text-sm font-black uppercase tracking-[0.28em] text-[#9f0000]">Risk Omens</h2>
               <div className="mt-5 grid gap-x-4 gap-y-3 text-sm sm:grid-cols-2">
+                <ReadingItem label="Security Level" value={diagnosis.security.level} />
+                <ReadingItem label="Diagnosis" value={diagnosis.security.diagnosis_name} />
                 <ReadingItem label="Suspicious Token" value={omens.suspicious_token_exposure} />
                 <ReadingItem label="Dust Attack" value={omens.dust_attack_symptoms} />
                 <ReadingItem label="Bot-like Rhythm" value={omens.bot_like_activity} />
@@ -111,6 +166,42 @@ export function PersonalityCard({ diagnosis }: { diagnosis: WalletDiagnosis }) {
 
       <p className="mt-4 text-xs text-slate-400">{safety.disclaimer}</p>
     </div>
+  );
+}
+
+function AgentStep({ label, done }: { label: string; done?: boolean }) {
+  return (
+    <span
+      className={`rounded-full px-3 py-1 ${
+        done ? 'bg-emerald-500/20 text-emerald-100 ring-1 ring-emerald-400/40' : 'bg-white/5 text-slate-300'
+      }`}
+    >
+      {done ? '✓ ' : ''}{label}
+    </span>
+  );
+}
+
+function AgentActionItem({ index, action }: { index: number; action: AgentAction }) {
+  const riskColor =
+    action.risk_note === 'Low'
+      ? 'text-emerald-700'
+      : action.risk_note === 'Medium'
+        ? 'text-amber-700'
+        : 'text-red-700';
+
+  return (
+    <li className="rounded-lg border border-[#d90000]/20 bg-[#fff9f2] p-4 text-sm leading-7">
+      <p className="font-black text-[#18110f]">
+        {index}. [{action.protocol}] {action.title}
+      </p>
+      <p className="mt-1 text-[#5c4b43]">
+        <span className="font-bold text-[#18110f]">Why:</span> {action.why}
+      </p>
+      <p className="text-[#5c4b43]">
+        <span className="font-bold text-[#18110f]">Step:</span> {action.step}
+      </p>
+      <p className={`mt-1 font-bold ${riskColor}`}>Risk: {action.risk_note}</p>
+    </li>
   );
 }
 

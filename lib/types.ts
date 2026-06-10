@@ -138,6 +138,21 @@ export type Omikuji = {
   deep_reading: string[];
 };
 
+export type AgentActionRisk = 'Low' | 'Medium' | 'High';
+
+export type AgentAction = {
+  protocol: string;
+  title: string;
+  why: string;
+  step: string;
+  risk_note: AgentActionRisk;
+};
+
+export type AgentPlan = {
+  actions: AgentAction[];
+  mantle_note?: string;
+};
+
 export type WalletDiagnosis = {
   wallet: string;
   observed: WalletObserved;
@@ -150,6 +165,7 @@ export type WalletDiagnosis = {
   palm: PalmReading;
   omens: Omens;
   evidence: string[];
+  agent_plan: AgentPlan;
   share_url: string;
   safety: {
     disclaimer: string;

@@ -8,14 +8,14 @@ export default function HomePage() {
       <Header />
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-20 pt-12 text-center">
         <div className="rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-2 text-sm font-bold text-amber-100">
-          SurfAI-ready Japanese Omikuji for public wallets
+          SurfAI Agent — Analyze → Judge → Mantle DeFi Propose
         </div>
         <h1 className="mt-7 max-w-4xl text-5xl font-black tracking-tight text-white sm:text-7xl">
-          Draw an AI onchain omikuji from your wallet.
+          AI wallet agent with Japanese omikuji fortune.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-          Paste a public wallet address. Mantle Ark Omikuji reads wallet transactions like onchain palm lines and draws a Japanese-style AI fortune:
-          blessing rank, wallet number, omikuji sections, risk omens, and monthly luck.
+          Paste a public wallet address. SurfAI analyzes onchain palm lines, judges risk, draws an omikuji fortune,
+          and proposes three Mantle DeFi actions — Merchant Moe, Agni Finance, mETH, or Mantle Bridge.
         </p>
         <div className="mt-10 w-full max-w-3xl">
           <WalletInput />

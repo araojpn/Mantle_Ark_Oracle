@@ -23,7 +23,8 @@ type ChainPayload = {
 
 const OPENAPI_URL = 'https://api.asksurf.ai/gateway/openapi.json';
 const DEFAULT_SURF_SERVER = 'https://api.asksurf.ai/gateway';
-const DEFAULT_CHAINS = ['ethereum', 'base', 'arbitrum'] as const;
+// Include mantle for hackathon ecosystem fit; Surf may ignore unknown chains gracefully.
+const DEFAULT_CHAINS = ['mantle', 'ethereum', 'base', 'arbitrum'] as const;
 const STABLE_SYMBOLS = new Set(['USDC', 'USDT', 'DAI', 'FRAX', 'TUSD', 'USDE', 'USDS', 'PYUSD', 'USDP', 'LUSD']);
 const OBSERVED_CACHE_TTL_MS = 60_000;
 const DEFAULT_SURF_TIMEOUT_MS = 2800;
