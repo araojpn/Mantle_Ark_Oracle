@@ -12,7 +12,7 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('ja');
+  const [locale, setLocaleState] = useState<Locale>('en');
   const [ready, setReady] = useState(false);
 
   useEffect(() => {

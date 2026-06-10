@@ -4,8 +4,8 @@ import { useLanguage } from '@/components/LanguageProvider';
 import type { Locale } from '@/lib/i18n';
 
 const OPTIONS: { locale: Locale; label: string }[] = [
-  { locale: 'ja', label: '日本語' },
-  { locale: 'en', label: 'EN' }
+  { locale: 'en', label: 'EN' },
+  { locale: 'ja', label: '日本語' }
 ];
 
 export function LanguageToggle() {
